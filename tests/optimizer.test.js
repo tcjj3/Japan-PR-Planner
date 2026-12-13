@@ -84,3 +84,25 @@ test('joint conditional, tax unknown, locked second and search budget',()=>{
  assert.throws(()=>O.optimizeJoint(d,S,{...opts,candidateLimit:1}),/超过/);
  const y=O.optimizeJoint(d,S,{...opts,monthlyExpense:1000},()=>750);assert.equal(y.frontier.length,0);assert.equal(y.countsByStatus.cash_short,y.count);
 });
+
+test('immigration constraint reuses HSP and J-Skip rules, excludes spouse income',()=>{
+ const d=E.defaults(S),hd=D.defaults(S),config={route:'hsp80',profile:hd.profile,policy:hd.policy};
+ const c=O.immigrationConstraint(S,config,T);
+ near(c.required,900);assert.equal(c.evaluate(900).points,80);assert.equal(c.evaluate(899.999).meets,false);
+ const opts={minGross:1000,maxGross:1000,splitStep:300,minPercent:0,maxPercent:0,minSecondPercent:0,maxSecondPercent:0,immigration:config,immigrationData:T,monthlyExpense:40};
+ const x=O.optimizeJoint(d,S,opts,p=>.75*(p.salary+p.bonus+p.salary2+p.bonus2));
+ assert.ok(x.frontier.length);assert.ok(x.countsByStatus.immigration_unmet>0);assert.ok(x.frontier.every(z=>z.main>=900&&z.immigration.meets));assert.ok(x.bestImmigrationUnmet.main<900);
+ assert.equal(x.immigration.required,900);assert.equal(x.immigration.asOf,T.asOf);
+ // The exact main-income threshold is sampled even when the split step skips it.
+ const y=O.optimizeJoint(d,S,{...opts,minSecond:100,maxSecond:100},()=>750);assert.ok(y.frontier.some(z=>z.main===900));
+ const shift=O.immigrationConstraint(S,{...config,policy:{mode:'hypothetical_shift',salaryShift:100}},T);near(shift.required,1000);
+ const j=O.immigrationConstraint(S,{...config,route:'jskip'},T);near(j.required,2000);assert.equal(j.evaluate(1999).meets,false);assert.equal(j.evaluate(2000).meets,true);
+ const impossible=O.immigrationConstraint(S,{...config,route:'jskip',profile:{...hd.profile,education:'bachelor'}},T);assert.equal(impossible.required,null);assert.equal(impossible.evaluate(3000).meets,false);
+ assert.throws(()=>O.immigrationConstraint(S,{...config,profile:{...hd.profile,age:NaN}},T));
+});
+test('HSP default range contains threshold and explicit infeasible range stays unchanged',()=>{
+ const d=E.defaults(S),hd=D.defaults(S),config={route:'hsp80',profile:hd.profile,policy:{mode:'hypothetical_shift',salaryShift:100}};
+ const opts={secondMode:'none',minPercent:0,maxPercent:0,immigration:config,immigrationData:T};
+ const x=O.optimizeJoint(d,S,opts,()=>750);assert.equal(x.best.lowestIncome.main,1000);
+ const y=O.optimizeJoint(d,S,{...opts,minGross:900,maxGross:950},()=>750);assert.equal(y.frontier.length,0);assert.equal(y.countsByStatus.immigration_unmet,y.count);
+});
