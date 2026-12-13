@@ -58,10 +58,18 @@ try:
    for theme in ['light','dark']:
     page.locator('#jppr-theme').select_option(theme)
     assert page.evaluate('getComputedStyle(document.documentElement).colorScheme')==theme
-    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),file
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(file,theme,page.evaluate("Array.from(document.querySelectorAll('body *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1&&!e.closest('.scroll')).slice(0,12).map(e=>[e.tagName,e.id,e.className,e.getBoundingClientRect().right])"))
    page.set_viewport_size({'width':1280,'height':900})
   assert not errors,errors
   assert not external,external
+  # A denied storage write must not lose the in-memory workspace on subsequent reads.
+  go('decision.html')
+  page.evaluate("Storage.prototype.setItem=function(){throw new Error('storage denied')}")
+  page.locator('#income-salary').fill('1100')
+  click('保存当前情景');msg('仅保存在当前页面')
+  click('恢复已保存情景');assert page.locator('#income-salary').input_value()=='1100'
+  with page.expect_download() as memory_dl:click('导出工作区')
+  assert json.loads(Path(memory_dl.value.path()).read_text())['slots']['decision']['payload']['income']['salary']==1100
   offline=browser.new_page()
   offline_errors=[];offline.on('pageerror',lambda e:offline_errors.append(str(e)))
   offline.goto((root/'index.html').as_uri())

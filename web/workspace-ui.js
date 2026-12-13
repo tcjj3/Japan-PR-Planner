@@ -6,10 +6,10 @@ const box=el('aside');box.id='jppr-workspace';box.setAttribute('aria-label','本
 const nav=el('nav');nav.setAttribute('aria-label','主导航');for(const [file,name] of [['index.html','收入与年金'],['decision.html','联合测算'],['timeline.html','移居时间轴'],['compare.html','政策对比'],['evidence.html','证据登记']]){const a=el('a',name);a.href=file;if(file===meta.file)a.setAttribute('aria-current','page');nav.append(a)}box.append(nav);
 const info=el('p','数据版本：'+meta.snapshot+' · 万日元 · 本地情景，不上传');info.className='jppr-info';box.append(info);
 const tools=el('div');tools.className='jppr-controls';const msg=el('p');msg.id='jppr-message';msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');
-let w=W.empty(),storageOK=true;
-function readStore(){try{const raw=localStorage.getItem(W.KEY);return raw?W.validate(JSON.parse(raw)):W.empty()}catch(e){storageOK=false;msg.textContent='无法读取本地工作区：'+e.message+'；可使用文件导入导出。';return w}}
+let w=W.empty(),storageOK=true,volatile=false;
+function readStore(){if(volatile)return w;try{const raw=localStorage.getItem(W.KEY);return raw?W.validate(JSON.parse(raw)):W.empty()}catch(e){storageOK=false;msg.textContent='无法读取本地工作区：'+e.message+'；可使用文件导入导出。';return w}}
 w=readStore();
-function persist(n){W.validate(n);try{localStorage.setItem(W.KEY,JSON.stringify(n));storageOK=true}catch(e){storageOK=false}w=n;return storageOK?'已保存到本地浏览器。':'仅保存在当前页面，请导出文件避免丢失。'}
+function persist(n){W.validate(n);try{localStorage.setItem(W.KEY,JSON.stringify(n));storageOK=true;volatile=false}catch(e){storageOK=false;volatile=true}w=n;return storageOK?'已保存到本地浏览器。':'仅保存在当前页面，请导出文件避免丢失。'}
 function action(name,fn){const b=el('button',name);b.type='button';b.onclick=async()=>{try{const text=await fn();if(text!==undefined)msg.textContent=text}catch(e){msg.textContent='操作失败：'+e.message}};tools.append(b);return b}
 function loadSlot(type){w=readStore();return W.get(w,type,meta.snapshot)}
 if(A?.type){
