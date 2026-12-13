@@ -84,3 +84,7 @@ node scripts/cli.js --snapshot data/2026-12-13.json
 ### 实证校准预览
 
 `npm run calibrate` 读取真实匿名案例，区分过渡规则、严格证据与探索性模型张力。见 [校准说明](docs/research/CALIBRATION.md)。
+
+### 案例发现
+
+`npm run discover:cases` 搜索候选并监控来源；[发现与审核说明](docs/research/DISCOVERY.md)。

@@ -17,7 +17,8 @@
     "audit": "node scripts/release-audit.js",
     "research": "node scripts/research.js",
     "build:research": "node scripts/build-research.js",
-    "calibrate": "node scripts/calibrate.js"
+    "calibrate": "node scripts/calibrate.js",
+    "discover:cases": "node scripts/discover-cases.js"
   },
   "engines": {
     "node": ">=20"

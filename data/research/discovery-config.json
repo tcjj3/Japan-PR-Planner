@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "maxBytes": 2097152,
+  "timeoutMs": 15000,
+  "queries": [
+    {
+      "id": "income_refusal",
+      "q": "永住 不許可 年収 行政書士 事例"
+    },
+    {
+      "id": "approval_income",
+      "q": "永住 許可 事例 年収 世帯 行政書士"
+    },
+    {
+      "id": "pension_assets",
+      "q": "永住 年金 補填資産 許可 不許可 事例"
+    }
+  ],
+  "watches": [
+    {
+      "id": "yx-20261025",
+      "url": "https://yx-law.com/column/permanent-residence-income-refusal/"
+    },
+    {
+      "id": "jvs-20261203",
+      "url": "https://note.com/jvs_takahashi/n/n991cda59b3b5"
+    },
+    {
+      "id": "climb-guideline",
+      "url": "https://visanavi-law.com/column-permanent-residence-guideline-revision-202610.html"
+    },
+    {
+      "id": "nlc-guideline",
+      "url": "https://nlc.or.jp/column/visa/eiju-guideline-2027/"
+    }
+  ],
+  "providers": [
+    "google_news",
+    "bing_rss"
+  ]
+}
