@@ -51,6 +51,34 @@ function accumulated(s,b,n,years,p,mode,start,snapshot){
  let total=0;for(let i=0;i<years*12;i++)total+=Math.min(s/12,capAt(monthAt(start,i),snapshot));
  return total+(standard(0,b,n,p)*years);
 }
+
+// Main planner transitions are atomic; strict validation remains for external scenarios.
+const spouseFields=['salary2','bonus2','bonusCount2','workYears2','baseYears2','startMonth2'];
+function transitionHousehold(d,previous,spouseDraft,snapshot,changed){
+ const next=clone(d),s=next.scenario,a=next.personal,old=previous.personal,prev=previous.scenario;
+ let draft=clone(spouseDraft||Object.fromEntries(spouseFields.map(k=>[k,snapshot.personal[k]])));
+ if(changed==='household'&&Number.isInteger(s.household)&&s.household>=1&&s.household<=20){
+  const limit=Math.min(2,s.household),oldLimit=Math.min(2,prev.household);
+  s.baseCount=prev.baseCount===oldLimit?limit:Math.min(s.baseCount,limit);
+  a.adultCount=old.adultCount===oldLimit?limit:Math.min(a.adultCount,limit);
+ }
+ if(a.adultCount===1&&old.adultCount===2){
+  draft=Object.fromEntries(spouseFields.map(k=>[k,old[k]]));
+  for(const k of ['salary2','bonus2','workYears2','baseYears2'])a[k]=0;
+ }else if(a.adultCount===2&&old.adultCount===1){
+  Object.assign(a,draft);
+ }
+ return {parameters:next,spouseDraft:draft};
+}
+// Planning convention: single-person income anchor; preserve the historical two-person
+// anchor, then scale its earnings component with relative household income.
+function automaticTarget(d,snapshot){
+ const p=d.policy,s=d.scenario,b=snapshot.policy,base=basePart(p.base,p.refYears,p.fullYears)*s.baseCount;
+ const anchor=Math.max(0,(12*b.target-basePart(b.base,b.refYears,b.fullYears)*snapshot.scenario.baseCount)/(b.rate*b.refYears));
+ const standard=s.household===1?s.singleLine:anchor*d.statistics['h'+Math.min(6,s.household)]/d.statistics.h2;
+ return (base+standard*p.rate*p.refYears)/12;
+}
+
 function calc(d,snapshot){
  validate(d);const p=d.policy,s=d.scenario,a=d.personal,h=d.statistics['h'+Math.min(6,s.household)],k=s.singleLine/d.statistics.h1;
  const base=basePart(p.base,p.refYears,p.fullYears)*s.baseCount,ratio=a.salary+a.bonus?a.bonus/(a.salary+a.bonus):0;
@@ -72,7 +100,7 @@ function verifySnapshot(s){
  for(let i=0;i<r.capSchedule.length;i++){const x=r.capSchedule[i];if(!validMonth(x.from)||!Number.isFinite(x.cap)||x.cap<=0||(i&&x.from<=r.capSchedule[i-1].from))throw Error('Invalid cap schedule entry')}
  if(!s.provenance?.statistics?.status)throw Error('Missing statistics provenance');return s;
 }
-return {VERSION,FIELDS,defaults,validate,loadParameters,calc,standard,capAt,accumulated,exportScenario,verifySnapshot};
+return {VERSION,FIELDS,defaults,validate,loadParameters,transitionHousehold,automaticTarget,calc,standard,capAt,accumulated,exportScenario,verifySnapshot};
 });
 
 </script>

@@ -26,6 +26,26 @@ try:
    assert text in page.locator('#jppr-message').inner_text(),page.locator('#jppr-message').inner_text()
   go('index.html')
   assert '958.70' in page.locator('#pensionLine').inner_text()
+  page.locator('#scenario-household').fill('1')
+  assert not page.locator('#error').inner_text()
+  assert page.locator('#scenario-baseCount').input_value()=='1'
+  assert page.locator('#personal-adultCount').input_value()=='1'
+  assert page.locator('#personal-baseYears2').input_value()=='0'
+  assert '500.00' in page.locator('#incomeLine').inner_text()
+  assert '500.00' in page.locator('#pensionLine').inner_text()
+  assert '318.30' in page.locator('#officialIncome').inner_text()
+  page.locator('#scenario-household').fill('2')
+  assert not page.locator('#error').inner_text()
+  assert page.locator('#personal-baseYears2').input_value()=='30'
+  assert '958.70' in page.locator('#pensionLine').inner_text()
+  for n in [3,4,5,6,2]:
+   page.locator('#scenario-household').fill(str(n))
+   assert not page.locator('#error').inner_text()
+  page.locator('#target-mode').select_option('manual')
+  page.locator('#policy-target').fill('20')
+  page.locator('#scenario-household').fill('1')
+  assert page.locator('#policy-target').input_value()=='20'
+  page.locator('#reset').click()
   page.locator('#personal-salary').fill('1000')
   click('保存当前情景');msg('已保存')
   page.locator('#jppr-theme').select_option('dark')
