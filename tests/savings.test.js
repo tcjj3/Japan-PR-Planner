@@ -21,3 +21,20 @@ test('three person pension-only impossible but savings route possible, tax modul
  const r=E.savingsCoverage(d,S,{years:30,monthlyExpense:40,maxGross:2500},net);assert.equal(r.pureMain,null);assert.ok(r.solution);assert.ok(r.solution.household>=r.incomeFloor);
  const q=E.savingsCoverage(d,S,{target:'policy',monthlyExpense:40,maxGross:2500},net);near(q.incomeFloor,784.5*1.01);
 });
+
+test('live three-scenario comparison and independent raw/buffered saving',()=>{
+ const d=E.defaults(S),net=g=>g*.75;
+ const get=()=>E.savingsCoverage(d,S,{years:30},net);
+ let r=get(),c=r.comparison;
+ near(c.actual.main,900);near(c.actual.monthlyGap*10000,8044);
+ near(c.historicalReference.main,958.7046159459953);
+ near(c.historicalReference.monthlyGap*10000,6975.205);
+ near(c.historicalReference.rawSaving*10000/12,6975.205);
+ near(c.historicalReference.requiredSaving*10000/12,8370.246);
+ near(c.pure.main,1341);near(c.pure.monthlyGap,0);
+ d.scenario.buffer=0;c=get().comparison;near(c.historicalReference.requiredSaving,c.historicalReference.rawSaving);
+ d.scenario.assets=100;c=get().comparison;near(c.historicalReference.monthlyGap*10000,6975.205);
+ near(c.historicalReference.rawRemaining,c.historicalReference.rawAsset-100);
+ d.policy.cap=75;c=get().comparison;assert.ok(c.historicalReference.monthlyGap<.001);assert.ok(c.pure.main<1341);
+ d.policy.cap=65;d.scenario.household=3;d.policy.target=E.automaticTarget(d,S);r=get();assert.ok(r.comparison.historicalReference.main>1300);assert.equal(r.comparison.pure,null);
+});

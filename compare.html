@@ -169,13 +169,14 @@ function savingsCoverage(d,snapshot,options,netAt){
  function evaluate(main){
   const annual=fixed+cap.at(main),gap=Math.max(0,target-annual),asset=gap*factor,remaining=Math.max(0,asset-s.assets);
   const requiredSaving=years?remaining/years:remaining<=1e-8?0:null;
+  const rawAsset=gap*s.assetYears,rawRemaining=Math.max(0,rawAsset-s.assets),rawSaving=years?rawRemaining/years:rawRemaining<=1e-8?0:null;
   const candidateNet=netAt(main,other),net=typeof candidateNet==='number'&&Number.isFinite(candidateNet)&&candidateNet>=0?candidateNet:null;
   const surplus=net===null||expense===null?null:net-expense*12;
   const accumulated=surplus===null?null:Math.max(0,surplus)*years;
   const assetShort=accumulated===null?null:Math.max(0,remaining-accumulated);
   const incomeMet=main+other+1e-8>=incomeFloor;
   const feasible=surplus===null||requiredSaving===null?false:incomeMet&&surplus>=-1e-8&&surplus+1e-8>=requiredSaving;
-  return {main,household:main+other,monthlyPension:annual/12,monthlyGap:gap/12,asset,remaining,requiredSaving,net,surplus,accumulated,assetShort,incomeMet,feasible};
+  return {main,household:main+other,monthlyPension:annual/12,monthlyGap:gap/12,asset,remaining,requiredSaving,rawAsset,rawRemaining,rawSaving,net,surplus,accumulated,assetShort,incomeMet,feasible};
  }
  let solution=null,checked=0,supported=0;
  if(expense!==null&&lower<=maxGross){
@@ -184,8 +185,8 @@ function savingsCoverage(d,snapshot,options,netAt){
   tryGross(lower);
   for(let g=Math.ceil(lower+1e-8);!solution&&g<=maxGross;g++)tryGross(g);
  }
- const actual=evaluate(a.salary+a.bonus),points=[lower,a.salary+a.bonus,Math.max(0,r.req-other),900,1000,1100,1200,pureMain,solution?.main??null].filter(x=>x!==null&&Number.isFinite(x)&&x>=0).sort((a,b)=>a-b).filter((x,i,all)=>!i||x-all[i-1]>1e-6);
- return {target:target/12,incomeFloor,lower,pureMain,pureHousehold:pureMain===null?null:pureMain+other,other,years,expense,maxGross,actual,solution,checked,supported,status:expense===null?'expense_required':solution?'feasible':!supported?'tax_unavailable_or_outside_search':'no_feasible_in_search',rows:points.map(evaluate)};
+ const actual=evaluate(a.salary+a.bonus),historicalReference=evaluate(Math.max(0,r.combined-other)),pure=pureMain===null?null:evaluate(pureMain),points=[lower,a.salary+a.bonus,historicalReference.main,Math.max(0,r.req-other),900,1000,1100,1200,pureMain,solution?.main??null].filter(x=>x!==null&&Number.isFinite(x)&&x>=0).sort((a,b)=>a-b).filter((x,i,all)=>!i||x-all[i-1]>1e-6);
+ return {target:target/12,incomeFloor,lower,pureMain,pureHousehold:pureMain===null?null:pureMain+other,other,years,expense,maxGross,actual,comparison:{actual,historicalReference,pure},historicalReferenceHousehold:r.combined,solution,checked,supported,status:expense===null?'expense_required':solution?'feasible':!supported?'tax_unavailable_or_outside_search':'no_feasible_in_search',rows:points.map(evaluate)};
 }
 
 function exportScenario(d,snapshot){return {schemaVersion:2,modelVersion:VERSION,policySnapshot:snapshot.snapshotId,exportedAt:new Date().toISOString(),parameters:validate(clone(d))}}
