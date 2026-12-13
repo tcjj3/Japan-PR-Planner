@@ -29,6 +29,14 @@ try:
   assert '1,341.00' in page.locator('#coverage-main').inner_text()
   assert page.locator('#bars svg polyline').count()==2
   assert page.locator('#coverage-rows tr').count()>=4
+  assert '请填写生活费' in page.locator('#save-combined').inner_text()
+  page.locator('#save-taxmode').select_option('manual')
+  page.locator('#save-expense').fill('40')
+  assert '855.80' in page.locator('#save-combined').inner_text()
+  assert '1,341.00' in page.locator('#save-pure').inner_text()
+  page.locator('#save-years').fill('0')
+  assert '1,341.00' in page.locator('#save-combined').inner_text()
+  page.locator('#reset').click()
   page.locator('#scenario-household').fill('1')
   assert not page.locator('#error').inner_text()
   assert page.locator('#scenario-baseCount').input_value()=='1'
