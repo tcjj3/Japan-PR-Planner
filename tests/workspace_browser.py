@@ -99,6 +99,12 @@ try:
   assert page.locator('#joint-output').is_hidden()
   page.locator('#joint-run').click()
   assert not page.locator('#joint-error').inner_text()
+  assert page.locator('#joint-chart svg').count()==1
+  page.locator('[data-joint-favorite]').first.click()
+  assert '已收藏' in page.locator('#favorite-message').inner_text()
+  assert page.locator('#favorite-rows tr').count()==1
+  with page.expect_download() as dl:page.locator('#favorite-export').click()
+  assert len(json.loads(Path(dl.value.path()).read_text())['favorites'])==1
   page.locator('[data-joint-apply]').first.click()
   assert '已应用联合候选' in page.locator('#joint-status').inner_text()
   page.locator('#reset').click()
@@ -135,6 +141,13 @@ try:
   go('index.html')
   assert page.locator('#save-years').input_value()=='15'
   assert float(page.locator('#income-gross').input_value())==958.7
+  go('optimizer.html')
+  assert '958.70' in page.locator('#favorite-rows').inner_text()
+  page.locator('#favorite-rows').get_by_role('button',name='恢复模拟').click()
+  assert '已恢复收藏情景' in page.locator('#favorite-message').inner_text()
+  click('保存当前情景');msg('已保存')
+  page.reload();click('恢复已保存情景');msg('已恢复')
+  go('index.html')
   page.locator('#reset').click()
   page.locator('#income-gross').fill('958.7')
   page.locator('#income-bonus-percent').fill('20')
@@ -235,7 +248,7 @@ try:
   click('恢复快照默认情景');assert '900' in page.locator('#fixed').inner_text()
   go('evidence.html')
   with page.expect_download() as dl:click('导出工作区')
-  payload=json.loads(Path(dl.value.path()).read_text());assert set(payload['slots'])=={'pension','decision','timeline'}
+  payload=json.loads(Path(dl.value.path()).read_text());assert set(payload['slots'])=={'pension','decision','timeline','optimizer'}
   click('清空工作区');msg('已保存')
   page.locator('#jppr-import').set_input_files({'name':'workspace.json','mimeType':'application/json','buffer':json.dumps(payload).encode()})
   page.wait_for_function("document.querySelector('#jppr-message').textContent.includes('请使用恢复')")

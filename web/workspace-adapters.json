@@ -4,5 +4,5 @@
   "timeline.html": "globalThis.JPPRWorkspaceAdapter={type:'timeline',from:['decision'],capture(){const x=read();T.search(x,S,D,G);return x},apply(x){T.search(x,S,D,G);d=JSON.parse(JSON.stringify(x));fill();run()}};",
   "compare.html": "globalThis.JPPRWorkspaceAdapter={compare(x){const a=H.byId(C,$('left').value);if(a.snapshotId!==JPPRPage.snapshot)throw Error('左侧快照与保存情景版本不一致，请选择匹配快照');const n=JPPR.loadParameters({schemaVersion:2,parameters:x},a);const b=$('right').value==='@import'?imported:H.byId(C,$('right').value);H.compare(a,b,n);workspaceFixed=n;render()},clearCompare(){workspaceFixed=null;render()}};",
   "evidence.html": "",
-  "optimizer.html": "globalThis.JPPRWorkspaceAdapter={type:'pension',from:['decision'],capture(){return clone(validate(read()))},apply(x){const n=loadParameters({schemaVersion:2,parameters:x},SNAP);calc(n,SNAP);targetMode='manual';spouseDraft=null;state=n;fill();persist()}};"
+  "optimizer.html": "globalThis.JPPRWorkspaceAdapter={type:'optimizer',capture:captureOptimizerWorkspace,apply:applyOptimizerWorkspace};"
 }

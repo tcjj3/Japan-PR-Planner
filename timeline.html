@@ -450,7 +450,7 @@ globalThis.JPPRPage={"file":"timeline.html","snapshot":"2026-12-13-baseline"};
 /* Local workspace format and explicit cross-module mappings. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.JPPRWorkspace=factory()})(typeof globalThis!=='undefined'?globalThis:this,function(){
 'use strict';
-const TYPES=['pension','decision','timeline'],KEY='jppr-workspace-v1',copy=x=>JSON.parse(JSON.stringify(x)),check=(v,m)=>{if(!v)throw Error(m)};
+const TYPES=['pension','decision','timeline','optimizer'],KEY='jppr-workspace-v1',copy=x=>JSON.parse(JSON.stringify(x)),check=(v,m)=>{if(!v)throw Error(m)};
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.getPrototypeOf(x)===Object.prototype;
 function safe(x,depth=0){check(depth<=16,'数据嵌套过深');if(x===null||typeof x==='boolean')return;if(typeof x==='number'){check(Number.isFinite(x),'无效数值');return}if(typeof x==='string'){check(x.length<=10000,'字符串过长');return}if(Array.isArray(x)){check(x.length<=1000,'数组过长');for(const v of x)safe(v,depth+1);return}check(obj(x),'无效对象');for(const [k,v] of Object.entries(x)){check(!['__proto__','prototype','constructor'].includes(k),'非法字段');safe(v,depth+1)}}
 const empty=()=>({schemaVersion:1,slots:{}});
