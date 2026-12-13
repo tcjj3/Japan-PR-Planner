@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-13",
+  "baselineId": "2026-12-13-baseline",
+  "sources": [
+    {
+      "id": "isa-guideline",
+      "agency": "出入国在留管理庁",
+      "title": "永住許可に関するガイドライン（令和8年10月1日改定）",
+      "url": "https://www.moj.go.jp/isa/10_00279.html",
+      "checkedAt": "2026-12-13",
+      "scope": "收入、30年厚生年金参照、年龄相关资产补足；通过检索摘录核对，网页全文访问受限。"
+    },
+    {
+      "id": "moj-effective",
+      "agency": "法務省",
+      "title": "法務大臣閣議後記者会見の概要",
+      "url": "https://www.moj.go.jp/hisho/kouhou/hisho08_00905.html",
+      "checkedAt": "2026-12-13",
+      "scope": "收入新标准和完整指南运行日期。"
+    },
+    {
+      "id": "jps-basic",
+      "agency": "日本年金機構",
+      "title": "老齢基礎年金の受給要件・支給開始時期・年金額",
+      "url": "https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20150401-02.html",
+      "checkedAt": "2026-12-13",
+      "scope": "2026年度、1956-04-02以后出生者、40年满额。"
+    },
+    {
+      "id": "jps-standard",
+      "agency": "日本年金機構",
+      "title": "令和8年4月分からの年金額等について",
+      "url": "https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html",
+      "checkedAt": "2026-12-13",
+      "scope": "标准夫妻年金为40年就业的示例，不是永住年金官方金额。"
+    },
+    {
+      "id": "jps-rate",
+      "agency": "日本年金機構",
+      "title": "報酬比例部分",
+      "url": "https://www.nenkin.go.jp/service/yougo/hagyo/hoshuhirei.html",
+      "checkedAt": "2026-12-13",
+      "scope": "2003年4月后报酬比例部分的一般系数。"
+    },
+    {
+      "id": "mhlw-cap",
+      "agency": "厚生労働省",
+      "title": "厚生年金等の標準報酬月額の上限の段階的引上げについて",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147284_00024.html",
+      "checkedAt": "2026-12-13",
+      "scope": "上限及公布的2027—2029年调整时间表。"
+    },
+    {
+      "id": "jps-bonus",
+      "agency": "日本年金機構",
+      "title": "従業員に賞与を支給したときの手続き",
+      "url": "https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20141203.html",
+      "checkedAt": "2026-12-13",
+      "scope": "同月奖金合算后上限150万；年4次及以上归入报酬月额。"
+    },
+    {
+      "id": "estat-2025-36",
+      "agency": "e-Stat / 厚生労働省",
+      "title": "2025年国民生活基礎調査 所得・貯蓄 第36表",
+      "url": "https://www.e-stat.go.jp/stat-search/files?cycle=7&layout=datalist&page=1&tclass1=000001244380&tclass2val=0&toukei=00450061&tstat=000001244376",
+      "checkedAt": "2026-12-13",
+      "scope": "2026-07-15发布；家庭人数分类的平均所得及有业人数；仅定位目录，未获得完整数值行，未验证是否与入管的日本人世带统计口径一致。"
+    },
+    {
+      "id": "jps-grade",
+      "agency": "日本年金機構",
+      "title": "標準報酬月額は、いつどのように決まるのですか",
+      "url": "https://www.nenkin.go.jp/section/faq/kounen/hyoujunhoushu/20140602-02.html",
+      "checkedAt": "2026-12-13",
+      "scope": "32等级、8.8万至65万；完整分界表尚未录入。"
+    },
+    {
+      "id": "jps-revaluation",
+      "agency": "日本年金機構",
+      "title": "年金額の計算に用いる数値",
+      "url": "https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-01.html",
+      "checkedAt": "2026-12-13",
+      "scope": "历史再评价率与出生日期关联，尚未录入。"
+    }
+  ],
+  "facts": [
+    {
+      "id": "basic-full",
+      "path": "policy.base",
+      "status": "official_confirmed",
+      "value": 84.73,
+      "sourceIds": [
+        "jps-basic"
+      ],
+      "note": "2026年度，适用出生日期范围；非未来固定金额。",
+      "unit": "JPY_10000/year"
+    },
+    {
+      "id": "full-years",
+      "path": "policy.fullYears",
+      "status": "official_confirmed",
+      "value": 40,
+      "sourceIds": [
+        "jps-basic"
+      ],
+      "note": "满额缴费年数；免除等期间权重未建模。",
+      "unit": "years"
+    },
+    {
+      "id": "reference-years",
+      "path": "policy.refYears",
+      "status": "official_confirmed",
+      "value": 30,
+      "sourceIds": [
+        "isa-guideline"
+      ],
+      "note": "参照计算年限，并非申请者最低实缴年数。",
+      "unit": "years"
+    },
+    {
+      "id": "rate",
+      "path": "policy.rate",
+      "status": "official_confirmed",
+      "value": 0.005481,
+      "sourceIds": [
+        "jps-rate"
+      ],
+      "note": "一般2003年4月后系数；未包含再评价。",
+      "unit": "ratio"
+    },
+    {
+      "id": "target",
+      "path": "policy.target",
+      "status": "official_value_planning_use",
+      "value": 23.7279,
+      "sourceIds": [
+        "jps-standard"
+      ],
+      "note": "官方标准夫妻年金金额，但作为30年规划目标属于历史自定义模型。",
+      "unit": "JPY_10000/month"
+    },
+    {
+      "id": "current-cap",
+      "path": "policy.cap",
+      "status": "official_confirmed",
+      "value": 65,
+      "sourceIds": [
+        "mhlw-cap"
+      ],
+      "note": "2026年上限；并非所有工资直接作为标准报酬。",
+      "unit": "JPY_10000/month"
+    },
+    {
+      "id": "bonus-cap",
+      "path": "policy.bonusCap",
+      "status": "official_confirmed",
+      "value": 150,
+      "sourceIds": [
+        "jps-bonus"
+      ],
+      "note": "同月累计标准奖金上限。",
+      "unit": "JPY_10000/month"
+    },
+    {
+      "id": "cap-schedule",
+      "path": "rules.capSchedule",
+      "status": "official_confirmed",
+      "value": [
+        {
+          "from": "2026-01",
+          "cap": 65
+        },
+        {
+          "from": "2027-09",
+          "cap": 68
+        },
+        {
+          "from": "2028-09",
+          "cap": 71
+        },
+        {
+          "from": "2029-09",
+          "cap": 75
+        }
+      ],
+      "sourceIds": [
+        "mhlw-cap"
+      ],
+      "note": "首项2026-01为模型起点，并非65万上限首次生效日期。",
+      "unit": "schedule"
+    },
+    {
+      "id": "income-date",
+      "path": "rules.incomeEffective",
+      "status": "official_confirmed",
+      "value": "2026-10-01",
+      "sourceIds": [
+        "moj-effective"
+      ],
+      "note": "收入标准适用日期。",
+      "unit": "date"
+    },
+    {
+      "id": "full-date",
+      "path": "rules.fullGuidelineEffective",
+      "status": "official_confirmed",
+      "value": "2027-04-01",
+      "sourceIds": [
+        "moj-effective"
+      ],
+      "note": "指南整体运行日期。",
+      "unit": "date"
+    },
+    {
+      "id": "household-statistics",
+      "path": "statistics",
+      "status": "historical_unverified",
+      "value": {
+        "h1": 318.3,
+        "h2": 544.8,
+        "h3": 784.5,
+        "h4": 910.1,
+        "h5": 1006.2,
+        "h6": 1029.4
+      },
+      "sourceIds": [
+        "estat-2025-36"
+      ],
+      "note": "旧数值保留，最新第36表只定位目录，未核对数值及国籍口径。",
+      "unit": "JPY_10000/year"
+    },
+    {
+      "id": "single-line",
+      "path": "scenario.singleLine",
+      "status": "planning_assumption",
+      "value": 500,
+      "sourceIds": [],
+      "note": "旧经验值，无代表性样本；不是官方线。",
+      "unit": "JPY_10000/year"
+    },
+    {
+      "id": "policy-factor",
+      "path": "scenario.policyFactor",
+      "status": "planning_assumption",
+      "value": 1.01,
+      "sourceIds": [
+        "isa-guideline"
+      ],
+      "note": "指南要求高于平均；1.01是人为情景参数，不是入管要求。",
+      "unit": "ratio"
+    },
+    {
+      "id": "asset-age",
+      "path": null,
+      "status": "source_located",
+      "value": null,
+      "sourceIds": [
+        "isa-guideline"
+      ],
+      "note": "年龄相关原则已确认；具体数值或公式未取得。",
+      "unit": "unknown"
+    },
+    {
+      "id": "grade-table",
+      "path": null,
+      "status": "source_located",
+      "value": null,
+      "sourceIds": [
+        "jps-grade"
+      ],
+      "note": "完整等级与未来分界待录入。",
+      "unit": "unknown"
+    },
+    {
+      "id": "revaluation",
+      "path": null,
+      "status": "source_located",
+      "value": null,
+      "sourceIds": [
+        "jps-revaluation"
+      ],
+      "note": "再评价率表尚未核对。",
+      "unit": "unknown"
+    }
+  ]
+}
