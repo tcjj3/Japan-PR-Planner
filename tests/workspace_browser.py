@@ -54,6 +54,11 @@ try:
   go('optimizer.html')
   assert float(page.locator('#income-gross').input_value())==958.7
   assert page.locator('#opt-rows tr').count()==5
+  page.locator('#income-gross').fill('')
+  assert page.locator('#joint-output').is_hidden()
+  page.locator('#joint-run').click()
+  assert page.locator('#joint-error').inner_text()
+  page.locator('#income-gross').fill('958.7')
   assert page.locator('#alloc-rows tr').count()==6
   assert not page.locator('#eff-error').inner_text()
   assert page.locator('#eff-rows tr').count()==6
@@ -130,6 +135,7 @@ try:
   page.locator('[data-alloc-apply=bestPension]').click()
   assert abs(float(page.locator('#personal-salary').input_value())+float(page.locator('#personal-bonus').input_value())+float(page.locator('#personal-salary2').input_value())+float(page.locator('#personal-bonus2').input_value())-1200)<1e-6
   assert float(page.locator('#personal-salary2').input_value())>0
+  assert page.locator('#save-dependent').input_value()=='yes'
   assert page.locator('#personal-workYears2').input_value()=='30'
   page.locator('#reset').click()
   page.locator('#income-gross').fill('958.7')

@@ -126,3 +126,18 @@ test('stress HSP policy and unknown taxes never count as passed',()=>{
  assert.throws(()=>O.optimizeJoint(d,S,{stress:{enabled:['policy']}}),/HSP/);
  const c=O.optimizeJoint(d,S,{...opts,monthlyExpense:null},()=>750);assert.ok(c.robustFrontier.every(z=>z.stress.conditional===1&&z.stress.passed===0));
 });
+
+test('audit: automatic search includes combined policy and income stress threshold; explicit range stays bounded',()=>{
+ const d=E.defaults(S),hd=D.defaults(S),opts={secondMode:'none',minPercent:0,maxPercent:0,immigration:{route:'hsp80',profile:hd.profile,policy:hd.policy},immigrationData:T,monthlyExpense:30,stress:{enabled:['income','policy'],incomeLoss:20,policyShift:100,combined:true}};
+ const x=O.optimizeJoint(d,S,opts,()=>900);assert.equal(x.searchRange.maxGross,1250);assert.equal(x.robustFrontier[0].main,1250);
+ const y=O.optimizeJoint(d,S,{...opts,maxGross:1200},()=>900);assert.equal(y.robustFrontier.length,0);
+});
+test('audit: risk frontier does not dominate a different stress success pattern just by count',()=>{
+ const d=E.defaults(S),opts={minGross:900,maxGross:1200,grossStep:100,splitStep:100,minPercent:0,maxPercent:40,minSecondPercent:0,maxSecondPercent:40,monthlyExpense:40,stress:{enabled:['income','spouse','expense'],combined:true}};
+ const x=O.optimizeJoint(d,S,opts,p=>.75*(p.salary+p.bonus+p.salary2+p.bonus2));
+ const vec=z=>[z.gross,z.second,z.addedAssets,z.personal.workYears,z.personal.workYears2,z.saving,-z.afterSaving,...z.stress.results.map(r=>['pass','conditional'].includes(r.status)?0:1),z.stress.unknown];
+ assert.ok(x.riskFrontier.length);for(const z of x.riskFrontier)for(const w of x.riskFrontier){if(w===z)continue;const a=vec(w),b=vec(z);assert.ok(!a.every((v,i)=>v<=b[i]+1e-8)||!a.some((v,i)=>v<b[i]-1e-8))}
+});
+test('audit: added assets must stay in engine range',()=>{
+ const d=E.defaults(S);d.scenario.assets=100000000;assert.throws(()=>O.optimizeJoint(d,S,{assetBudget:1}),/参数无效/);
+});
