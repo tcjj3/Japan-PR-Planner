@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0-rc.1",
+  "baselineId": "2026-12-13-baseline",
+  "observationDate": "2026-12-13",
+  "files": {
+    "policy": "data/2026-12-13.json",
+    "decision": "data/decision/2026-12-13.json",
+    "pension": "data/pension/2026-12-13.json",
+    "evidence": "data/evidence/2026-12-13.json",
+    "catalog": "data/manifest.json"
+  },
+  "status": "release_candidate",
+  "limitations": [
+    "Historical household statistics and 500万 planning assumption are not official PR thresholds.",
+    "Age-related asset formula, pension revaluation and full low-income tax/family coverage not implemented.",
+    "HSP technical route only; timeline is a conservative monthly scenario, not approval prediction.",
+    "No real case samples; OER/EF live registration not completed."
+  ]
+}

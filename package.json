@@ -1,6 +1,6 @@
 {
   "name": "japan-pr-planner",
-  "version": "0.9.0",
+  "version": "1.0.0-rc.1",
   "private": true,
   "description": "Versioned Japanese permanent residency income and pension planning model",
   "scripts": {
@@ -13,7 +13,8 @@
     "decision": "node scripts/decision.js",
     "extract": "node scripts/extract.js",
     "timeline": "node scripts/timeline.js",
-    "test:browser": "python tests/workspace_browser.py"
+    "test:browser": "python tests/workspace_browser.py",
+    "audit": "node scripts/release-audit.js"
   },
   "engines": {
     "node": ">=20"

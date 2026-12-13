@@ -1,4 +1,4 @@
-# Japan PR Planner v0.9.0
+# Japan PR Planner v1.0.0-rc.1
 
 日本永住经济资格测算工具。将历史规划模型、政策参照情景、个人年金情景分离。单位统一为万日元（JPY × 10,000）。不是入管审查或获批预测工具。
 
@@ -72,3 +72,7 @@ node scripts/cli.js --snapshot data/2026-12-13.json
 ## v0.9 统一工作区
 
 五个页面统一导航、主题、本地工作区导入导出及明确参数复制。`npm run build` 完整重建；`npm run test:browser` 需要 Python Playwright 和 Chromium。工作区仅保存情景，不自动更新政策；比较页可选择已登记快照，其他页保留固定基线。见 [docs/WORKSPACE.md](docs/WORKSPACE.md)。
+
+## 发布候选
+
+[发布说明与限制](docs/RELEASE.md) · `npm run audit` 校验协调数据包和页面版本；通过浏览器CI后生成离线 ZIP 及 SHA-256。此版本为 RC，不是正式 v1.0.0。
