@@ -1,0 +1,16 @@
+const {test}=require('node:test'),a=require('node:assert/strict'),P=require('../src/pension'),D=require('../src/decision'),t=require('../data/pension/2026-12-13.json'),s=require('../data/2026-12-13.json'),dt=require('../data/decision/2026-12-13.json');
+const near=(x,y)=>a.ok(Math.abs(x-y)<1e-6,x+' != '+y);
+test('32 base grades with exact lower boundaries',()=>{P.validate(t);for(let i=0;i<t.grades.length;i++){const [lo,v]=t.grades[i];a.equal(P.grade(lo,'2026-12',t),v);if(i)a.equal(P.grade(lo-1,'2026-12',t),t.grades[i-1][1])}});
+test('future grade activation and boundaries',()=>{for(const [before,after,lo,v,old] of [['2027-08','2027-09',665000,680000,650000],['2028-08','2028-09',695000,710000,680000],['2029-08','2029-09',730000,750000,710000]]){a.equal(P.grade(lo,before,t),old);a.equal(P.grade(lo-1,after,t),old);a.equal(P.grade(lo,after,t),v)}});
+test('fixed table does not apply future extensions',()=>a.equal(P.grade(800000,'2030-01',t,'fixed2026'),650000));
+test('same month bonus aggregation then floor and cap',()=>{a.equal(P.bonus([999,999],t),1000);a.equal(P.bonus([1000000,800000],t),1500000)});
+test('separate bonus months have separate caps',()=>{const p=P.equalPlan(780,400,2,1,'2026-01');a.equal(P.project(p,t).standardBonusYen,3000000)});
+test('monthly timeline transition eight old four new',()=>{const x=P.project(P.equalPlan(900,0,0,1,'2027-01'),t);a.equal(x.standardSalaryYen,8*650000+4*680000)});
+test('900 baseline fixed grade pension reproduces legacy',()=>{const d=D.defaults(s),x=P.family(d,s,t,'fixed2026');near(x.monthly,(127.095+900*.16443)/12)});
+test('grade rounds 640k up to 650k',()=>{const x=P.project(P.equalPlan(768,0,0,1,'2026-01'),t);a.equal(x.standardSalaryYen,7800000)});
+test('zero work or no employment adds no remuneration',()=>{a.equal(P.project(P.equalPlan(900,0,0,0,'2026-01'),t).standardTotalYen,0);a.equal(P.project(P.equalPlan(0,0,0,30,'2026-01'),t).standardTotalYen,0)});
+test('invalid grade table and month rejected',()=>{const x=structuredClone(t);x.grades[1][0]=0;a.throws(()=>P.validate(x));a.throws(()=>P.grade(650000,'2026-13',t))});
+test('inverse grade solution minimal at whole 万 step',()=>{const d=D.defaults(s),r=P.family(d,s,t,'schedule'),g=r.requiredMainGross;a.ok(g!==null);for(const v of [g-1,g]){const x=D.defaults(s);x.income.salary=v*780/900;x.income.bonus=v*120/900;a.equal(P.family(x,s,t,'schedule').annual>=s.policy.target*12,v===g)}});
+test('salary-only capped target unreachable fixed 2026',()=>{const d=D.defaults(s);d.income.salary=900;d.income.bonus=0;a.equal(P.family(d,s,t,'fixed2026').requiredMainGross,null)});
+test('selected grade model wired to joint and legacy retained',()=>{const d=D.defaults(s),old=D.joint(d,s,dt);d.pension.model='schedule';const r=D.joint(d,s,dt);a.equal(r.pr.model,'schedule');a.equal(r.pr.historicalMainGross,old.pr.historicalMainGross);a.equal(r.pr.selectedMainGross,r.pr.graded.requiredMainGross);a.equal(r.planning.economic,Math.max(r.pr.selectedMainGross,r.planning.householdMain))});
+test('older scenario JSON without model remains legacy',()=>{const d=D.defaults(s);delete d.pension.model;delete d.pension.mainStart;delete d.pension.spouseStart;a.equal(D.joint(d,s,dt).pr.model,'legacy')});

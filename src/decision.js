@@ -1,10 +1,10 @@
 /* v0.6: technical HSP / gross-net / joint planning; no DOM or I/O. */
-(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./engine'));else root.JPPRDecision=factory(root.JPPR)})(typeof globalThis!=='undefined'?globalThis:this,function(E){
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./engine'),require('./pension'));else root.JPPRDecision=factory(root.JPPR,root.JPPRPension)})(typeof globalThis!=='undefined'?globalThis:this,function(E,P){
 'use strict';
 const check=(v,m)=>{if(!v)throw Error(m)},n=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max,clone=x=>JSON.parse(JSON.stringify(x));
 const band=a=>a<30?0:a<35?1:a<40?2:3;
 const step=(rows,v)=>rows.reduce((p,[min,points])=>v>=min?points:p,0);
-function defaults(s){return {profile:{age:32,education:'master',experience:3.5,qualifications:2,japanese:'none',research:false,otherPoints:0},policy:{mode:'current',salaryShift:0},income:{salary:780,bonus:120,bonusCount:2,spouseSalary:0,spouseBonus:0,spouseBonusCount:0,spouseAge:30,dependentSpouse:true,monthlyNetTarget:0},pension:{household:2,workYears:30,baseYears:30,spouseWorkYears:0,spouseBaseYears:30,assetYears:30,assets:0,applicationDate:s.scenario.applicationDate}}}
+function defaults(s){return {profile:{age:32,education:'master',experience:3.5,qualifications:2,japanese:'none',research:false,otherPoints:0},policy:{mode:'current',salaryShift:0},income:{salary:780,bonus:120,bonusCount:2,spouseSalary:0,spouseBonus:0,spouseBonusCount:0,spouseAge:30,dependentSpouse:true,monthlyNetTarget:0},pension:{household:2,workYears:30,baseYears:30,spouseWorkYears:0,spouseBaseYears:30,assetYears:30,assets:0,applicationDate:s.scenario.applicationDate,model:'legacy',mainStart:'2028-01',spouseStart:'2028-01'}}}
 function validate(d,t){
  const p=d.profile,o=d.policy,i=d.income,r=d.pension;
  check(p&&Number.isInteger(p.age)&&n(p.age,18,64)&&Object.hasOwn(t.hsp.education,p.education)&&n(p.experience,0,60)&&Number.isInteger(p.qualifications)&&n(p.qualifications,0,20)&&Object.hasOwn(t.hsp.japanese,p.japanese)&&typeof p.research==='boolean'&&Number.isInteger(p.otherPoints)&&n(p.otherPoints,0,100),'Invalid HSP profile');
@@ -50,19 +50,19 @@ function employee(salary,bonus,count,age,dependent,t){
  return {status:'annualized_estimate',gross,net:gross-social-national-resident,monthlyStandardHealth:monthly,monthlyStandardPension:penMonthly,health,care,child,pension,employment,social,salaryDeduction,income,basic,spouseDeduction:sp[0],residentSpouseDeduction:sp[1],national,resident,adjustment};
 }
 function split(g,ratio){return [g*(1-ratio),g*ratio]}
-function joint(d,s,t){
+function joint(d,s,t,gradeTable){
  validate(d,t);E.verifySnapshot(s);const p=d.profile,o=d.policy,i=d.income,r=d.pension;
  const gross=i.salary+i.bonus,other=i.spouseSalary+i.spouseBonus,ratio=gross?i.bonus/gross:0;
  const a=E.defaults(s);Object.assign(a.scenario,{household:r.household,baseCount:r.household,assets:r.assets,assetYears:r.assetYears,applicationDate:r.applicationDate,age:p.age});
  Object.assign(a.personal,{adultCount:r.household,salary:i.salary,bonus:i.bonus,bonusCount:i.bonusCount,workYears:r.workYears,baseYears:r.baseYears,salary2:i.spouseSalary,bonus2:i.spouseBonus,bonusCount2:i.spouseBonusCount,workYears2:r.spouseWorkYears,baseYears2:r.spouseBaseYears});
- const pr=E.calc(a,s),h=score(p,gross,o,t),h70=required(p,o,t,70),h80=required(p,o,t,80);
+ const pr=E.calc(a,s),mode=r.model||'legacy';check(['legacy','fixed2026','schedule'].includes(mode),'Invalid pension model'); const graded=mode==='legacy'?null:P.family(d,s,gradeTable||((typeof module==='object'&&module.exports)?require('../data/pension/2026-12-13.json'):globalThis.JPPR_GRADES),mode); const h=score(p,gross,o,t),h70=required(p,o,t,70),h80=required(p,o,t,80);
  const skEducation=['master','doctor'].includes(p.education)||p.experience>=t.hsp.jskipYears,sk=skEducation?t.hsp.jskipSalary:null;
  const taxAt=g=>{const [salary,bonus]=split(g,ratio),main=employee(salary,bonus,i.bonusCount,p.age,i.dependentSpouse,t.tax),spouse=employee(i.spouseSalary,i.spouseBonus,i.spouseBonusCount,i.spouseAge,false,t.tax);return {main,spouse,net:main.net===null||spouse.net===null||r.household===2&&other===0&&!i.dependentSpouse?null:main.net+spouse.net}};
  const tax=taxAt(gross);
  // Search whole 万 increments, not monotonic bisection: deductions and grade thresholds can cause jumps.
  let netRequired=i.monthlyNetTarget===0?0:null;
  if(netRequired===null)for(let g=t.tax.grossMin;g<=t.tax.grossMax;g++){const x=taxAt(g).net;if(x!==null&&x>=12*i.monthlyNetTarget){netRequired=g;break}}
- const householdMain=Math.max(0,pr.inc-other),economic=pr.g===null?null:Math.max(householdMain,pr.g);
+ const householdMain=Math.max(0,pr.inc-other),pensionRequired=graded?graded.requiredMainGross:pr.g,economic=pensionRequired===null?null:Math.max(householdMain,pensionRequired);
  const total=route=>{
   if(route===null||economic===null||netRequired===null)return null;
   const lower=Math.max(route,economic,netRequired);
@@ -70,7 +70,7 @@ function joint(d,s,t){
   for(let g=Math.ceil(lower-1e-9);g<=t.tax.grossMax;g++){const x=taxAt(g).net;if(x!==null&&x>=12*i.monthlyNetTarget)return g}
   return null;
  };
- return {asOf:t.asOf,snapshot:s.snapshotId,hsp:h,required:{hsp70:h70,hsp80:h80,jskip:sk},jskip:{educationOrExperience:skEducation,meets:sk!==null&&gross>=sk},tax,pr:{householdGross:pr.gross,historicalHouseholdIncome:pr.inc,historicalStandardRemuneration:pr.req,historicalMainGross:pr.g,monthlyPension:pr.actual/12,referenceMonthlyPension:pr.policyAnnual/12,assetGap:pr.assetGap,statStatus:pr.statStatus},planning:{householdMain,economic,netRequired,combined70:total(h70),combined80:total(h80),combinedJskip:total(sk)},notes:['HSP technical 1(b) only; user certifies eligible qualifications and additional points.','Reported 400 floor and shifted salary table are scenario assumptions; J-Skip unchanged in scenarios.','PR historical planning targets are not legal approval thresholds. No automatic PR approval or date.','Tax is annualized end-2026 Tokyo employee estimate, not actual tax year payroll; resident tax assumes same income previous year. Zero-income dependent spouse assumes no separate insurance; zero-income nondependent spouse makes family net unsupported; no low-income tax module.','Joint target uses legacy pension engine cap approximation; tax uses 2026 remuneration grades; values differ by design. No future tax forecast.']};
+ return {asOf:t.asOf,snapshot:s.snapshotId,hsp:h,required:{hsp70:h70,hsp80:h80,jskip:sk},jskip:{educationOrExperience:skEducation,meets:sk!==null&&gross>=sk},tax,pr:{householdGross:pr.gross,historicalHouseholdIncome:pr.inc,historicalStandardRemuneration:pr.req,historicalMainGross:pr.g,selectedMainGross:pensionRequired,model:mode,graded,monthlyPension:graded?graded.monthly:pr.actual/12,referenceMonthlyPension:graded?graded.referenceAnnual/12:pr.policyAnnual/12,assetGap:graded?graded.assetGap:pr.assetGap,statStatus:pr.statStatus},planning:{householdMain,economic,netRequired,combined70:total(h70),combined80:total(h80),combinedJskip:total(sk)},notes:['HSP technical 1(b) only; user certifies eligible qualifications and additional points.','Reported 400 floor and shifted salary table are scenario assumptions; J-Skip unchanged in scenarios.','PR historical planning targets are not legal approval thresholds. No automatic PR approval or date.','Tax is annualized end-2026 Tokyo employee estimate, not actual tax year payroll; resident tax assumes same income previous year. Zero-income dependent spouse assumes no separate insurance; zero-income nondependent spouse makes family net unsupported; no low-income tax module.','Joint target uses selected pension model; legacy results retained separately. Tax uses fixed 2026 grades; no future tax forecast.']};
 }
 return {defaults,validate,score,required,grade,employee,joint};
 });
