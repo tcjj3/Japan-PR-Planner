@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-13",
+  "unit": "JPY_10000",
+  "hsp": {
+    "route": "technical_1b",
+    "currentFloor": 300,
+    "reportedFloor": 400,
+    "reportedType2Floor": 700,
+    "reportedStatus": "proposal_not_encoded_as_effective",
+    "salaryRows": [
+      [
+        400,
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        500,
+        15,
+        15,
+        0,
+        0
+      ],
+      [
+        600,
+        20,
+        20,
+        20,
+        0
+      ],
+      [
+        700,
+        25,
+        25,
+        25,
+        0
+      ],
+      [
+        800,
+        30,
+        30,
+        30,
+        30
+      ],
+      [
+        900,
+        35,
+        35,
+        35,
+        35
+      ],
+      [
+        1000,
+        40,
+        40,
+        40,
+        40
+      ]
+    ],
+    "agePoints": [
+      15,
+      10,
+      5,
+      0
+    ],
+    "education": {
+      "none": 0,
+      "bachelor": 10,
+      "master": 20,
+      "doctor": 30
+    },
+    "experience": [
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        10,
+        20
+      ]
+    ],
+    "qualPoints": 5,
+    "qualMax": 10,
+    "research": 15,
+    "japanese": {
+      "none": 0,
+      "N2": 10,
+      "N1": 15
+    },
+    "jskipSalary": 2000,
+    "jskipYears": 10
+  },
+  "tax": {
+    "year": 2026,
+    "mode": "annualized_end_2026_tokyo_employee_rates",
+    "grossMin": 660,
+    "grossMax": 2500,
+    "healthRate": 0.0985,
+    "careRate": 0.0162,
+    "childRate": 0.0023,
+    "pensionRate": 0.183,
+    "employmentRate": 0.005,
+    "healthBonusCap": 573,
+    "pensionBonusCap": 150,
+    "pensionMin": 8.8,
+    "pensionMax": 65,
+    "grades": [
+      [
+        0,
+        5.8
+      ],
+      [
+        6.3,
+        6.8
+      ],
+      [
+        7.3,
+        7.8
+      ],
+      [
+        8.3,
+        8.8
+      ],
+      [
+        9.3,
+        9.8
+      ],
+      [
+        10.1,
+        10.4
+      ],
+      [
+        10.7,
+        11
+      ],
+      [
+        11.4,
+        11.8
+      ],
+      [
+        12.2,
+        12.6
+      ],
+      [
+        13,
+        13.4
+      ],
+      [
+        13.8,
+        14.2
+      ],
+      [
+        14.6,
+        15
+      ],
+      [
+        15.5,
+        16
+      ],
+      [
+        16.5,
+        17
+      ],
+      [
+        17.5,
+        18
+      ],
+      [
+        18.5,
+        19
+      ],
+      [
+        19.5,
+        20
+      ],
+      [
+        21,
+        22
+      ],
+      [
+        23,
+        24
+      ],
+      [
+        25,
+        26
+      ],
+      [
+        27,
+        28
+      ],
+      [
+        29,
+        30
+      ],
+      [
+        31,
+        32
+      ],
+      [
+        33,
+        34
+      ],
+      [
+        35,
+        36
+      ],
+      [
+        37,
+        38
+      ],
+      [
+        39.5,
+        41
+      ],
+      [
+        42.5,
+        44
+      ],
+      [
+        45.5,
+        47
+      ],
+      [
+        48.5,
+        50
+      ],
+      [
+        51.5,
+        53
+      ],
+      [
+        54.5,
+        56
+      ],
+      [
+        57.5,
+        59
+      ],
+      [
+        60.5,
+        62
+      ],
+      [
+        63.5,
+        65
+      ],
+      [
+        66.5,
+        68
+      ],
+      [
+        69.5,
+        71
+      ],
+      [
+        73,
+        75
+      ],
+      [
+        77,
+        79
+      ],
+      [
+        81,
+        83
+      ],
+      [
+        85.5,
+        88
+      ],
+      [
+        90.5,
+        93
+      ],
+      [
+        95.5,
+        98
+      ],
+      [
+        100.5,
+        103
+      ],
+      [
+        105.5,
+        109
+      ],
+      [
+        111.5,
+        115
+      ],
+      [
+        117.5,
+        121
+      ],
+      [
+        123.5,
+        127
+      ],
+      [
+        129.5,
+        133
+      ],
+      [
+        135.5,
+        139
+      ]
+    ],
+    "basic": [
+      [
+        336,
+        104
+      ],
+      [
+        489,
+        104
+      ],
+      [
+        655,
+        67
+      ],
+      [
+        2350,
+        62
+      ],
+      [
+        2400,
+        48
+      ],
+      [
+        2450,
+        32
+      ],
+      [
+        2500,
+        16
+      ]
+    ],
+    "incomeBrackets": [
+      [
+        195,
+        0.05,
+        0
+      ],
+      [
+        330,
+        0.1,
+        9.75
+      ],
+      [
+        695,
+        0.2,
+        42.75
+      ],
+      [
+        900,
+        0.23,
+        63.6
+      ],
+      [
+        1800,
+        0.33,
+        153.6
+      ],
+      [
+        4000,
+        0.4,
+        279.6
+      ],
+      [
+        null,
+        0.45,
+        479.6
+      ]
+    ],
+    "reconstruction": 0.021,
+    "residentRate": 0.1,
+    "residentFixed": 0.5
+  },
+  "sources": {
+    "hsp": "https://www.moj.go.jp/isa/content/001447348.pdf",
+    "hspFAQ": "https://www.moj.go.jp/isa/applications/resources/newimmiact_3_qa.html",
+    "proposal": "https://www.moj.go.jp/hisho/kouhou/hisho08_01198.html",
+    "reportedNumbers": "https://www.thenews.ne.jp/detail/4053219/",
+    "jskip": "https://www.moj.go.jp/isa/applications/resources/nyuukokukanri01_00009.html",
+    "taxBasic": "https://www.nta.go.jp/users/gensen/nencho/index/kyuyosyotokusya.htm",
+    "salaryDeduction": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm",
+    "taxRates": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm",
+    "spouse": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1191.htm",
+    "insurance": "https://www.kyoukaikenpo.or.jp/assets/R8_13tokyo.pdf",
+    "employment": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000108634.html",
+    "resident": "https://www.city.minato.tokyo.jp/kazei/keisan.html",
+    "residentDeduction": "https://www.city.minato.tokyo.jp/kazei/kouzyo.html"
+  }
+}

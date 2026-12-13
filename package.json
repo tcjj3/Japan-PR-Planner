@@ -1,15 +1,16 @@
 {
   "name": "japan-pr-planner",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "Versioned Japanese permanent residency income and pension planning model",
   "scripts": {
-    "build": "node scripts/build.js && node scripts/build-compare.js && node scripts/build-evidence.js",
+    "build": "node scripts/build.js && node scripts/build-compare.js && node scripts/build-evidence.js && node scripts/build-decision.js",
     "test": "node --test tests/*.test.js",
     "calc": "node scripts/cli.js",
     "snapshots": "node scripts/snapshots.js",
     "evidence": "node scripts/evidence.js",
-    "collect": "node scripts/collect.js"
+    "collect": "node scripts/collect.js",
+    "decision": "node scripts/decision.js"
   },
   "engines": {
     "node": ">=20"

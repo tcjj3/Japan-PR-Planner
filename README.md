@@ -1,4 +1,4 @@
-# Japan PR Planner v0.5.0
+# Japan PR Planner v0.6.0
 
 日本永住经济资格测算工具。将历史规划模型、政策参照情景、个人年金情景分离。单位统一为万日元（JPY × 10,000）。不是入管审查或获批预测工具。
 
@@ -52,3 +52,7 @@ node scripts/cli.js --snapshot data/2026-12-13.json
 ## v0.5 自动监控
 
 `npm run collect` 获取官方来源、生成原文哈希及待审核候选；GitHub Actions每日运行，不自动发布正式政策快照。参见 [docs/COLLECTOR.md](docs/COLLECTOR.md) 和 [执行合同](integrations/collector-task.json)。
+
+## v0.6 联合测算
+
+打开 [decision.html](decision.html) 或运行 `npm run decision`。技术类HSP及J-Skip、税后年化估算、历史永住经济规划联合求解；详细口径及限制见 [docs/DECISION.md](docs/DECISION.md)。
