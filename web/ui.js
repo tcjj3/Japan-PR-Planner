@@ -283,15 +283,16 @@ function runJoint(){
   if(Object.keys(FIELDS).some(g=>FIELDS[g].some(([k])=>d[g][k]!==state[g][k])))throw Error('上方输入尚未有效提交，请先修正');
   const number=(id,optional=false)=>{const v=$(id).value;if(v===''){if(optional)return undefined;throw Error('请填写联合优化参数')}return Number(v)};
   const opts={...jointContext.opts,minGross:number('joint-min',true),maxGross:number('joint-max',true),grossStep:number('joint-step'),splitStep:number('joint-split-step'),ratioStep:number('joint-ratio-step'),minSecondPercent:number('joint-ratio2-min'),maxSecondPercent:number('joint-ratio2-max'),mainExtension:number('joint-main-years'),secondExtension:number('joint-second-years'),assetBudget:number('joint-assets'),assetStep:number('joint-asset-step'),minMain:number('alloc-main-min'),minSecond:number('alloc-second-min'),maxSecond:number('alloc-second-max',true),secondMode:$('alloc-mode').value,secondYears:number('alloc-years',true),secondPercent:number('alloc-ratio',true),secondCount:number('alloc-count',true),dualExpense:number('alloc-extra'),minPercent:number('opt-min'),maxPercent:number('opt-max'),counts:$('opt-counts').value==='locked'?[state.personal.bonusCount]:[0,1,2,3]};
-  opts.immigration=hspConfig();opts.immigrationData=JPPR_TAX_DATA;
+  opts.immigration=hspConfig();opts.immigrationData=JPPR_TAX_DATA;opts.stress=readStress();
   const x=JPPROptimizer.optimizeJoint(state,SNAP,opts,jointContext.netAt);jointResult=x;jointShown=[];
   const m=v=>v===null?'—':money(v),yen=v=>v===null?'—':fmt(v*10000,0)+' 円';
   const status={immigration_unmet:'移民积分/收入条件未满足',feasible:'现金流可行',conditional:'待填写生活费',tax_unknown:'税后未知',below_income_floor:'低于收入参考线',zero_saving_term:'零积累期且有缺口',cash_short:'现金流不足'};
   $('joint-status').textContent='搜索 '+x.count+' 个候选；前沿 '+x.frontier.length+' 个。'+(x.conditional?'未填写生活费：仅为有条件候选，不判定现金流可行。':'仅纳入已满足生活费与储蓄的候选。');
+  renderStress(x);
   $('joint-counts').textContent=Object.entries(x.countsByStatus).map(([k,v])=>(status[k]||k)+' '+v).join('；')||'无候选';
   const body=$('joint-rows');body.replaceChildren();
   function row(label,z,apply=false){
-   const tr=document.createElement('tr');const values=z?[label,m(z.gross),m(z.main),m(z.second),fmt(z.ratio1,2)+'% / '+z.personal.bonusCount,fmt(z.ratio2,2)+'% / '+z.personal.bonusCount2,z.personal.workYears+' / '+z.personal.workYears2,m(z.addedAssets),yen(z.monthlyPension),yen(z.monthlyGap),m(z.remaining),z.saving===null?'—':yen(z.saving/12),m(z.net),m(z.afterSaving),m(z.surplus),z.immigration?z.immigration.points+' 分 / '+(z.immigration.meets?(z.immigration.route==='none'?'未约束':'满足'):'不满足'):'—',status[z.status]]:[label,...Array(16).fill('—')];
+   const tr=document.createElement('tr');const values=z?[label,m(z.gross),m(z.main),m(z.second),fmt(z.ratio1,2)+'% / '+z.personal.bonusCount,fmt(z.ratio2,2)+'% / '+z.personal.bonusCount2,z.personal.workYears+' / '+z.personal.workYears2,m(z.addedAssets),yen(z.monthlyPension),yen(z.monthlyGap),m(z.remaining),z.saving===null?'—':yen(z.saving/12),m(z.net),m(z.afterSaving),m(z.surplus),z.immigration?z.immigration.points+' 分 / '+(z.immigration.meets?(z.immigration.route==='none'?'未约束':'满足'):'不满足'):'—',status[z.status],z.stress?(z.stress.passed+'通过 / '+z.stress.conditional+'条件 / '+z.stress.failed+'失败 / '+z.stress.unknown+'未知'):'—']:[label,...Array(17).fill('—')];
    for(const v of values){const td=document.createElement('td');td.textContent=v;tr.append(td)}
    const td=document.createElement('td');if(z&&apply){const i=jointShown.push(z)-1,b=document.createElement('button');b.type='button';b.textContent='应用模拟';b.dataset.jointApply=String(i);b.onclick=()=>applyJoint(i);td.append(b)}tr.append(td);body.append(tr);
   }
@@ -300,8 +301,10 @@ function runJoint(){
   if(x.bestUnknown)row('税后未知示例（不纳入前沿）',x.bestUnknown);
   if(x.bestImmigrationUnmet)row('移民约束未满足示例（不纳入前沿）',x.bestImmigrationUnmet);
   if(x.bestPensionAny)row('全候选最高年金（不保证可行）',x.bestPensionAny);
-  const sampled=x.frontier.length<=20?x.frontier:Array.from({length:20},(_,i)=>x.frontier[Math.round(i*(x.frontier.length-1)/19)]);
-  for(const [i,z] of sampled.entries())row('前沿候选 '+(i+1),z,true);
+  const sampled=(items,n)=>items.length<=n?items:Array.from({length:n},(_,i)=>items[Math.round(i*(items.length-1)/(n-1))]);
+  for(const [i,z] of sampled(x.frontier,20).entries())row('正常前沿 '+(i+1),z,true);
+  for(const [i,z] of sampled(x.riskFrontier,8).entries())row('风险承受前沿 '+(i+1),z,true);
+  for(const [i,z] of sampled(x.robustFrontier,12).entries())row('稳健前沿 '+(i+1),z,true);
   $('joint-error').textContent='';$('joint-output').hidden=false;$('joint-export').disabled=false;
  }catch(e){jointResult=null;jointShown=[];$('joint-output').hidden=true;$('joint-export').disabled=true;$('joint-error').textContent=e.message}
 }
@@ -346,9 +349,34 @@ $('hsp-import').onclick=()=>{
  }catch(e){$('hsp-import-note').textContent='复制失败：'+e.message}
 };
 
+
+const stressKeys=['income','spouse','interruption','expense','retirement','policy'],stressNumbers={'stress-loss':20,'stress-interrupt':3,'stress-expense-rise':20,'stress-retire':10,'stress-shift':100};
+const stressLabels={income:'主收入下降',spouse:'副收入停止',interruption:'参保缩短',expense:'生活成本上涨',retirement:'退休覆盖期延长',policy:'HSP收入档上移',combined:'多重压力叠加'};
+function readStress(){
+ const n=id=>{const v=$(id).value;if(v==='')throw Error('请填写压力测试参数');return Number(v)};
+ return {enabled:stressKeys.filter(k=>$('stress-'+k).checked),combined:$('stress-combined').checked,incomeLoss:n('stress-loss'),interruption:n('stress-interrupt'),expenseRise:n('stress-expense-rise'),retirementExtra:n('stress-retire'),policyShift:n('stress-shift')};
+}
+function renderStress(x){
+ const q=x.riskCounts,enabled=x.stress.scenarios.length;
+ $('stress-result').hidden=!enabled;
+ $('stress-summary').textContent=enabled?'正常可行/条件候选中，测试 '+q.evaluated+' 个；全部压力满足 '+q.all+' 个，部分满足 '+q.partial+' 个，无已满足压力 '+q.none+' 个；其中存在未知 '+q.unknown+' 个。正常 / 风险承受 / 稳健前沿：'+x.frontier.length+' / '+x.riskFrontier.length+' / '+x.robustFrontier.length+'。'+(x.conditional?' 未填生活费，所有“满足”仍为条件性。':''):'未启用压力测试';
+ const body=$('stress-rows');body.replaceChildren();
+ const moneyOr=v=>v===null?'—':money(v),yen=v=>fmt(v*10000,0)+' 円';
+ const names={pass:'通过',conditional:'待生活费',fail:'失败',unknown:'未知'},reasons={immigration_unmet:'移民约束',below_income_floor:'收入参考线',zero_saving_term:'积累期为0',cash_short:'现金流不足'};
+ for(const [label,z] of [['当前情景',x.actual],['正常最低收入',x.best.lowestIncome],['稳健最低收入',x.robustFrontier[0]]]){
+  if(!z?.stress)continue;
+  for(const r of z.stress.results){const tr=document.createElement('tr');for(const v of [label,stressLabels[r.id],money(r.gross),yen(r.monthlyPension),money(r.remaining),moneyOr(r.surplus),r.immigration?r.immigration.points+' 分 / '+(r.routeMet?'满足':'不满足'):'—',names[r.status]+(r.failures.length?'：'+r.failures.map(k=>reasons[k]).join('、'):'')]){const td=document.createElement('td');td.textContent=v;tr.append(td)}body.append(tr)}
+ }
+ $('stress-lowest').textContent=x.robustFrontier.length?money(x.robustFrontier[0].gross):'当前范围无全部满足候选';
+ $('stress-worst-saving').textContent=x.robustFrontier.length?yen(x.robustFrontier[0].stress.worstSaving/12):'—';
+ $('stress-worst-cash').textContent=x.robustFrontier.length?moneyOr(x.robustFrontier[0].stress.worstSurplus):'—';
+}
+for(const id of [...stressKeys.map(k=>'stress-'+k),'stress-combined',...Object.keys(stressNumbers)])$(id).addEventListener('input',()=>{const ctx=jointContext;invalidateJoint('压力条件已修改，请重新求解');jointContext=ctx;syncJointDefaults()});
+function resetStress(){for(const k of [...stressKeys,'combined'])$('stress-'+k).checked=false;for(const [id,v] of Object.entries(stressNumbers))$(id).value=v}
+
 $('joint-run').onclick=runJoint;
 $('joint-export').onclick=()=>{if(!jointResult)return;const blob=new Blob([JSON.stringify({schemaVersion:1,snapshot:SNAP.snapshotId,parameters:state,result:jointResult},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jppr-joint-frontier.local.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 
 for(const id of savingsIds)$(id).addEventListener('input',renderSavings);
 
-$('target-mode').onchange=()=>{const old=targetMode;try{targetMode=$('target-mode').value;state=validate(setDerived(clone(state)));fill();persist()}catch(e){targetMode=old;$('target-mode').value=old;$('error').textContent=e.message}};$('reset').onclick=()=>{targetMode='auto';spouseDraft=null;incomeMode='total';for(const id of ['reach-years','reach-ratio','reach-count'])$(id).value='';$('reach-target').value='historical';$('opt-min').value='0';$('opt-max').value='60';$('opt-counts').value='locked';$('opt-applied').textContent='';$('alloc-applied').textContent='';$('hsp-route').value='none';const hd=JPPRDecision.defaults(SNAP);fillHsp(hd.profile,hd.policy);$('hsp-import-note').textContent='';for(const [id,v] of Object.entries({'joint-min':'','joint-max':'','joint-step':'50','joint-split-step':'100','joint-ratio-step':'20','joint-ratio2-min':'0','joint-ratio2-max':'60','joint-main-years':'0','joint-second-years':'0','joint-assets':'0','joint-asset-step':'100'}))$(id).value=v;for(const [id,v] of Object.entries({'eff-raise':'100','eff-second':'100','eff-years':'1','eff-deposit':'100','eff-target':'100'}))$(id).value=v;for(const [id,v] of Object.entries({'alloc-mode':'free','alloc-main-min':'0','alloc-second-min':'0','alloc-second-max':'','alloc-years':'','alloc-ratio':'','alloc-count':'','alloc-extra':'0'}))$(id).value=v;for(const [id,v] of Object.entries({'save-target':'historical','save-years':'30','save-expense':'','save-taxmode':'tax','save-netratio':'75','save-mainage':'34','save-spouseage':'30','save-dependent':'yes'}))$(id).value=v;state=validate(setDerived(clone(DEFAULT)));fill();persist()};$('save').onclick=()=>{let payload=exportScenario(state,SNAP);let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='jp-pr-planner-scenario.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{try{let f=$('file').files[0];if(!f)return;if(f.size>1e6)throw Error('文件过大');let data=JSON.parse(await f.text());state=loadParameters(data,SNAP);targetMode='manual';spouseDraft=null;fill();persist()}catch(e){$('error').textContent='导入失败：'+e.message}finally{$('file').value=''}};state=validate(setDerived(state));fill();
+$('target-mode').onchange=()=>{const old=targetMode;try{targetMode=$('target-mode').value;state=validate(setDerived(clone(state)));fill();persist()}catch(e){targetMode=old;$('target-mode').value=old;$('error').textContent=e.message}};$('reset').onclick=()=>{targetMode='auto';spouseDraft=null;incomeMode='total';for(const id of ['reach-years','reach-ratio','reach-count'])$(id).value='';$('reach-target').value='historical';$('opt-min').value='0';$('opt-max').value='60';$('opt-counts').value='locked';$('opt-applied').textContent='';$('alloc-applied').textContent='';$('hsp-route').value='none';const hd=JPPRDecision.defaults(SNAP);fillHsp(hd.profile,hd.policy);$('hsp-import-note').textContent='';resetStress();for(const [id,v] of Object.entries({'joint-min':'','joint-max':'','joint-step':'50','joint-split-step':'100','joint-ratio-step':'20','joint-ratio2-min':'0','joint-ratio2-max':'60','joint-main-years':'0','joint-second-years':'0','joint-assets':'0','joint-asset-step':'100'}))$(id).value=v;for(const [id,v] of Object.entries({'eff-raise':'100','eff-second':'100','eff-years':'1','eff-deposit':'100','eff-target':'100'}))$(id).value=v;for(const [id,v] of Object.entries({'alloc-mode':'free','alloc-main-min':'0','alloc-second-min':'0','alloc-second-max':'','alloc-years':'','alloc-ratio':'','alloc-count':'','alloc-extra':'0'}))$(id).value=v;for(const [id,v] of Object.entries({'save-target':'historical','save-years':'30','save-expense':'','save-taxmode':'tax','save-netratio':'75','save-mainage':'34','save-spouseage':'30','save-dependent':'yes'}))$(id).value=v;state=validate(setDerived(clone(DEFAULT)));fill();persist()};$('save').onclick=()=>{let payload=exportScenario(state,SNAP);let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='jp-pr-planner-scenario.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{try{let f=$('file').files[0];if(!f)return;if(f.size>1e6)throw Error('文件过大');let data=JSON.parse(await f.text());state=loadParameters(data,SNAP);targetMode='manual';spouseDraft=null;fill();persist()}catch(e){$('error').textContent='导入失败：'+e.message}finally{$('file').value=''}};state=validate(setDerived(state));fill();

@@ -179,11 +179,31 @@ function immigrationConstraint(snapshot,config,data){
  return {route,profile,policy,required,h70,h80,jskip,asOf:data.asOf,evaluate};
 }
 
+
+// Each stress is a deterministic counterfactual, not an event probability.
+// Income shocks are sustained over the modeled horizon; interruption changes
+// earnings-pension duration only. Basic pension and saving horizon stay fixed.
+function stressScenarios(config={},immigration=null){
+ const keys=['income','spouse','interruption','expense','retirement','policy'];
+ const enabled=[...new Set(config.enabled??[])],incomeLoss=config.incomeLoss??20,interruption=config.interruption??3,expenseRise=config.expenseRise??20,retirementExtra=config.retirementExtra??10,policyShift=config.policyShift??100;
+ if(!enabled.every(k=>keys.includes(k))||!ok(incomeLoss,0,100)||!Number.isInteger(interruption)||!ok(interruption,0,80)||!ok(expenseRise,0,1000)||!Number.isInteger(retirementExtra)||!ok(retirementExtra,0,80)||!Number.isInteger(policyShift)||!ok(policyShift,0,500)||config.combined!==undefined&&typeof config.combined!=='boolean')throw Error('压力测试参数无效');
+ if(enabled.includes('policy')&&(!immigration||!['hsp70','hsp80'].includes(immigration.route)))throw Error('HSP政策压力需要启用HSP70或HSP80路径');
+ const scenarios=enabled.map(k=>({id:k,keys:[k]}));
+ if(config.combined&&enabled.length>1)scenarios.push({id:'combined',keys:[...enabled]});
+ return {scenarios,incomeLoss,interruption,expenseRise,retirementExtra,policyShift,combined:!!config.combined};
+}
+
 function optimizeJoint(d,snapshot,options={},netAt=()=>null){
  const r=E.calc(d,snapshot),a=d.personal,p=d.policy,s=d.scenario,has2=a.adultCount===2;
  const currentMain=a.salary+a.bonus,currentSecond=has2?a.salary2+a.bonus2:0;
  const mode=options.target??'historical',floor=mode==='historical'?r.inc:r.referenceGross,target=mode==='historical'?p.target*12:r.policyAnnual;
  const immigration=immigrationConstraint(snapshot,options.immigration,options.immigrationData),routeFloor=immigration?.required??0;
+ const stress=stressScenarios(options.stress,immigration);
+ const stressedImmigration=stress.scenarios.some(z=>z.keys.includes('policy'))?immigrationConstraint(snapshot,{route:immigration.route,profile:immigration.profile,policy:{mode:'hypothetical_shift',salaryShift:Math.min(500,(immigration.policy.mode==='hypothetical_shift'?immigration.policy.salaryShift:0)+stress.policyShift)}},options.immigrationData):null;
+ if(stressedImmigration&&immigration.policy.mode==='hypothetical_shift'&&immigration.policy.salaryShift+stress.policyShift>500)throw Error('基准与压力政策累计上移不得超过500万');
+ const stressedFloor=stressedImmigration?Math.max(immigration.evaluate(0).floor,stressedImmigration.evaluate(0).floor):0;
+ const stressMainAnchors=[routeFloor,stressedImmigration?Math.max(stressedFloor,stressedImmigration.required??0):0];
+ if(stress.scenarios.some(z=>z.keys.includes('income'))&&stress.incomeLoss<100){for(const v of [...stressMainAnchors,floor])stressMainAnchors.push(v/(1-stress.incomeLoss/100))}
  const defaultFloor=Math.max(floor,routeFloor);
  const minGross=options.minGross??defaultFloor,maxGross=options.maxGross??Math.max(r.gross,minGross+300),grossStep=options.grossStep??50,splitStep=options.splitStep??100;
  const mainMin=options.minMain??0,secondMin=options.minSecond??0,secondMax=options.maxSecond??10000,secondMode=options.secondMode??'free';
@@ -200,7 +220,7 @@ function optimizeJoint(d,snapshot,options={},netAt=()=>null){
   for(const v of anchors)if(v>=low&&v<=high)set.add(v);
   return [...set].sort((a,b)=>a-b).filter((v,i,arr)=>!i||v-arr[i-1]>eps);
  }
- const incomes=grid(minGross,maxGross,grossStep,[r.gross,floor,r.combined,routeFloor,routeFloor+secondMin,routeFloor+currentSecond]),assets=grid(0,assetBudget,assetStep),ys1=grid(a.workYears,a.workYears+mainExtension,1),ys2=grid(secondYears,secondYears+secondExtension,1,[a.workYears2]);
+ const incomes=grid(minGross,maxGross,grossStep,[r.gross,floor,r.combined,...stressMainAnchors.flatMap(v=>[v,v+secondMin,v+currentSecond])]),assets=grid(0,assetBudget,assetStep),ys1=grid(a.workYears,a.workYears+mainExtension,1),ys2=grid(secondYears,secondYears+secondExtension,1,[a.workYears2]);
  const ratios1=grid(lo,hi,ratioStep,[ratio1]),ratios2=grid(lo2,hi2,ratioStep,[ratio2,options.secondPercent??ratio2]);
  const base=r.actual-(r.acc1+r.acc2)*p.rate,factor=s.assetYears*(1+s.buffer/100);
  // Add exact rounded bonus at salary-cap transitions; a coarse ratio grid alone
@@ -222,7 +242,7 @@ function optimizeJoint(d,snapshot,options={},netAt=()=>null){
   let low=secondMin,high=Math.min(secondMax,gross-mainMin);
   if(!has2||secondMode==='none'){low=Math.max(low,0);high=Math.min(high,0)}
   if(secondMode==='fixed'){low=Math.max(low,currentSecond);high=Math.min(high,currentSecond)}
-  for(const second of grid(low,high,splitStep,[currentSecond,gross/2,0,gross-routeFloor])){
+  for(const second of grid(low,high,splitStep,[currentSecond,gross/2,0,...stressMainAnchors.map(v=>gross-v)])){
    const main=gross-second;
    const mixes1=main>eps?mixes(main,ratios1,counts,lo,hi):[[0,a.bonusCount]];
    const mixes2=second>eps?mixes(second,ratios2,[count2],lo2,hi2):[[0,a.bonusCount2]];
@@ -250,18 +270,45 @@ function optimizeJoint(d,snapshot,options={},netAt=()=>null){
   const status=route&&!route.meets?'immigration_unmet':!incomeMet?'below_income_floor':saving===null?'zero_saving_term':net===null?'tax_unknown':afterSaving<-eps?'cash_short':expense===null?'conditional':surplus>=-eps?'feasible':'cash_short';
   return {gross,main,second,personal,ratio1:r1,ratio2:r2,addedAssets,assets:s.assets+addedAssets,monthlyPension:annual/12,monthlyGap:gap/12,asset,remaining,saving,net,extraCost,afterSaving,surplus,status,immigration:route};
  }
+ function assess(z){
+  const results=stress.scenarios.map(sc=>{
+   const k=sc.keys,x={...z.personal};
+   if(k.includes('income')){x.salary*=1-stress.incomeLoss/100;x.bonus*=1-stress.incomeLoss/100}
+   if(k.includes('spouse')){x.salary2=0;x.bonus2=0;x.workYears2=0}
+   if(k.includes('interruption')){x.workYears=Math.max(0,x.workYears-stress.interruption);x.workYears2=Math.max(0,x.workYears2-stress.interruption)}
+   const main=x.salary+x.bonus,second=has2?x.salary2+x.bonus2:0,gross=main+second;
+   const annual=base+p.rate*(acc(x.salary,x.bonus,x.bonusCount,x.workYears,x.startMonth)+(has2?acc(x.salary2,x.bonus2,x.bonusCount2,x.workYears2,x.startMonth2):0));
+   const gap=Math.max(0,target-annual),retirementYears=s.assetYears+(k.includes('retirement')?stress.retirementExtra:0),asset=gap*retirementYears*(1+s.buffer/100),remaining=Math.max(0,asset-z.assets);
+   const saving=savingYears?remaining/savingYears:remaining<=eps?0:null;
+   const key=JSON.stringify([x.salary,x.bonus,x.bonusCount,x.salary2,x.bonus2,x.bonusCount2]);if(!netCache.has(key)){const v=netAt(x);netCache.set(key,typeof v==='number'&&Number.isFinite(v)&&v>=0?v:null)}
+   const net=netCache.get(key),cost=main>0&&second>0?extra*12:0,mult=k.includes('expense')?1+stress.expenseRise/100:1;
+   const afterSaving=net===null||saving===null?null:net-cost*mult-saving;
+   const surplus=afterSaving===null||expense===null?null:afterSaving-expense*12*mult;
+   const route=k.includes('policy')?stressedImmigration.evaluate(main):immigration?immigration.evaluate(main):null;
+   const routeMet=!route||route.meets&&(!k.includes('policy')||main>=stressedFloor);
+   const failures=[];
+   if(!routeMet)failures.push('immigration_unmet');if(gross+eps<floor)failures.push('below_income_floor');
+   if(saving===null)failures.push('zero_saving_term');if(afterSaving!==null&&(afterSaving<-eps||surplus!==null&&surplus<-eps))failures.push('cash_short');
+   const status=failures.length?'fail':net===null?'unknown':expense===null?'conditional':'pass';
+   return {id:sc.id,keys:k,status,failures,main,second,gross,monthlyPension:annual/12,monthlyGap:gap/12,asset,remaining,saving,net,afterSaving,surplus,retirementYears,immigration:route,routeMet};
+  });
+  const passed=results.filter(x=>x.status==='pass').length,conditional=results.filter(x=>x.status==='conditional').length,failed=results.filter(x=>x.status==='fail').length,unknown=results.filter(x=>x.status==='unknown').length;
+  const all=results.length>0&&passed+conditional===results.length;
+  const values=[z,...results],worstSaving=values.some(x=>x.saving===null)?null:Math.max(...values.map(x=>x.saving)),worstCash=values.some(x=>x.afterSaving===null)?null:Math.min(...values.map(x=>x.afterSaving)),worstSurplus=values.some(x=>x.surplus===null)?null:Math.min(...values.map(x=>x.surplus));
+  return {results,passed,conditional,failed,unknown,all,worstSaving,worstCash,worstSurplus};
+ }
  const actual=measure(r.gross,currentMain,currentSecond,currentMain?a.bonus/currentMain*100:0,a.bonusCount,currentSecond?a.bonus2/currentSecond*100:0,a.bonusCount2,a.workYears,a.workYears2,0,true);
- const frontier=[],countsByStatus={},best={lowestIncome:null,leastSecond:null,leastAssets:null,leastSaving:null,highestCash:null,highestPension:null,leastMainYears:null,leastSecondYears:null};
+ if(stress.scenarios.length)actual.stress=assess(actual);
+ const frontier=[],riskFrontier=[],robustFrontier=[],riskCounts={evaluated:0,all:0,partial:0,none:0,unknown:0},countsByStatus={},best={lowestIncome:null,leastSecond:null,leastAssets:null,leastSaving:null,highestCash:null,highestPension:null,leastMainYears:null,leastSecondYears:null};
  // Minimize gross, secondary income, extra capital, both contribution durations,
  // and required annual saving; maximize annual disposable cash after saving.
  // Pension excess is intentionally not a separate objective after coverage.
  const vector=z=>[z.gross,z.second,z.addedAssets,z.personal.workYears,z.personal.workYears2,z.saving,-z.afterSaving];
  function relation(x,y){let better=false;for(let i=0;i<x.length;i++){if(x[i]>y[i]+eps)return false;if(x[i]<y[i]-eps)better=true}return better?'dominates':'equal'}
- function insert(z){
-  const v=vector(z);
-  for(const e of frontier)if(relation(e.v,v))return;
-  for(let i=frontier.length-1;i>=0;i--)if(relation(v,frontier[i].v)==='dominates')frontier.splice(i,1);
-  frontier.push({v,z});
+ function insert(z,front=frontier,v=vector(z)){
+  for(const e of front)if(relation(e.v,v))return;
+  for(let i=front.length-1;i>=0;i--)if(relation(v,front[i].v)==='dominates')front.splice(i,1);
+  front.push({v,z});
  }
  let bestUnknown=null,bestPensionAny=null,bestImmigrationUnmet=null;
  for(const b of blocks)for(const [r1,n1] of b.mixes1)for(const [r2,n2] of b.mixes2)for(const y1 of b.y1)for(const y2 of b.y2)for(const added of assets){
@@ -271,6 +318,14 @@ function optimizeJoint(d,snapshot,options={},netAt=()=>null){
   if(z.status==='immigration_unmet'&&(!bestImmigrationUnmet||z.immigration.points>bestImmigrationUnmet.immigration.points||z.immigration.points===bestImmigrationUnmet.immigration.points&&z.main>bestImmigrationUnmet.main))bestImmigrationUnmet=z;
   if(z.status==='tax_unknown'&&(!bestUnknown||z.remaining<bestUnknown.remaining-eps))bestUnknown=z;
   if(z.status!=='feasible'&&z.status!=='conditional')continue;
+  if(stress.scenarios.length){
+   const q=z.stress=assess(z);riskCounts.evaluated++;
+   const known=q.passed+q.conditional;
+   if(q.all)riskCounts.all++;else if(known)riskCounts.partial++;else riskCounts.none++;
+   if(q.unknown)riskCounts.unknown++;
+   if(known)insert(z,riskFrontier,[...vector(z),-known,q.unknown]);
+   if(q.all)insert(z,robustFrontier,[z.gross,z.second,z.addedAssets,z.personal.workYears,z.personal.workYears2,q.worstSaving,-q.worstCash]);
+  }
   insert(z);
  }
  const result=frontier.map(x=>x.z).sort((a,b)=>a.gross-b.gross||a.second-b.second||a.addedAssets-b.addedAssets||a.personal.workYears-b.personal.workYears||a.personal.workYears2-b.personal.workYears2||a.saving-b.saving||b.afterSaving-a.afterSaving);
@@ -278,8 +333,9 @@ function optimizeJoint(d,snapshot,options={},netAt=()=>null){
  for(const z of result)for(const [key,fn] of Object.entries(fields))if(!best[key]||fn(z)<fn(best[key])-eps)best[key]=z;
  // Highest pension over admitted candidates, including those dominated on cost/coverage,
  // is intentionally not claimed: best.highestPension is only a frontier representative.
- return {actual,frontier:result,best,bestUnknown,bestPensionAny,bestImmigrationUnmet,immigration:immigration?{route:immigration.route,profile:immigration.profile,policy:immigration.policy,required:immigration.required,h70:immigration.h70,h80:immigration.h80,jskip:immigration.jskip,asOf:immigration.asOf}:null,count,countsByStatus,target:target/12,incomeFloor:floor,savingYears,expense,extra,assetBudget,limit,conditional:expense===null,objectives:['gross','second','addedAssets','workYears','workYears2','saving','negativeAfterSaving'],sampled:true};
+ const risk=riskFrontier.map(x=>x.z).sort((a,b)=>a.gross-b.gross||a.second-b.second||a.addedAssets-b.addedAssets),robust=robustFrontier.map(x=>x.z).sort((a,b)=>a.gross-b.gross||a.second-b.second||a.addedAssets-b.addedAssets);
+ return {actual,frontier:result,riskFrontier:risk,robustFrontier:robust,riskCounts,stress,best,bestUnknown,bestPensionAny,bestImmigrationUnmet,immigration:immigration?{route:immigration.route,profile:immigration.profile,policy:immigration.policy,required:immigration.required,h70:immigration.h70,h80:immigration.h80,jskip:immigration.jskip,asOf:immigration.asOf}:null,count,countsByStatus,target:target/12,incomeFloor:floor,savingYears,expense,extra,assetBudget,limit,conditional:expense===null,objectives:['gross','second','addedAssets','workYears','workYears2','saving','negativeAfterSaving'],sampled:true};
 }
 
-return {optimizeSalary,optimizeAllocation,substitutionAnalysis,optimizeJoint,immigrationConstraint};
+return {optimizeSalary,optimizeAllocation,substitutionAnalysis,optimizeJoint,immigrationConstraint,stressScenarios};
 });

@@ -106,3 +106,23 @@ test('HSP default range contains threshold and explicit infeasible range stays u
  const x=O.optimizeJoint(d,S,opts,()=>750);assert.equal(x.best.lowestIncome.main,1000);
  const y=O.optimizeJoint(d,S,{...opts,minGross:900,maxGross:950},()=>750);assert.equal(y.frontier.length,0);assert.equal(y.countsByStatus.immigration_unmet,y.count);
 });
+
+test('stress recomputes income pension assets cash and combined risks before frontier filtering',()=>{
+ const d=E.defaults(S),net=x=>.75*(x.salary+x.bonus+x.salary2+x.bonus2),before=JSON.stringify(d);
+ const opts={minGross:900,maxGross:1200,grossStep:100,secondMode:'none',minPercent:0,maxPercent:0,monthlyExpense:40,stress:{enabled:['income','interruption','expense','retirement'],combined:true}};
+ const x=O.optimizeJoint(d,S,opts,net);assert.ok(x.frontier.length);assert.ok(x.robustFrontier.length);
+ assert.equal(x.riskCounts.evaluated,x.countsByStatus.feasible);assert.equal(x.riskCounts.all+x.riskCounts.partial+x.riskCounts.none,x.riskCounts.evaluated);
+ assert.ok(x.robustFrontier.every(z=>z.stress.all&&z.stress.passed===5));
+ assert.ok(x.robustFrontier[0].gross>=x.best.lowestIncome.gross);
+ const a=x.actual,r=a.stress.results.find(z=>z.id==='retirement');near(r.asset,a.asset*40/30);
+ const loss=a.stress.results.find(z=>z.id==='income');near(loss.gross,720);assert.equal(loss.status,'fail');assert.ok(loss.failures.includes('below_income_floor'));
+ assert.equal(a.stress.results.find(z=>z.id==='combined').status,'fail');assert.equal(JSON.stringify(d),before);
+});
+test('stress HSP policy and unknown taxes never count as passed',()=>{
+ const d=E.defaults(S),hd=D.defaults(S),opts={minGross:900,maxGross:1100,grossStep:100,secondMode:'none',minPercent:0,maxPercent:0,immigration:{route:'hsp80',profile:hd.profile,policy:hd.policy},immigrationData:T,monthlyExpense:30,stress:{enabled:['policy'],policyShift:100}};
+ const x=O.optimizeJoint(d,S,opts,()=>750);assert.equal(x.robustFrontier[0].main,1000);assert.equal(x.actual.stress.results[0].status,'fail');
+ const u=O.optimizeJoint(d,S,{...opts,immigration:null,stress:{enabled:['income'],incomeLoss:10},minGross:1000,maxGross:1000},p=>p.salary+p.bonus<950?null:750);
+ assert.equal(u.robustFrontier.length,0);assert.ok(u.riskCounts.unknown>0);
+ assert.throws(()=>O.optimizeJoint(d,S,{stress:{enabled:['policy']}}),/HSP/);
+ const c=O.optimizeJoint(d,S,{...opts,monthlyExpense:null},()=>750);assert.ok(c.robustFrontier.every(z=>z.stress.conditional===1&&z.stress.passed===0));
+});
