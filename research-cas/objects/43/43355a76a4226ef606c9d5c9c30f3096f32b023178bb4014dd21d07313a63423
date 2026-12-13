@@ -1,0 +1,9 @@
+{
+  "batches": 1,
+  "history": 5,
+  "distinctCandidates": 5,
+  "metadataOnly": 5,
+  "excludedCurrentRegime": 5,
+  "linked": 0,
+  "publication": "not_applied"
+}

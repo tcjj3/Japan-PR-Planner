@@ -1,0 +1,71 @@
+{
+  "status": "prospective_greedy_pair_coverage",
+  "structure": "couple_only",
+  "household": 2,
+  "route": "all",
+  "budget": 4,
+  "gridPoints": 162,
+  "uniquePatterns": 482,
+  "totalPairs": 13041,
+  "distinguishedPairs": 11448,
+  "selected": [
+    {
+      "scenario": {
+        "structure": "couple_only",
+        "household": 2,
+        "age": 25,
+        "pension": 22,
+        "assets": 1500,
+        "income": 849.62
+      },
+      "newPairs": 5832,
+      "cumulativePairs": 5832,
+      "fraction": 0.4472049689440994,
+      "standalonePairs": 5832
+    },
+    {
+      "scenario": {
+        "structure": "couple_only",
+        "household": 2,
+        "age": 45,
+        "pension": 20,
+        "assets": 300,
+        "income": 1099.62
+      },
+      "newPairs": 3240,
+      "cumulativePairs": 9072,
+      "fraction": 0.6956521739130435,
+      "standalonePairs": 5832
+    },
+    {
+      "scenario": {
+        "structure": "couple_only",
+        "household": 2,
+        "age": 25,
+        "pension": 22,
+        "assets": 1500,
+        "income": 949.62
+      },
+      "newPairs": 1620,
+      "cumulativePairs": 10692,
+      "fraction": 0.8198757763975155,
+      "standalonePairs": 5832
+    },
+    {
+      "scenario": {
+        "structure": "couple_only",
+        "household": 2,
+        "age": 25,
+        "pension": 15,
+        "assets": 1500,
+        "income": 1099.62
+      },
+      "newPairs": 756,
+      "cumulativePairs": 11448,
+      "fraction": 0.8778467908902692,
+      "standalonePairs": 5130
+    }
+  ],
+  "officialThreshold": null,
+  "note": "Equal unordered parameter-point pairs, robust opposite predictions only; greedy coverage, not globally optimal or approval probability. One cohort per run; no actual cases generated."
+}

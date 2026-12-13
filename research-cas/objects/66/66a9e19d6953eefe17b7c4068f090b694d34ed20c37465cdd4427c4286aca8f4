@@ -1,0 +1,5622 @@
+{
+  "sha256": "42f2e71003ebb30734cf0f49f83f6dd23ca25dd05c949672a83c72d5e0cf971d",
+  "body": {
+    "schemaVersion": 1,
+    "asOf": "2026-12-13",
+    "inputs": {
+      "data/research/household-income-2025.json": "7c7b51e0baeadd752931efedff590cb3b0b3371d1b42b2e3d8d10cfab4e20242",
+      "data/research/feasible-models.json": "c8f9729c6d1fec1ed58a67134c28fd49a83f50b3b036c84324db23458335ce4b",
+      "data/research/case-observations-2026.json": "ddcdc4eeb6f828306ee262443947e6ff789d3f2ce6e0100830e630e97db7b310",
+      "data/research/multidimensional-observations.json": "9679dbe111a02fa97b89fd485986f0eb849921fd8ee9dee9d0f04f2fa73371b7",
+      "data/research/design-config.json": "f576d767ac8d8fa25ddd335e9b189e2f04dfa5f349f48b5e9ffd516ac87be839",
+      "src/design.js": "7ac80b293115c98ed72f88c237e7c13ad6003818b51b8533cb3da9255f006130",
+      "src/feasible.js": "3b577ca22b1894cbd4323d2927e918b17ea6fb7554c8338c581eda94d7c47abb",
+      "src/calibration.js": "efdc4968e81372098b6bd94dbef753ef2f12c6fc82b2af2aa7ba372c78d4616e",
+      "src/design-receipt.js": "719578b8b107944176f776da55b88ea7ce1fffff7cd9ef332691ea6e10be1243"
+    },
+    "grids": {
+      "headcount": {
+        "status": "no_comparable_full_cases",
+        "officialThreshold": null,
+        "fittedParameters": null,
+        "caseCount": 0,
+        "independentPublishers": 0,
+        "excludedCases": [
+          {
+            "id": "yx-a",
+            "regime": "transition_income",
+            "reason": "not_full_guideline"
+          },
+          {
+            "id": "yx-b",
+            "regime": "transition_income",
+            "reason": "not_full_guideline"
+          },
+          {
+            "id": "jvs-hsp80",
+            "regime": "old",
+            "reason": "not_full_guideline"
+          }
+        ],
+        "counts": {
+          "unconstrained": 162,
+          "conditional_tension": 0,
+          "conditional_ambiguous": 0,
+          "conditionally_consistent": 0
+        },
+        "candidates": [
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          }
+        ]
+      },
+      "couple_only": {
+        "status": "no_comparable_full_cases",
+        "officialThreshold": null,
+        "fittedParameters": null,
+        "caseCount": 0,
+        "independentPublishers": 0,
+        "excludedCases": [
+          {
+            "id": "yx-a",
+            "regime": "transition_income",
+            "reason": "not_full_guideline"
+          },
+          {
+            "id": "yx-b",
+            "regime": "transition_income",
+            "reason": "not_full_guideline"
+          },
+          {
+            "id": "jvs-hsp80",
+            "regime": "old",
+            "reason": "not_full_guideline"
+          }
+        ],
+        "counts": {
+          "unconstrained": 162,
+          "conditional_tension": 0,
+          "conditional_ambiguous": 0,
+          "conditionally_consistent": 0
+        },
+        "candidates": [
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "fixed_capital",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "age_scaled",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.5,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 450,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 500,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 20,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 23.7279,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 20,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 30,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 0
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 10
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          },
+          {
+            "model": "future_savings",
+            "parameters": {
+              "anchor": 550,
+              "pensionMonthly": 25,
+              "years": 35,
+              "retirementAge": 65,
+              "minAge": 20,
+              "ageFloor": 0.25,
+              "annualSavings": 20
+            },
+            "diagnostics": [],
+            "status": "unconstrained"
+          }
+        ]
+      }
+    },
+    "plans": {
+      "model_equal": {
+        "status": "prospective_design_only",
+        "weighting": "model_equal",
+        "uncertainty": {
+          "age": 1,
+          "income": 10,
+          "pension": 0.5,
+          "assets": 25
+        },
+        "evaluated": 2400,
+        "excludedModelCountAcrossStructureRuns": 0,
+        "officialThreshold": null,
+        "ranked": [
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "couple_only",
+              "age": 34,
+              "pension": 18,
+              "assets": 2000,
+              "income": 949.62
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 10,
+                "no": 15,
+                "unknown": 2,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 34,
+                "no": 18,
+                "unknown": 2,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 34,
+                "no": 37,
+                "unknown": 10,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 78,
+              "no": 70,
+              "unknown": 14
+            },
+            "entropyLowerBits": 0.9923514216221329,
+            "entropyUpperBits": 1,
+            "robustCrossModelDisagreement": 0.43438500228623694,
+            "weighting": "model_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "headcount",
+              "age": 34,
+              "pension": 18,
+              "assets": 2000,
+              "income": 905.8
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 10,
+                "no": 15,
+                "unknown": 2,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 34,
+                "no": 18,
+                "unknown": 2,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 34,
+                "no": 37,
+                "unknown": 10,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 78,
+              "no": 70,
+              "unknown": 14
+            },
+            "entropyLowerBits": 0.9923514216221329,
+            "entropyUpperBits": 1,
+            "robustCrossModelDisagreement": 0.43438500228623694,
+            "weighting": "model_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "couple_only",
+              "age": 25,
+              "pension": 18,
+              "assets": 2000,
+              "income": 949.62
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 10,
+                "no": 15,
+                "unknown": 2,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 36,
+                "no": 18,
+                "unknown": 0,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 38,
+                "no": 35,
+                "unknown": 8,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 84,
+              "no": 68,
+              "unknown": 10
+            },
+            "entropyLowerBits": 0.989701746589448,
+            "entropyUpperBits": 0.9999877838819206,
+            "robustCrossModelDisagreement": 0.45297972869989334,
+            "weighting": "model_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "headcount",
+              "age": 25,
+              "pension": 18,
+              "assets": 2000,
+              "income": 905.8
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 10,
+                "no": 15,
+                "unknown": 2,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 36,
+                "no": 18,
+                "unknown": 0,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 38,
+                "no": 35,
+                "unknown": 8,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 84,
+              "no": 68,
+              "unknown": 10
+            },
+            "entropyLowerBits": 0.989701746589448,
+            "entropyUpperBits": 0.9999877838819206,
+            "robustCrossModelDisagreement": 0.45297972869989334,
+            "weighting": "model_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "couple_only",
+              "age": 45,
+              "pension": 18,
+              "assets": 2000,
+              "income": 949.62
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 10,
+                "no": 15,
+                "unknown": 2,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 28,
+                "no": 20,
+                "unknown": 6,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 32,
+                "no": 39,
+                "unknown": 10,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 70,
+              "no": 74,
+              "unknown": 18
+            },
+            "entropyLowerBits": 0.9849831217323606,
+            "entropyUpperBits": 1,
+            "robustCrossModelDisagreement": 0.4063404968754763,
+            "weighting": "model_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "headcount",
+              "age": 45,
+              "pension": 18,
+              "assets": 2000,
+              "income": 905.8
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 10,
+                "no": 15,
+                "unknown": 2,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 28,
+                "no": 20,
+                "unknown": 6,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 32,
+                "no": 39,
+                "unknown": 10,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 70,
+              "no": 74,
+              "unknown": 18
+            },
+            "entropyLowerBits": 0.9849831217323606,
+            "entropyUpperBits": 1,
+            "robustCrossModelDisagreement": 0.4063404968754763,
+            "weighting": "model_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "couple_only",
+              "age": 55,
+              "pension": 20,
+              "assets": 1500,
+              "income": 949.62
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 10,
+                "no": 13,
+                "unknown": 4,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 24,
+                "no": 22,
+                "unknown": 8,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 34,
+                "no": 35,
+                "unknown": 12,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 68,
+              "no": 70,
+              "unknown": 24
+            },
+            "entropyLowerBits": 0.9772930791745786,
+            "entropyUpperBits": 1,
+            "robustCrossModelDisagreement": 0.3633592440176802,
+            "weighting": "model_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "headcount",
+              "age": 55,
+              "pension": 20,
+              "assets": 1500,
+              "income": 905.8
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 10,
+                "no": 13,
+                "unknown": 4,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 24,
+                "no": 22,
+                "unknown": 8,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 34,
+                "no": 35,
+                "unknown": 12,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 68,
+              "no": 70,
+              "unknown": 24
+            },
+            "entropyLowerBits": 0.9772930791745786,
+            "entropyUpperBits": 1,
+            "robustCrossModelDisagreement": 0.3633592440176802,
+            "weighting": "model_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "couple_only",
+              "age": 34,
+              "pension": 24,
+              "assets": 100,
+              "income": 949.62
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 8,
+                "no": 13,
+                "unknown": 6,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 24,
+                "no": 20,
+                "unknown": 10,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 40,
+                "no": 31,
+                "unknown": 10,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 72,
+              "no": 64,
+              "unknown": 26
+            },
+            "entropyLowerBits": 0.9772930791745786,
+            "entropyUpperBits": 1,
+            "robustCrossModelDisagreement": 0.3426306965401616,
+            "weighting": "model_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "headcount",
+              "age": 34,
+              "pension": 24,
+              "assets": 100,
+              "income": 905.8
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 8,
+                "no": 13,
+                "unknown": 6,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 24,
+                "no": 20,
+                "unknown": 10,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 40,
+                "no": 31,
+                "unknown": 10,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 72,
+              "no": 64,
+              "unknown": 26
+            },
+            "entropyLowerBits": 0.9772930791745786,
+            "entropyUpperBits": 1,
+            "robustCrossModelDisagreement": 0.3426306965401616,
+            "weighting": "model_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "couple_only",
+              "age": 65,
+              "pension": 22,
+              "assets": 1000,
+              "income": 949.62
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 14,
+                "no": 11,
+                "unknown": 2,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 28,
+                "no": 22,
+                "unknown": 4,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 42,
+                "no": 33,
+                "unknown": 6,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 84,
+              "no": 66,
+              "unknown": 12
+            },
+            "entropyLowerBits": 0.9751190649408661,
+            "entropyUpperBits": 0.9990102708804813,
+            "robustCrossModelDisagreement": 0.4224965706447188,
+            "weighting": "model_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "headcount",
+              "age": 65,
+              "pension": 22,
+              "assets": 1000,
+              "income": 905.8
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 14,
+                "no": 11,
+                "unknown": 2,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 28,
+                "no": 22,
+                "unknown": 4,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 42,
+                "no": 33,
+                "unknown": 6,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 84,
+              "no": 66,
+              "unknown": 12
+            },
+            "entropyLowerBits": 0.9751190649408661,
+            "entropyUpperBits": 0.9990102708804813,
+            "robustCrossModelDisagreement": 0.4224965706447188,
+            "weighting": "model_equal"
+          }
+        ],
+        "note": "Rank is robust binary split entropy of the chosen finite grid; no approval probability, no claim of sample availability. Equal model weights give each family equal total mass, grid weights give each point equal mass."
+      },
+      "grid_equal": {
+        "status": "prospective_design_only",
+        "weighting": "grid_equal",
+        "uncertainty": {
+          "age": 1,
+          "income": 10,
+          "pension": 0.5,
+          "assets": 25
+        },
+        "evaluated": 2400,
+        "excludedModelCountAcrossStructureRuns": 0,
+        "officialThreshold": null,
+        "ranked": [
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "couple_only",
+              "age": 45,
+              "pension": 18,
+              "assets": 2000,
+              "income": 949.62
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 10,
+                "no": 15,
+                "unknown": 2,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 28,
+                "no": 20,
+                "unknown": 6,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 32,
+                "no": 39,
+                "unknown": 10,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 70,
+              "no": 74,
+              "unknown": 18
+            },
+            "entropyLowerBits": 0.9866554896538048,
+            "entropyUpperBits": 1,
+            "robustCrossModelDisagreement": 0.4063404968754763,
+            "weighting": "grid_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "headcount",
+              "age": 45,
+              "pension": 18,
+              "assets": 2000,
+              "income": 905.8
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 10,
+                "no": 15,
+                "unknown": 2,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 28,
+                "no": 20,
+                "unknown": 6,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 32,
+                "no": 39,
+                "unknown": 10,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 70,
+              "no": 74,
+              "unknown": 18
+            },
+            "entropyLowerBits": 0.9866554896538048,
+            "entropyUpperBits": 1,
+            "robustCrossModelDisagreement": 0.4063404968754763,
+            "weighting": "grid_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "couple_only",
+              "age": 34,
+              "pension": 18,
+              "assets": 2000,
+              "income": 949.62
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 10,
+                "no": 15,
+                "unknown": 2,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 34,
+                "no": 18,
+                "unknown": 2,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 34,
+                "no": 37,
+                "unknown": 10,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 78,
+              "no": 70,
+              "unknown": 14
+            },
+            "entropyLowerBits": 0.9866554896538047,
+            "entropyUpperBits": 1,
+            "robustCrossModelDisagreement": 0.43438500228623694,
+            "weighting": "grid_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "headcount",
+              "age": 34,
+              "pension": 18,
+              "assets": 2000,
+              "income": 905.8
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 10,
+                "no": 15,
+                "unknown": 2,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 34,
+                "no": 18,
+                "unknown": 2,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 34,
+                "no": 37,
+                "unknown": 10,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 78,
+              "no": 70,
+              "unknown": 14
+            },
+            "entropyLowerBits": 0.9866554896538047,
+            "entropyUpperBits": 1,
+            "robustCrossModelDisagreement": 0.43438500228623694,
+            "weighting": "grid_equal"
+          },
+          {
+            "scenario": {
+              "household": 1,
+              "structure": "headcount",
+              "age": 25,
+              "pension": 18,
+              "assets": 1000,
+              "income": 700
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 6,
+                "no": 18,
+                "unknown": 3,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 36,
+                "no": 9,
+                "unknown": 9,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 27,
+                "no": 45,
+                "unknown": 9,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 69,
+              "no": 72,
+              "unknown": 21
+            },
+            "entropyLowerBits": 0.9841095278800531,
+            "entropyUpperBits": 1,
+            "robustCrossModelDisagreement": 0.41769547325102874,
+            "weighting": "grid_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "couple_only",
+              "age": 25,
+              "pension": 18,
+              "assets": 1000,
+              "income": 1099.62
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 6,
+                "no": 18,
+                "unknown": 3,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 36,
+                "no": 9,
+                "unknown": 9,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 27,
+                "no": 45,
+                "unknown": 9,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 69,
+              "no": 72,
+              "unknown": 21
+            },
+            "entropyLowerBits": 0.9841095278800531,
+            "entropyUpperBits": 1,
+            "robustCrossModelDisagreement": 0.41769547325102874,
+            "weighting": "grid_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "headcount",
+              "age": 25,
+              "pension": 18,
+              "assets": 1000,
+              "income": 1055.8
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 6,
+                "no": 18,
+                "unknown": 3,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 36,
+                "no": 9,
+                "unknown": 9,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 27,
+                "no": 45,
+                "unknown": 9,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 69,
+              "no": 72,
+              "unknown": 21
+            },
+            "entropyLowerBits": 0.9841095278800531,
+            "entropyUpperBits": 1,
+            "robustCrossModelDisagreement": 0.41769547325102874,
+            "weighting": "grid_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "couple_only",
+              "age": 25,
+              "pension": 18,
+              "assets": 2000,
+              "income": 949.62
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 10,
+                "no": 15,
+                "unknown": 2,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 36,
+                "no": 18,
+                "unknown": 0,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 38,
+                "no": 35,
+                "unknown": 8,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 84,
+              "no": 68,
+              "unknown": 10
+            },
+            "entropyLowerBits": 0.9813387358307915,
+            "entropyUpperBits": 0.9990102708804813,
+            "robustCrossModelDisagreement": 0.45297972869989334,
+            "weighting": "grid_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "headcount",
+              "age": 25,
+              "pension": 18,
+              "assets": 2000,
+              "income": 905.8
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 10,
+                "no": 15,
+                "unknown": 2,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 36,
+                "no": 18,
+                "unknown": 0,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 38,
+                "no": 35,
+                "unknown": 8,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 84,
+              "no": 68,
+              "unknown": 10
+            },
+            "entropyLowerBits": 0.9813387358307915,
+            "entropyUpperBits": 0.9990102708804813,
+            "robustCrossModelDisagreement": 0.45297972869989334,
+            "weighting": "grid_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "couple_only",
+              "age": 55,
+              "pension": 20,
+              "assets": 1500,
+              "income": 949.62
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 10,
+                "no": 13,
+                "unknown": 4,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 24,
+                "no": 22,
+                "unknown": 8,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 34,
+                "no": 35,
+                "unknown": 12,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 68,
+              "no": 70,
+              "unknown": 24
+            },
+            "entropyLowerBits": 0.9813387358307915,
+            "entropyUpperBits": 1,
+            "robustCrossModelDisagreement": 0.3633592440176802,
+            "weighting": "grid_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "headcount",
+              "age": 55,
+              "pension": 20,
+              "assets": 1500,
+              "income": 905.8
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 10,
+                "no": 13,
+                "unknown": 4,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 24,
+                "no": 22,
+                "unknown": 8,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 34,
+                "no": 35,
+                "unknown": 12,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 68,
+              "no": 70,
+              "unknown": 24
+            },
+            "entropyLowerBits": 0.9813387358307915,
+            "entropyUpperBits": 1,
+            "robustCrossModelDisagreement": 0.3633592440176802,
+            "weighting": "grid_equal"
+          },
+          {
+            "scenario": {
+              "household": 2,
+              "structure": "couple_only",
+              "age": 65,
+              "pension": 22,
+              "assets": 1000,
+              "income": 949.62
+            },
+            "groups": {
+              "fixed_capital": {
+                "yes": 14,
+                "no": 11,
+                "unknown": 2,
+                "total": 27
+              },
+              "age_scaled": {
+                "yes": 28,
+                "no": 22,
+                "unknown": 4,
+                "total": 54
+              },
+              "future_savings": {
+                "yes": 42,
+                "no": 33,
+                "unknown": 6,
+                "total": 81
+              }
+            },
+            "counts": {
+              "yes": 84,
+              "no": 66,
+              "unknown": 12
+            },
+            "entropyLowerBits": 0.9751190649408661,
+            "entropyUpperBits": 0.9990102708804813,
+            "robustCrossModelDisagreement": 0.4224965706447188,
+            "weighting": "grid_equal"
+          }
+        ],
+        "note": "Rank is robust binary split entropy of the chosen finite grid; no approval probability, no claim of sample availability. Equal model weights give each family equal total mass, grid weights give each point equal mass."
+      }
+    },
+    "tasks": {
+      "status": "search_priority_only",
+      "strictCount": 0,
+      "exploratoryCount": 2,
+      "reportedHighestRefusal": 480,
+      "reportedLowestApproval": null,
+      "conditionalRobustLower": 490,
+      "tasks": [
+        {
+          "id": "income_approval",
+          "stage": "income",
+          "priority": "current",
+          "need": "明确适用新收入规则、单身、许可、连续家庭税前收入与申请路线",
+          "query": "永住 許可 年収 単身 2026年10月 事例"
+        },
+        {
+          "id": "income_comparable_refusal",
+          "stage": "income",
+          "priority": "current",
+          "need": "独立事务所的收入不许可原始案例，披露连续收入与路线",
+          "query": "永住 不許可 年収 単身 2026年10月 行政書士 事例"
+        },
+        {
+          "id": "full_pension_assets",
+          "stage": "full",
+          "priority": "from_2027-04",
+          "need": "完整新指南申请，明确年龄、持续收入、预计年金、持续持有资产与决定理由",
+          "query": "永住 年金 補填資産 不許可 許可 事例"
+        }
+      ]
+    },
+    "publication": "not_applied"
+  }
+}

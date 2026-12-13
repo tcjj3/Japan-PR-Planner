@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "day": "2026-12-13",
+  "designDigest": "42f2e71003ebb30734cf0f49f83f6dd23ca25dd05c949672a83c72d5e0cf971d",
+  "profileBudget": 4,
+  "items": [
+    {
+      "id": "income_approval",
+      "kind": "search",
+      "eligible": true,
+      "priority": 100,
+      "query": "永住 許可 年収 単身 2026年10月 事例",
+      "need": "明确适用新收入规则、单身、许可、连续家庭税前收入与申请路线",
+      "reason": "stage_eligible"
+    },
+    {
+      "id": "income_comparable_refusal",
+      "kind": "search",
+      "eligible": true,
+      "priority": 90,
+      "query": "永住 不許可 年収 単身 2026年10月 行政書士 事例",
+      "need": "独立事务所的收入不许可原始案例，披露连续收入与路线",
+      "reason": "stage_eligible"
+    },
+    {
+      "id": "full_pension_assets",
+      "kind": "search",
+      "eligible": false,
+      "priority": 50,
+      "query": "永住 年金 補填資産 不許可 許可 事例",
+      "need": "完整新指南申请，明确年龄、持续收入、预计年金、持续持有资产与决定理由",
+      "reason": "full_guideline_not_effective"
+    },
+    {
+      "id": "profile_1",
+      "kind": "review_target",
+      "eligible": false,
+      "priority": 45,
+      "scenario": {
+        "structure": "couple_only",
+        "household": 2,
+        "age": 25,
+        "pension": 22,
+        "assets": 1500,
+        "income": 849.62
+      },
+      "marginalPairs": 5832,
+      "reason": "full_guideline_not_effective"
+    },
+    {
+      "id": "profile_2",
+      "kind": "review_target",
+      "eligible": false,
+      "priority": 25,
+      "scenario": {
+        "structure": "couple_only",
+        "household": 2,
+        "age": 45,
+        "pension": 20,
+        "assets": 300,
+        "income": 1099.62
+      },
+      "marginalPairs": 3240,
+      "reason": "full_guideline_not_effective"
+    },
+    {
+      "id": "profile_3",
+      "kind": "review_target",
+      "eligible": false,
+      "priority": 12,
+      "scenario": {
+        "structure": "couple_only",
+        "household": 2,
+        "age": 25,
+        "pension": 22,
+        "assets": 1500,
+        "income": 949.62
+      },
+      "marginalPairs": 1620,
+      "reason": "full_guideline_not_effective"
+    },
+    {
+      "id": "profile_4",
+      "kind": "review_target",
+      "eligible": false,
+      "priority": 6,
+      "scenario": {
+        "structure": "couple_only",
+        "household": 2,
+        "age": 25,
+        "pension": 15,
+        "assets": 1500,
+        "income": 1099.62
+      },
+      "marginalPairs": 756,
+      "reason": "full_guideline_not_effective"
+    }
+  ],
+  "publication": "not_applied",
+  "dispatch": "descriptive_only",
+  "note": "No OER claim or EF mailbox submission. Search priority is a deterministic heuristic, not probability; current discovery activation remains the existing collector."
+}

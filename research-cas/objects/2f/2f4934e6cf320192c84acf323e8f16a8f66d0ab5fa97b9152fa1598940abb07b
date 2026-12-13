@@ -1,0 +1,506 @@
+{
+  "anchor": 500,
+  "referenceIncomeYear": 2024,
+  "rows": [
+    {
+      "surveyYear": 2022,
+      "incomeYear": 2021,
+      "kind": "large",
+      "status": "official_text_extracted_visual_pending",
+      "source": "https://www.mhlw.go.jp/toukei/list/dl/20-21-gosa_r4.pdf",
+      "values": {
+        "h1": {
+          "mean": 289.6,
+          "se": 5.8,
+          "fixedAnchor": 500,
+          "fixedMultiplier": 454.9167452089224,
+          "sensitivity": [
+            500,
+            500
+          ]
+        },
+        "h2": null,
+        "h3": null,
+        "h4": null,
+        "h5": null,
+        "h6": null,
+        "couple_only": {
+          "mean": 529,
+          "se": 7.8,
+          "fixedAnchor": 913.3287292817679,
+          "fixedMultiplier": 830.9770656613258,
+          "sensitivity": [
+            853.4329231014592,
+            978.1189798441587
+          ]
+        },
+        "couple_unmarried_children": {
+          "mean": 803.3,
+          "se": 9.5,
+          "fixedAnchor": 1386.9129834254143,
+          "fixedMultiplier": 1261.8598806157713,
+          "sensitivity": [
+            1303.5937375402036,
+            1477.0407429770837
+          ]
+        },
+        "single_parent_unmarried_children": {
+          "mean": 416.4,
+          "se": 9.2,
+          "fixedAnchor": 718.9226519337016,
+          "fixedMultiplier": 654.099905749293,
+          "sensitivity": [
+            661.8112224555434,
+            780.7009977285142
+          ]
+        },
+        "three_generations": {
+          "mean": 923,
+          "se": 24.1,
+          "fixedAnchor": 1593.5773480662983,
+          "fixedMultiplier": 1449.890040841973,
+          "sensitivity": [
+            1454.9121501289173,
+            1743.573708272233
+          ]
+        },
+        "other_structure": {
+          "mean": 604.7,
+          "se": 19.6,
+          "fixedAnchor": 1044.0262430939226,
+          "fixedMultiplier": 949.8900408419729,
+          "sensitivity": [
+            940.7711118790037,
+            1155.7189683429656
+          ]
+        },
+        "nuclear_family": {
+          "mean": 631.7,
+          "se": 6.7,
+          "fixedAnchor": 1090.6422651933701,
+          "fixedMultiplier": 992.3028589381087,
+          "sensitivity": [
+            1027.6308444751603,
+            1158.8027257827998
+          ]
+        },
+        "all_households": {
+          "mean": 545.7,
+          "se": 5.6,
+          "fixedAnchor": 942.1616022099447,
+          "fixedMultiplier": 857.210179076343,
+          "sensitivity": [
+            888.3402886685627,
+            1000.3809770263664
+          ]
+        }
+      }
+    },
+    {
+      "surveyYear": 2024,
+      "incomeYear": 2023,
+      "kind": "small",
+      "status": "official_text_extracted_visual_pending",
+      "source": "https://www.mhlw.go.jp/toukei/list/dl/20-21-gosa_r6.pdf",
+      "values": {
+        "h1": {
+          "mean": 292.5,
+          "se": 9.6,
+          "fixedAnchor": 500,
+          "fixedMultiplier": 459.4721960414703,
+          "sensitivity": [
+            500,
+            500
+          ]
+        },
+        "h2": {
+          "mean": 522.4,
+          "se": 12.4,
+          "fixedAnchor": 892.991452991453,
+          "fixedMultiplier": 820.6094879044925,
+          "sensitivity": [
+            799.9845815827006,
+            998.7869221437861
+          ]
+        },
+        "h3": {
+          "mean": 707.8,
+          "se": 17.2,
+          "fixedAnchor": 1209.91452991453,
+          "fixedMultiplier": 1111.8441721646245,
+          "sensitivity": [
+            1082.6427167251284,
+            1354.6864266818666
+          ]
+        },
+        "h4": {
+          "mean": 879.8,
+          "se": 25,
+          "fixedAnchor": 1503.931623931624,
+          "fixedMultiplier": 1382.0295318881558,
+          "sensitivity": [
+            1334.3355304577985,
+            1696.84745911343
+          ]
+        },
+        "h5": {
+          "mean": 933.8,
+          "se": 46.1,
+          "fixedAnchor": 1596.2393162393162,
+          "fixedMultiplier": 1466.8551680804271,
+          "sensitivity": [
+            1354.6428709093013,
+            1871.0556700428228
+          ]
+        },
+        "h6": {
+          "mean": 1116.7,
+          "se": 70.3,
+          "fixedAnchor": 1908.888888888889,
+          "fixedMultiplier": 1754.1627395538799,
+          "sensitivity": [
+            1572.2160120263657,
+            2291.854839888338
+          ]
+        },
+        "couple_only": {
+          "mean": 541.4,
+          "se": 14.2,
+          "fixedAnchor": 925.4700854700855,
+          "fixedMultiplier": 850.4555450832547,
+          "sensitivity": [
+            824.8339307970037,
+            1039.9438768799052
+          ]
+        },
+        "couple_unmarried_children": {
+          "mean": 826.3,
+          "se": 16.5,
+          "fixedAnchor": 1412.4786324786326,
+          "fixedMultiplier": 1297.9893182532203,
+          "sensitivity": [
+            1275.1673540711045,
+            1568.670437438798
+          ]
+        },
+        "single_parent_unmarried_children": {
+          "mean": 455.8,
+          "se": 17.5,
+          "fixedAnchor": 779.1452991452992,
+          "fixedMultiplier": 715.9912032673578,
+          "sensitivity": [
+            676.9648845546005,
+            895.3756887505298
+          ]
+        },
+        "three_generations": {
+          "mean": 916.5,
+          "se": 39.7,
+          "fixedAnchor": 1566.6666666666667,
+          "fixedMultiplier": 1439.6795475966069,
+          "sensitivity": [
+            1347.004330005525,
+            1816.532935794566
+          ]
+        },
+        "other_structure": {
+          "mean": 592.3,
+          "se": 26.3,
+          "fixedAnchor": 1012.4786324786324,
+          "fixedMultiplier": 930.411561420044,
+          "sensitivity": [
+            868.4937491166532,
+            1176.2616740474414
+          ]
+        },
+        "nuclear_family": {
+          "mean": 641,
+          "se": 11.6,
+          "fixedAnchor": 1095.7264957264956,
+          "fixedMultiplier": 1006.9117185045554,
+          "sensitivity": [
+            992.9846201287438,
+            1212.5955481504216
+          ]
+        },
+        "all_households": {
+          "mean": 536,
+          "se": 9.8,
+          "fixedAnchor": 916.2393162393163,
+          "fixedMultiplier": 841.9729814640276,
+          "sensitivity": [
+            830.0119492734073,
+            1014.3230879408368
+          ]
+        }
+      }
+    },
+    {
+      "surveyYear": 2025,
+      "incomeYear": 2024,
+      "kind": "large",
+      "status": "official_visual_previously_verified",
+      "source": "https://www.mhlw.go.jp/toukei/list/dl/20-21-gosa_r7.pdf",
+      "values": {
+        "h1": {
+          "mean": 318.3,
+          "se": 6.1,
+          "fixedAnchor": 500,
+          "fixedMultiplier": 500,
+          "sensitivity": [
+            500,
+            500
+          ]
+        },
+        "h2": {
+          "mean": 544.8,
+          "se": 7.7,
+          "fixedAnchor": 855.7964184731385,
+          "fixedMultiplier": 855.7964184731385,
+          "sensitivity": [
+            801.9657477835375,
+            913.8288982320527
+          ]
+        },
+        "h3": {
+          "mean": 784.5,
+          "se": 12,
+          "fixedAnchor": 1232.3279924599435,
+          "fixedMultiplier": 1232.3279924599435,
+          "sensitivity": [
+            1152.106244852478,
+            1318.8115321338105
+          ]
+        },
+        "h4": {
+          "mean": 910.1,
+          "se": 14.8,
+          "fixedAnchor": 1429.626138862708,
+          "fixedMultiplier": 1429.626138862708,
+          "sensitivity": [
+            1333.9530546000676,
+            1532.7670853680831
+          ]
+        },
+        "h5": {
+          "mean": 1006.2,
+          "se": 28.2,
+          "fixedAnchor": 1580.584354382658,
+          "fixedMultiplier": 1580.584354382658,
+          "sensitivity": [
+            1439.6831548859066,
+            1732.483743765179
+          ]
+        },
+        "h6": {
+          "mean": 1029.4,
+          "se": 41.1,
+          "fixedAnchor": 1617.0279610430414,
+          "fixedMultiplier": 1617.0279610430414,
+          "sensitivity": [
+            1436.5280267428902,
+            1811.6170057190614
+          ]
+        },
+        "couple_only": {
+          "mean": 572.7,
+          "se": 9.1,
+          "fixedAnchor": 899.6229971724788,
+          "fixedMultiplier": 899.6229971724788,
+          "sensitivity": [
+            840.051354101061,
+            963.8445668921213
+          ]
+        },
+        "couple_unmarried_children": {
+          "mean": 876,
+          "se": 10.9,
+          "fixedAnchor": 1376.0603204524034,
+          "fixedMultiplier": 1376.0603204524034,
+          "sensitivity": [
+            1293.8992781357492,
+            1464.6345285039042
+          ]
+        },
+        "single_parent_unmarried_children": {
+          "mean": 478.1,
+          "se": 13.4,
+          "fixedAnchor": 751.0210493245365,
+          "fixedMultiplier": 751.0210493245365,
+          "sensitivity": [
+            684.0693280364322,
+            823.198756952968
+          ]
+        },
+        "three_generations": {
+          "mean": 916.5,
+          "se": 21.8,
+          "fixedAnchor": 1439.6795475966069,
+          "fixedMultiplier": 1439.6795475966069,
+          "sensitivity": [
+            1322.8707426965746,
+            1565.6059854281461
+          ]
+        },
+        "other_structure": {
+          "mean": 621.6,
+          "se": 17.4,
+          "fixedAnchor": 976.4373232799246,
+          "fixedMultiplier": 976.4373232799246,
+          "sensitivity": [
+            889.4554527396928,
+            1070.2086543232447
+          ]
+        },
+        "nuclear_family": {
+          "mean": 686.6,
+          "se": 7.8,
+          "fixedAnchor": 1078.5422557335846,
+          "fixedMultiplier": 1078.5422557335846,
+          "sensitivity": [
+            1016.3509519887601,
+            1145.5879664690674
+          ]
+        },
+        "all_households": {
+          "mean": 575.2,
+          "se": 6.2,
+          "fixedAnchor": 903.550109959158,
+          "fixedMultiplier": 903.550109959158,
+          "sensitivity": [
+            852.4417421636548,
+            958.6477946360956
+          ]
+        }
+      }
+    }
+  ],
+  "changes": [
+    {
+      "from": 2021,
+      "to": 2023,
+      "elapsedYears": 2,
+      "values": {
+        "h1": {
+          "nominalChange": 2.8999999999999773,
+          "percentChange": 1.001381215469599,
+          "planningChange": 0
+        },
+        "h2": null,
+        "h3": null,
+        "h4": null,
+        "h5": null,
+        "h6": null,
+        "couple_only": {
+          "nominalChange": 12.399999999999977,
+          "percentChange": 2.344045368620029,
+          "planningChange": 12.141356188317559
+        },
+        "couple_unmarried_children": {
+          "nominalChange": 23,
+          "percentChange": 2.863189343956174,
+          "planningChange": 25.565649053218294
+        },
+        "single_parent_unmarried_children": {
+          "nominalChange": 39.400000000000034,
+          "percentChange": 9.462055715658035,
+          "planningChange": 60.22264721159763
+        },
+        "three_generations": {
+          "nominalChange": -6.5,
+          "percentChange": -0.7042253521126751,
+          "planningChange": -26.910681399631585
+        },
+        "other_structure": {
+          "nominalChange": -12.400000000000091,
+          "percentChange": -2.0506036050934484,
+          "planningChange": -31.547610615290182
+        },
+        "nuclear_family": {
+          "nominalChange": 9.299999999999955,
+          "percentChange": 1.4722178249168882,
+          "planningChange": 5.084230533125492
+        },
+        "all_households": {
+          "nominalChange": -9.700000000000045,
+          "percentChange": -1.777533443283863,
+          "planningChange": -25.922285970628423
+        }
+      }
+    },
+    {
+      "from": 2023,
+      "to": 2024,
+      "elapsedYears": 1,
+      "values": {
+        "h1": {
+          "nominalChange": 25.80000000000001,
+          "percentChange": 8.820512820512816,
+          "planningChange": 0
+        },
+        "h2": {
+          "nominalChange": 22.399999999999977,
+          "percentChange": 4.287901990811638,
+          "planningChange": -37.195034518314515
+        },
+        "h3": {
+          "nominalChange": 76.70000000000005,
+          "percentChange": 10.836394461712363,
+          "planningChange": 22.413462545413495
+        },
+        "h4": {
+          "nominalChange": 30.300000000000068,
+          "percentChange": 3.4439645373948613,
+          "planningChange": -74.30548506891591
+        },
+        "h5": {
+          "nominalChange": 72.40000000000009,
+          "percentChange": 7.7532662240308525,
+          "planningChange": -15.654961856658247
+        },
+        "h6": {
+          "nominalChange": -87.29999999999995,
+          "percentChange": -7.817677084266139,
+          "planningChange": -291.8609278458475
+        },
+        "couple_only": {
+          "nominalChange": 31.300000000000068,
+          "percentChange": 5.7813077207240715,
+          "planningChange": -25.84708829760666
+        },
+        "couple_unmarried_children": {
+          "nominalChange": 49.700000000000045,
+          "percentChange": 6.014764613336565,
+          "planningChange": -36.41831202622916
+        },
+        "single_parent_unmarried_children": {
+          "nominalChange": 22.30000000000001,
+          "percentChange": 4.8924967090829385,
+          "planningChange": -28.124249820762657
+        },
+        "three_generations": {
+          "nominalChange": 0,
+          "percentChange": 0,
+          "planningChange": -126.98711907005986
+        },
+        "other_structure": {
+          "nominalChange": 29.300000000000068,
+          "percentChange": 4.946817491136257,
+          "planningChange": -36.041309198707836
+        },
+        "nuclear_family": {
+          "nominalChange": 45.60000000000002,
+          "percentChange": 7.113884555382222,
+          "planningChange": -17.18423999291099
+        },
+        "all_households": {
+          "nominalChange": 39.200000000000045,
+          "percentChange": 7.31343283582091,
+          "planningChange": -12.68920628015826
+        }
+      }
+    }
+  ],
+  "officialThreshold": null,
+  "note": "Fixed anchor preserves single-person planning line; fixed multiplier preserves latest reference ratio. Nominal, not inflation-adjusted. Missing data not imputed."
+}
