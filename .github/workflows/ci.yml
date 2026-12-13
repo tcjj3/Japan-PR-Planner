@@ -19,6 +19,12 @@ jobs:
       - run: node scripts/review-cases.js > /tmp/review-ledger.json
       - run: node scripts/design.js plan > /tmp/research-design.json
       - run: node scripts/design.js tasks > /tmp/research-tasks.json
+      - name: Capture evolution research
+        run: |
+          mkdir -p research-output
+          node scripts/evolution.js series > research-output/income-series.json
+          node scripts/evolution.js batch > research-output/batch-design.json
+          node -e 'const r=require("./research-output/batch-design.json");console.log(JSON.stringify(r))'
       - name: Capture reproducible research receipt
         run: |
           mkdir -p research-output
@@ -27,7 +33,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: research-design-receipt
-          path: research-output/design-receipt.json
+          path: research-output/*.json
           if-no-files-found: error
           retention-days: 90
       - run: git diff --exit-code -- index.html compare.html evidence.html decision.html timeline.html

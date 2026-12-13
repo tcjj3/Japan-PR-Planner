@@ -22,7 +22,8 @@
     "feasible": "node scripts/feasible.js",
     "review:cases": "node scripts/review-cases.js",
     "design": "node scripts/design.js",
-    "design:receipt": "node scripts/design-receipt.js"
+    "design:receipt": "node scripts/design-receipt.js",
+    "evolution": "node scripts/evolution.js"
   },
   "engines": {
     "node": ">=20"

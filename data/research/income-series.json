@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-13",
+  "unit": "JPY_10000/year",
+  "rows": [
+    {
+      "surveyYear": 2022,
+      "incomeYear": 2021,
+      "kind": "large",
+      "status": "official_text_extracted_visual_pending",
+      "source": "https://www.mhlw.go.jp/toukei/list/dl/20-21-gosa_r4.pdf",
+      "values": {
+        "h1": {
+          "mean": 289.6,
+          "se": 5.8
+        },
+        "couple_only": {
+          "mean": 529,
+          "se": 7.8
+        },
+        "couple_unmarried_children": {
+          "mean": 803.3,
+          "se": 9.5
+        },
+        "single_parent_unmarried_children": {
+          "mean": 416.4,
+          "se": 9.2
+        },
+        "three_generations": {
+          "mean": 923,
+          "se": 24.1
+        },
+        "other_structure": {
+          "mean": 604.7,
+          "se": 19.6
+        },
+        "nuclear_family": {
+          "mean": 631.7,
+          "se": 6.7
+        },
+        "all_households": {
+          "mean": 545.7,
+          "se": 5.6
+        }
+      }
+    },
+    {
+      "surveyYear": 2024,
+      "incomeYear": 2023,
+      "kind": "small",
+      "status": "official_text_extracted_visual_pending",
+      "source": "https://www.mhlw.go.jp/toukei/list/dl/20-21-gosa_r6.pdf",
+      "values": {
+        "h1": {
+          "mean": 292.5,
+          "se": 9.6
+        },
+        "h2": {
+          "mean": 522.4,
+          "se": 12.4
+        },
+        "h3": {
+          "mean": 707.8,
+          "se": 17.2
+        },
+        "h4": {
+          "mean": 879.8,
+          "se": 25
+        },
+        "h5": {
+          "mean": 933.8,
+          "se": 46.1
+        },
+        "h6": {
+          "mean": 1116.7,
+          "se": 70.3
+        },
+        "couple_only": {
+          "mean": 541.4,
+          "se": 14.2
+        },
+        "couple_unmarried_children": {
+          "mean": 826.3,
+          "se": 16.5
+        },
+        "single_parent_unmarried_children": {
+          "mean": 455.8,
+          "se": 17.5
+        },
+        "three_generations": {
+          "mean": 916.5,
+          "se": 39.7
+        },
+        "other_structure": {
+          "mean": 592.3,
+          "se": 26.3
+        },
+        "nuclear_family": {
+          "mean": 641,
+          "se": 11.6
+        },
+        "all_households": {
+          "mean": 536,
+          "se": 9.8
+        }
+      }
+    },
+    {
+      "surveyYear": 2025,
+      "incomeYear": 2024,
+      "kind": "large",
+      "status": "official_visual_previously_verified",
+      "source": "https://www.mhlw.go.jp/toukei/list/dl/20-21-gosa_r7.pdf",
+      "values": {
+        "h1": {
+          "mean": 318.3,
+          "se": 6.1
+        },
+        "h2": {
+          "mean": 544.8,
+          "se": 7.7
+        },
+        "h3": {
+          "mean": 784.5,
+          "se": 12
+        },
+        "h4": {
+          "mean": 910.1,
+          "se": 14.8
+        },
+        "h5": {
+          "mean": 1006.2,
+          "se": 28.2
+        },
+        "h6": {
+          "mean": 1029.4,
+          "se": 41.1
+        },
+        "couple_only": {
+          "mean": 572.7,
+          "se": 9.1
+        },
+        "couple_unmarried_children": {
+          "mean": 876,
+          "se": 10.9
+        },
+        "single_parent_unmarried_children": {
+          "mean": 478.1,
+          "se": 13.4
+        },
+        "three_generations": {
+          "mean": 916.5,
+          "se": 21.8
+        },
+        "other_structure": {
+          "mean": 621.6,
+          "se": 17.4
+        },
+        "nuclear_family": {
+          "mean": 686.6,
+          "se": 7.8
+        },
+        "all_households": {
+          "mean": 575.2,
+          "se": 6.2
+        }
+      }
+    }
+  ],
+  "note": "Nominal household income. Missing categories and survey years remain missing. 2022 single-person structure used for h1. Small and large survey sampling precision differs. No administrative threshold inferred."
+}

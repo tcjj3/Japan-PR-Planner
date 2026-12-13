@@ -102,3 +102,7 @@ node scripts/cli.js --snapshot data/2026-12-13.json
 `npm run design -- plan` 排序假设画像；`npm run design -- tasks` 输出研究任务；`npm run design -- grid` / `diff BEFORE AFTER` 追踪网格变化。[设计说明](docs/research/DESIGN.md)。
 
 `npm run design:receipt` 生成可复现研究收据；自动发现任务执行当前阶段研究查询。
+
+### 跨年度与联合任务
+
+`npm run evolution -- series` / `npm run evolution -- batch`；[研究说明](docs/research/EVOLUTION.md)。
