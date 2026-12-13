@@ -21,7 +21,8 @@
     "discover:cases": "node scripts/discover-cases.js",
     "feasible": "node scripts/feasible.js",
     "review:cases": "node scripts/review-cases.js",
-    "design": "node scripts/design.js"
+    "design": "node scripts/design.js",
+    "design:receipt": "node scripts/design-receipt.js"
   },
   "engines": {
     "node": ">=20"

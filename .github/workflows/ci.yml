@@ -19,6 +19,17 @@ jobs:
       - run: node scripts/review-cases.js > /tmp/review-ledger.json
       - run: node scripts/design.js plan > /tmp/research-design.json
       - run: node scripts/design.js tasks > /tmp/research-tasks.json
+      - name: Capture reproducible research receipt
+        run: |
+          mkdir -p research-output
+          npm run design:receipt --silent > research-output/design-receipt.json
+          node -e 'const r=require("./research-output/design-receipt.json");console.log(JSON.stringify({sha256:r.sha256,evaluated:r.body.plans.model_equal.evaluated,top:r.body.plans.model_equal.ranked[0]}))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-design-receipt
+          path: research-output/design-receipt.json
+          if-no-files-found: error
+          retention-days: 90
       - run: git diff --exit-code -- index.html compare.html evidence.html decision.html timeline.html
       - run: node scripts/cli.js > /tmp/baseline.json
       - run: node scripts/snapshots.js compare 2026-12-13-baseline 2026-12-13-baseline > /tmp/comparison.json
