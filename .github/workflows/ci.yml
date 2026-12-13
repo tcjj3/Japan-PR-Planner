@@ -84,6 +84,60 @@ jobs:
             release-output/SHA256SUMS
             release-output/audit.json
           if-no-files-found: error
+  persist_research_memory:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/research/household-income-provenance'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: jppr-research-memory-writer
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: research-memory-cas
+          path: memory-download
+      - name: Verify and retain derived research artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          id=$(node -p 'require("./memory-download/research-manifest.json").id')
+          node scripts/research-archive.js verify memory-download/research-cas "$id" > verified-manifest.json
+          cmp verified-manifest.json memory-download/research-manifest.json
+          test "$(node -p 'require("./verified-manifest.json").sourceCommit')" = "$GITHUB_SHA"
+          node scripts/research-archive.js restore memory-download/research-cas "$id" memory-restored
+          work="$RUNNER_TEMP/jppr-memory"
+          set +e
+          git ls-remote --exit-code --heads origin refs/heads/research-memory > "$RUNNER_TEMP/jppr-memory-ref"
+          rc=$?
+          set -e
+          if [ "$rc" -eq 0 ]; then
+            git fetch --no-tags origin refs/heads/research-memory
+            git worktree add --detach "$work" FETCH_HEAD
+          elif [ "$rc" -eq 2 ]; then
+            git worktree add --detach "$work" "$GITHUB_SHA"
+            git -C "$work" switch --orphan jppr-memory-init
+          else
+            exit "$rc"
+          fi
+          node scripts/research-archive.js store "$work/research-cas" memory-restored "$GITHUB_SHA" > retained-manifest.json
+          cmp verified-manifest.json retained-manifest.json
+          git -C "$work" add -- research-cas
+          if git -C "$work" diff --cached --quiet; then
+            echo "Already retained: $id"
+          else
+            git -C "$work" -c user.name=jppr-research-memory -c user.email=jppr-research-memory@users.noreply.github.com commit -m "Retain verified research run $id"
+            git -C "$work" push origin HEAD:refs/heads/research-memory
+          fi
+          git -C "$work" rev-parse HEAD
+          echo "Retained research run: $id"
   release_stable:
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[publish-v1]')

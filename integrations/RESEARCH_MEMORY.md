@@ -11,3 +11,8 @@ node scripts/research-archive.js list /srv/local-research-cas
 node scripts/research-archive.js restore /srv/local-research-cas RUN_ID ./restored
 
 CI tests actual archive, idempotent replay and blank restore, uploads output archive directory as temporary artifact. On a persistent local volume the same commands do not depend on Actions caches. Native OER/EF task registration remains blocked by absent supported live submit session; stable Release and scheduled discovery unchanged. Dispatch plan distinguishes currently eligible searches from future full-guideline profiles; no actual task submitted by this plan.
+
+
+## Durable Git staging bridge
+
+After a successful research branch push CI, a separate least-scope contents-write job validates the six derived files, restores them, and retains their CAS objects and immutable manifests in the dedicated research-memory branch. No source or stable-branch mutation, raw public article bodies, candidate personal records, or local private scenario is copied. Non-force push rejects concurrent divergent history; reruns are idempotent for identical source/date bytes. Git branch retention removes the 90-day Actions dependency, but remains GitHub-dependent and is not native EF CAS or independent disaster replication. The Core operator may clone this branch and verify/restore on its persistent volume using the research source code. No runtime credentials in Git.
