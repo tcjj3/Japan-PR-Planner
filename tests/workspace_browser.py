@@ -42,6 +42,28 @@ try:
   assert '8,370' in page.locator('#save-compare-historicalReference-buffered').inner_text()
   assert '1,341.00' in page.locator('#save-compare-pure-main').inner_text()
   assert '0 日元' == page.locator('#save-compare-pure-gap').inner_text()
+  assert float(page.locator('#income-gross').input_value())==900
+  assert abs(float(page.locator('#income-bonus-percent').input_value())-100*120/900)<1e-9
+  assert page.locator('#income-use-savings').is_disabled()
+  page.locator('#income-gross').fill('958.7')
+  assert '958.70' in page.locator('#save-current-main').inner_text()
+  assert '6,975' in page.locator('#save-pension-gap').inner_text()
+  assert abs(float(page.locator('#personal-salary').input_value())-958.7*13/15)<1e-8
+  page.locator('#income-bonus-percent').fill('20')
+  assert abs(float(page.locator('#personal-bonus').input_value())-191.74)<1e-8
+  page.locator('#personal-salary').fill('800')
+  assert page.locator('#income-mode').input_value()=='detail'
+  assert abs(float(page.locator('#income-gross').input_value())-991.74)<1e-8
+  page.locator('#reset').click()
+  page.locator('#income-use-historical').click()
+  assert '958.70' in page.locator('#save-current-main').inner_text()
+  assert '6,975' in page.locator('#save-pension-gap').inner_text()
+  page.locator('#income-use-pure').click()
+  assert '1,341.00' in page.locator('#save-current-main').inner_text()
+  assert '0 日元' == page.locator('#save-pension-gap').inner_text()
+  page.locator('#income-use-floor').click()
+  assert '855.80' in page.locator('#save-current-main').inner_text()
+  page.locator('#reset').click()
   page.locator('#policy-cap').select_option('75')
   assert '6,975' not in page.locator('#save-compare-historicalReference-gap').inner_text()
   assert '1,341.00' not in page.locator('#save-compare-pure-main').inner_text()
@@ -62,6 +84,9 @@ try:
   page.locator('#save-taxmode').select_option('manual')
   page.locator('#save-expense').fill('40')
   assert '855.80' in page.locator('#save-combined').inner_text()
+  assert page.locator('#income-use-savings').is_enabled()
+  page.locator('#income-use-savings').click()
+  assert '855.80' in page.locator('#save-current-main').inner_text()
   assert '1,341.00' in page.locator('#save-pure').inner_text()
   page.locator('#save-years').fill('0')
   assert '1,341.00' in page.locator('#save-combined').inner_text()
@@ -82,6 +107,8 @@ try:
   assert '25.39' in page.locator('#reach-max').inner_text()
   assert '1,380.51' in page.locator('#save-compare-historicalReference-main').inner_text()
   assert '当前结构不可达' in page.locator('#save-compare-pure-main').inner_text()
+  assert page.locator('#income-use-pure').is_disabled()
+  assert '1,380.51' in page.locator('#income-use-historical').inner_text()
   assert '300.51' in page.locator('#reach-second-standard').inner_text()
   assert page.locator('#reach-rows tr').count()>=4
   page.locator('#reach-target').select_option('policy')
