@@ -64,7 +64,7 @@ try:
   assert not external,external
   # A denied storage write must not lose the in-memory workspace on subsequent reads.
   go('decision.html')
-  page.evaluate("Storage.prototype.setItem=function(){throw new Error('storage denied')}")
+  page.evaluate("() => { Storage.prototype.setItem=function(){throw new Error('storage denied')} }")
   page.locator('#income-salary').fill('1100')
   click('保存当前情景');msg('仅保存在当前页面')
   click('恢复已保存情景');assert page.locator('#income-salary').input_value()=='1100'
