@@ -30,6 +30,16 @@ try:
   assert page.locator('#bars svg polyline').count()==2
   assert page.locator('#coverage-rows tr').count()>=4
   assert '请填写生活费' in page.locator('#save-combined').inner_text()
+  candidate=page.locator('#save-rows tr').filter(has_text='958.70')
+  assert candidate.count()==1
+  assert '6,975' in candidate.locator('td').nth(2).inner_text()
+  assert '6,975' in candidate.locator('td').nth(4).inner_text()
+  assert '8,370' in candidate.locator('td').nth(5).inner_text()
+  assert '8,044' in page.locator('#save-pension-gap').inner_text()
+  page.locator('#scenario-buffer').fill('0')
+  assert '6,975' in candidate.locator('td').nth(5).inner_text()
+  page.locator('#scenario-buffer').fill('20')
+  assert '8,370' in candidate.locator('td').nth(5).inner_text()
   page.locator('#save-taxmode').select_option('manual')
   page.locator('#save-expense').fill('40')
   assert '855.80' in page.locator('#save-combined').inner_text()

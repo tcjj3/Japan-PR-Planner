@@ -68,12 +68,13 @@ function renderSavings(){
   return x.net===null||y.net===null?null:x.net+y.net;
  };
  const x=JPPR.savingsCoverage(state,SNAP,{years,monthlyExpense:expense,target:$('save-target').value,maxGross:mode==='tax'?t.grossMax:5000},netAt),v=x.actual,q=x.solution;
- const m=n=>n===null?'—':money(n),monthly=n=>n===null?'—':fmt(n*10000/12,0)+' 日元';
- const values={'save-pure':x.pureMain===null?'纯年金不可达':money(x.pureMain),'save-combined':q?money(q.main):x.status==='expense_required'?'请填写生活费':x.status==='tax_unavailable_or_outside_search'?'税后未支持 / 超出范围':'搜索范围内无可行解','save-household':q?money(q.household):'—','save-required':m(v.remaining),'save-monthly':monthly(v.requiredSaving),'save-surplus':m(v.surplus),'save-net':m(v.net),'save-remaining':m(v.assetShort),'save-at-solution':q?monthly(q.requiredSaving):'—'};
+ const m=n=>n===null?'—':money(n),monthly=n=>n===null?'—':fmt(n*10000/12,0)+' 日元',yen=n=>fmt(n*10000,0)+' 日元';
+ const rawAsset=z=>z.monthlyGap*12*s.assetYears,rawRemaining=z=>Math.max(0,rawAsset(z)-s.assets),rawSaving=z=>years?rawRemaining(z)/years:rawRemaining(z)<=1e-8?0:null;
+ const values={'save-pure':x.pureMain===null?'纯年金不可达':money(x.pureMain),'save-combined':q?money(q.main):x.status==='expense_required'?'请填写生活费':x.status==='tax_unavailable_or_outside_search'?'税后未支持 / 超出范围':'搜索范围内无可行解','save-household':q?money(q.household):'—','save-pension-target':yen(x.target),'save-pension-actual':yen(v.monthlyPension),'save-pension-gap':yen(v.monthlyGap),'save-asset-raw':m(rawAsset(v)),'save-monthly-raw':monthly(rawSaving(v)),'save-required':m(v.remaining),'save-monthly':monthly(v.requiredSaving),'save-surplus':m(v.surplus),'save-net':m(v.net),'save-remaining':m(v.assetShort),'save-at-solution':q?monthly(q.requiredSaving):'—'};
  for(const [id,value] of Object.entries(values))$(id).textContent=value;
  $('save-detail').textContent='目标家庭月年金 '+money(x.target)+'；家庭收入参考线 '+money(x.incomeFloor)+'；已有资产 '+money(s.assets)+'；积累 '+years+' 年，退休覆盖 '+s.assetYears+' 年，安全余量 '+s.buffer+'%。'+(mode==='tax'?'税后复用2026东京雇员年化模型：个人正收入660–2500万，儿童扣除及未来税率未建模；不支持的税后返回空值，可切换手动比例。':'税后收入按家庭税前年收入乘自填比例估计。')+(q?' 搜索采用收入参考下限及整数万步长，固定副收入，不是所有家庭结构的全局最优。':'')+' 资产按退休时需要的储备计算，不代表申请时已持有资产。';
  const body=$('save-rows');body.replaceChildren();
- for(const z of x.rows){const tr=document.createElement('tr');for(const w of [money(z.main),money(z.monthlyPension),money(z.remaining),monthly(z.requiredSaving),m(z.net),m(z.surplus),expense===null?'待填生活费':z.net===null?'税后未知':z.feasible?'可行':'未覆盖']){const td=document.createElement('td');td.textContent=w;tr.append(td)}body.append(tr)}
+ for(const z of x.rows){const tr=document.createElement('tr');for(const w of [money(z.main),money(z.monthlyPension),yen(z.monthlyGap),money(z.remaining),monthly(rawSaving(z)),monthly(z.requiredSaving),m(z.net),m(z.surplus),expense===null?'待填生活费':z.net===null?'税后未知':z.feasible?'可行':'未覆盖']){const td=document.createElement('td');td.textContent=w;tr.append(td)}body.append(tr)}
  $('save-error').textContent='';$('save-output').hidden=false;
  }catch(e){$('save-error').textContent=e.message;$('save-output').hidden=true}
 }
