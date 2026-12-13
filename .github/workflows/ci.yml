@@ -29,6 +29,7 @@ jobs:
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
       - run: npm run test:browser
+      - run: python tests/research_browser.py
       - name: Audit release data bundle
         run: |
           mkdir -p release-output

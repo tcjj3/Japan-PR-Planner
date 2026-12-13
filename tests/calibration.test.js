@@ -13,3 +13,5 @@ test('source future publication and invalid income rejected',()=>{const x=struct
 test('nonincome refusals excluded from scalar observations',()=>{const x=structuredClone(d);x.cases[0].reason='other';a.equal(C.evaluate(x,s).exploratoryCount,1)});
 test('explicit spouse route excluded from scalar model',()=>{const x=structuredClone(d);x.cases[0].route='spouse';a.equal(C.evaluate(x,s).exploratoryCount,1)});
 test('margin sensitivity is explicit and no official threshold',()=>{const r=C.evaluate(d,s,{approxMargin:30});a.equal(r.models[1].counts.ambiguous,1);a.equal(r.officialThreshold,null)});
+test('conditional anchor bounds are one-sided and not fitted threshold',()=>{const r=C.evaluate(d,s);a.equal(r.conditionalAnchorBands.possible.lowerInclusive,470);a.equal(r.conditionalAnchorBands.robust.lowerInclusive,490);a.equal(r.conditionalAnchorBands.possible.upperExclusive,null);a.equal(r.fittedThreshold,null)});
+test('no observations means no conditional bounds',()=>a.equal(C.evaluate(d,s,{household:2}).conditionalAnchorBands,null));

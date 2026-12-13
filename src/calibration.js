@@ -54,8 +54,19 @@ function evaluate(db,statistics,{household=1,route='unknown',regimeFilter='incom
   });
   return {...model,observations,counts:{consistent:observations.filter(x=>x.direction==='consistent').length,tension:observations.filter(x=>x.direction==='tension').length,ambiguous:observations.filter(x=>x.direction==='ambiguous').length},independentPublishers:new Set(observations.map(x=>sourceMap.get(x.sourceId).publisher)).size};
  });
+ // For the historical scale only: conditional feasibility if every case were a scalar gate.
+ // Bounds use the configured income ranges, never imply actual administrative thresholds.
+ function anchorBand(robust){
+  let lower=0,upper=null;
+  for(const c of exploratory){const v=c.income.value,m=c.income.precision==='approximate'?approxMargin:0,lo=Math.max(0,v-m),hi=v+m;
+   if(c.outcome==='refused')lower=Math.max(lower,(robust?hi:lo)*base/mean);
+   else {const b=(robust?lo:hi)*base/mean;upper=upper===null?b:Math.min(upper,b)}
+  }
+  return {lowerInclusive:lower,upperExclusive:upper,nonempty:upper===null||lower<upper};
+ }
+ const conditionalAnchorBands=exploratory.length?{possible:anchorBand(false),robust:anchorBand(true),status:'hypothetical_scalar_gate_only'}:null;
  const refusal=exploratory.filter(c=>c.outcome==='refused'),approval=exploratory.filter(c=>c.outcome==='approved');
- return {asOf,household,route,regimeFilter,approxMargin,matched:selected.length,strictCount:strict.length,exploratoryCount:exploratory.length,publishers:new Set(exploratory.map(x=>sourceMap.get(x.sourceId).publisher)).size,excluded,reportedHighestRefusal:refusal.length?Math.max(...refusal.map(c=>c.income.value)):null,reportedLowestApproval:approval.length?Math.min(...approval.map(c=>c.income.value)):null,officialThreshold:null,fittedThreshold:null,status:strict.length?'descriptive_only':'insufficient_strict_evidence',models:results,note:'Conditional scalar-model diagnostics only; no estimated threshold, probability, or statistical fit. Unknown route is not proof of HSP applicability; assumed approximate margin is not source precision.'};
+ return {asOf,household,route,regimeFilter,approxMargin,matched:selected.length,strictCount:strict.length,exploratoryCount:exploratory.length,publishers:new Set(exploratory.map(x=>sourceMap.get(x.sourceId).publisher)).size,excluded,reportedHighestRefusal:refusal.length?Math.max(...refusal.map(c=>c.income.value)):null,reportedLowestApproval:approval.length?Math.min(...approval.map(c=>c.income.value)):null,officialThreshold:null,fittedThreshold:null,conditionalAnchorBands,status:strict.length?'descriptive_only':'insufficient_strict_evidence',models:results,note:'Conditional scalar-model diagnostics only; no estimated threshold, probability, or statistical fit. Unknown route is not proof of HSP applicability; assumed approximate margin is not source precision.'};
 }
 return {validate,regime,evaluate};
 });
