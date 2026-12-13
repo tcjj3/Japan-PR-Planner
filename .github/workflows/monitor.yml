@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - 'src/collector.js'
+      - 'src/extract.js'
+      - 'scripts/extract.js'
       - 'scripts/collect.js'
       - 'data/collector/**'
       - '.github/workflows/monitor.yml'
@@ -38,6 +40,14 @@ jobs:
           rc=$?
           echo "code=$rc" >> "$GITHUB_OUTPUT"
           if [ "$rc" -ne 0 ] && [ "$rc" -ne 2 ]; then exit 1; fi
+      - name: Extract hints from verified archive
+        if: steps.collect.outputs.code == '0' || steps.collect.outputs.code == '2'
+        shell: bash
+        run: |
+          run_dir=$(find collector-output/runs -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)
+          test -n "$run_dir"
+          node scripts/extract.js archive "$run_dir" > "$run_dir/extraction.json"
+          node -e 'const r=require(process.cwd()+"/"+process.argv[1]); console.log(JSON.stringify({sources:r.sources.length,hints:r.sources.reduce((n,s)=>n+s.proposals.length,0),publication:r.publication}))' "$run_dir/extraction.json"
       - name: Save observation state
         if: steps.collect.outputs.code == '0' || steps.collect.outputs.code == '2'
         uses: actions/cache/save@v4

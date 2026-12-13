@@ -16,4 +16,4 @@ GitHub Actions 每日01:17 UTC（日本10:17）计划执行，支持手动触发
 integrations/collector-task.json 是可移植执行合同，不是已注册的OER任务。Worker克隆仓库、具备Node.js 20+及HTTPS访问，执行入口并持久挂载输出目录；退出2仍保留报告并安排重试。无需Git写权限。多个采集者分别维护观察链，按sourceId、时间和哈希合并。未改动OER或Execution Fabric仓库，未注册真实Worker。
 
 
-v0.7：可对已归档原文运行独立提取器及导入 CSV；参见 EXTRACTION.md。原文监控仍保持独立。
+v0.7：可对已归档原文运行独立提取器及导入 CSV；参见 EXTRACTION.md。每日监控工作流自动执行归档后的提取阶段，保存 extraction.json；正式政策仍不自动改写。
