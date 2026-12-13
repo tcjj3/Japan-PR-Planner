@@ -15,10 +15,12 @@ function audit(){
  const historical=E.calc(E.defaults(s),s),joint=D.joint(D.defaults(s),s,d,g),timeline=T.search(T.defaults(),s,d,g);
  check(Math.abs(historical.inc-855.796418)<.00001&&Math.abs(historical.req-958.704616)<.00001,'Historical baseline drift');
  check(joint.hsp.points===80&&joint.required.hsp80===900&&timeline.best.hsp80.applicationMonth==='2028-01','Joint/timeline baseline drift');
+ const coverage=E.planningCoverage(E.defaults(s),s),savings=E.savingsCoverage(E.defaults(s),s,{years:30},(g,o)=>(g+o)*.75);
+ check(Math.abs(coverage.requiredMain-1341)<.00001&&Math.abs(savings.comparison.actual.monthlyGap*10000-8044)<.00001&&Math.abs(savings.comparison.historicalReference.monthlyGap*10000-6975.205)<.00001,'V1.1 baseline drift');
  const pages=require('../src/decorate').pages;
  for(const p of pages){const html=read(p);check(html.includes('JAPAN PR PLANNER / v'+pkg.version)&&html.includes(JSON.stringify({file:p,snapshot:s.snapshotId}))&&html.split('<!-- JPPR_WORKSPACE_BEGIN -->').length===2,'Page metadata mismatch: '+p);check(!/<script\b[^>]*\bsrc\s*=|<link\b[^>]*\bhref\s*=/i.test(html),'External runtime dependency: '+p)}
  const tracked=[...pages,...Object.values(f),'data/bundle.json','data/cases/manifest.json','README.md','docs/RELEASE.md'];
- return {schemaVersion:1,version:m.version,status:m.status,baselineId:m.baselineId,observationDate:m.observationDate,checks:{historicalIncome:historical.inc,historicalPension:historical.req,hsp80:joint.required.hsp80,first80:timeline.best.hsp80.applicationMonth,pages:pages.length},sha256:Object.fromEntries(tracked.map(p=>[p,hash(p)])),limitations:m.limitations};
+ return {schemaVersion:1,version:m.version,status:m.status,baselineId:m.baselineId,observationDate:m.observationDate,checks:{historicalIncome:historical.inc,historicalPension:historical.req,pensionOnlyMain:coverage.requiredMain,actualMonthlyGapYen:savings.comparison.actual.monthlyGap*10000,historicalMonthlyGapYen:savings.comparison.historicalReference.monthlyGap*10000,historicalBufferedMonthlySavingYen:savings.comparison.historicalReference.requiredSaving*10000/12,hsp80:joint.required.hsp80,first80:timeline.best.hsp80.applicationMonth,pages:pages.length},sha256:Object.fromEntries(tracked.map(p=>[p,hash(p)])),limitations:m.limitations};
 }
 if(require.main===module)try{console.log(JSON.stringify(audit(),null,2))}catch(err){console.error(err.message);process.exitCode=1}
 module.exports={audit};

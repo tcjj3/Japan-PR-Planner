@@ -1,6 +1,6 @@
 {
   "name": "japan-pr-planner",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Versioned Japanese permanent residency income and pension planning model",
   "scripts": {

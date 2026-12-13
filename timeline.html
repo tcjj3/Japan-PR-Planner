@@ -494,7 +494,7 @@ globalThis.JPPRWorkspaceAdapter={type:'timeline',from:['decision'],capture(){con
 (function(){
 'use strict';
 const W=JPPRWorkspace,A=globalThis.JPPRWorkspaceAdapter,meta=globalThis.JPPRPage,el=(tag,text)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x};
-const box=el('aside');box.id='jppr-workspace';box.setAttribute('aria-label','本地工作区');const brand=el('div','JAPAN PR PLANNER / v1.0.0');brand.className='jppr-brand';box.append(brand);
+const box=el('aside');box.id='jppr-workspace';box.setAttribute('aria-label','本地工作区');const brand=el('div','JAPAN PR PLANNER / v1.1.0');brand.className='jppr-brand';box.append(brand);
 const nav=el('nav');nav.setAttribute('aria-label','主导航');for(const [file,name] of [['index.html','收入与年金'],['decision.html','联合测算'],['timeline.html','移居时间轴'],['compare.html','政策对比'],['evidence.html','证据登记']]){const a=el('a',name);a.href=file;if(file===meta.file)a.setAttribute('aria-current','page');nav.append(a)}box.append(nav);
 const info=el('p','数据版本：'+meta.snapshot+' · 万日元 · 本地情景，不上传');info.className='jppr-info';box.append(info);
 const tools=el('div');tools.className='jppr-controls';const msg=el('p');msg.id='jppr-message';msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');
