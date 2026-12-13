@@ -14,7 +14,7 @@ function validate(db){
   ids.add(c.id);pairs.add(pair);
   check(routes.includes(c.route)&&(c.household===null||Number.isInteger(c.household)&&c.household>=1&&c.household<=20)&&['single','couple_only','other','unknown'].includes(c.structure)&&(c.structure!=='single'||c.household===1)&&(c.structure!=='couple_only'||c.household===2),'Invalid cohort fields');
   check(c.income===null||finite(c.income.value)&&['exact','approximate'].includes(c.income.precision)&&['household_gross_annual','reported_annual_income_unspecified'].includes(c.income.basis)&&['documented_continuous','unknown'].includes(c.income.history),'Invalid income evidence');
-  check(['approved','refused'].includes(c.outcome)&&(c.outcome==='approved'?c.reason==='not_applicable':['income_reported','other','unknown'].includes(c.reason))&&[true,false,null].includes(c.reportedNewIncomeApplied),'Invalid outcome');
+  check(['approved','refused'].includes(c.outcome)&&(c.outcome==='approved'?c.reason==='not_applicable':['income_reported','pension_assets_reported','economic_joint_reported','other','unknown'].includes(c.reason))&&[true,false,null].includes(c.reportedNewIncomeApplied),'Invalid outcome');
  }
  return db;
 }

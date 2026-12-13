@@ -18,7 +18,8 @@
     "research": "node scripts/research.js",
     "build:research": "node scripts/build-research.js",
     "calibrate": "node scripts/calibrate.js",
-    "discover:cases": "node scripts/discover-cases.js"
+    "discover:cases": "node scripts/discover-cases.js",
+    "feasible": "node scripts/feasible.js"
   },
   "engines": {
     "node": ">=20"

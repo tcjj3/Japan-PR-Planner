@@ -26,6 +26,13 @@ with sync_playwright() as p:
     assert '1,079.55' in page.locator('#income').inner_text()
     page.locator('#age').fill('65')
     assert '600' in page.locator('#assetResult').inner_text()
+    assert page.locator('#feasibleRows tr').count()==3
+    assert '162' in page.locator('#feasibleGrid').inner_text()
+    page.locator('#anchor').fill('500')
+    page.locator('#fAssets').fill('1500')
+    assert page.locator('#feasibleRows').inner_text().count('满足假设')==3
+    page.locator('#fIncome').fill('800')
+    assert page.locator('#feasibleRows').inner_text().count('不满足假设')==3
     for scheme in ['light','dark']:
         page.emulate_media(color_scheme=scheme)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')

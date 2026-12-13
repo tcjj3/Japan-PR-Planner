@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-13",
+  "unit": "JPY_10000",
+  "status": "hypotheses_not_official",
+  "defaults": {
+    "anchor": 500,
+    "pensionMonthly": 23.7279,
+    "years": 30,
+    "retirementAge": 65,
+    "minAge": 20,
+    "ageFloor": 0.25,
+    "annualSavings": 10
+  },
+  "grid": {
+    "anchor": [
+      450,
+      500,
+      550
+    ],
+    "pensionMonthly": [
+      20,
+      23.7279,
+      25
+    ],
+    "years": [
+      20,
+      30,
+      35
+    ],
+    "ageFloor": [
+      0.25,
+      0.5
+    ],
+    "annualSavings": [
+      0,
+      10,
+      20
+    ]
+  },
+  "models": [
+    "fixed_capital",
+    "age_scaled",
+    "future_savings"
+  ],
+  "source": "https://www.moj.go.jp/isa/10_00279",
+  "note": "Monthly pension target is an illustrative household target, not the official 30-year reference formula. Age floors, years and savings are assumptions."
+}

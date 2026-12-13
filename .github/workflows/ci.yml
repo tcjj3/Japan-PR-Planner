@@ -14,6 +14,8 @@ jobs:
       - run: git diff --exit-code -- research.html
       - run: node scripts/research.js > /tmp/research.json
       - run: node scripts/calibrate.js > /tmp/calibration.json
+      - run: node scripts/feasible.js scenario > /tmp/feasible.json
+      - run: node scripts/feasible.js grid > /tmp/feasible-grid.json
       - run: git diff --exit-code -- index.html compare.html evidence.html decision.html timeline.html
       - run: node scripts/cli.js > /tmp/baseline.json
       - run: node scripts/snapshots.js compare 2026-12-13-baseline 2026-12-13-baseline > /tmp/comparison.json

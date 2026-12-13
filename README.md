@@ -88,3 +88,7 @@ node scripts/cli.js --snapshot data/2026-12-13.json
 ### 案例发现
 
 `npm run discover:cases` 搜索候选并监控来源；[发现与审核说明](docs/research/DISCOVERY.md)。
+
+### 多维经济可行域
+
+`npm run feasible -- scenario` 或 `npm run feasible -- grid`；[模型说明](docs/research/FEASIBLE.md)。
