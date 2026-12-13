@@ -49,6 +49,13 @@ try:
   assert '958.70' in page.locator('#save-current-main').inner_text()
   assert '6,975' in page.locator('#save-pension-gap').inner_text()
   assert abs(float(page.locator('#personal-salary').input_value())-958.7*13/15)<1e-8
+  assert page.locator('#opt-rows tr').count()==5
+  assert not page.locator('#opt-error').inner_text()
+  page.locator('[data-opt-apply=bestPension]').click()
+  assert float(page.locator('#income-gross').input_value())==958.7
+  assert '1 日元' in page.locator('#save-pension-gap').inner_text()
+  page.locator('#reset').click()
+  page.locator('#income-gross').fill('958.7')
   page.locator('#income-bonus-percent').fill('20')
   assert abs(float(page.locator('#personal-bonus').input_value())-191.74)<1e-8
   page.locator('#personal-salary').fill('800')
