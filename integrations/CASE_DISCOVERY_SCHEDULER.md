@@ -1,0 +1,3 @@
+# Daily case discovery scheduler
+
+Default-branch read-only scheduler for the research branch. Runs daily at 01:47 UTC (10:47 JST), or workflow_dispatch. Checks out research/household-income-provenance and logs its commit. Separate cache namespace from branch-triggered runs. No repository writes, no release updates, no raw article bodies in Actions artifacts. Search results are unreviewed candidates; the research case database remains manually reviewed. Cache is evictable and artifacts are retained for 90 days. Schedule delivery is subject to GitHub Actions availability and inactivity rules. The stable v1.0.0 release tag and its packaged files are unchanged.
