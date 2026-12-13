@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Japan PR Planner · 政策快照对比</title><style>
+:root{color-scheme:light;--bg:#faf5f8;--card:#fff;--ink:#29222b;--muted:#756775;--line:#ecdee6;--accent:#b62d6e;--soft:#fce9f2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:28px 16px}a{color:var(--accent)}section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}h1{font-size:30px;margin:8px 0}h2{font-size:19px;margin:0 0 10px}p{margin:8px 0}.muted{color:var(--muted)}.note{background:var(--soft);padding:12px;border-left:3px solid var(--accent)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;color:var(--muted)}select,input,button{font:inherit;width:100%;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px;min-width:0}button{cursor:pointer}button:hover{border-color:var(--accent)}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}td.num{text-align:right;white-space:nowrap}#err{color:var(--accent)}@media(max-width:650px){.grid{grid-template-columns:1fr}h1{font-size:25px}}@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1b151b;--card:#261e26;--ink:#f4eaf0;--muted:#c3aebc;--line:#47333f;--accent:#ff8fc1;--soft:#40283a}}
+</style></head><body><main><a href="index.html">← 返回收入与年金测算</a><h1>政策快照对比</h1><p class="muted">Japan PR Planner v0.3.0 · 本地运行 · 万日元</p><p class="note">固定左侧快照的示例家庭和个人参数，只改变政策、统计和规则。观察日期不是法律生效日期。当前仅有一个历史基线；不要将自行修改的测试快照当作历史事实。导入不覆盖内置数据。</p>
+<section><h2>01 / 选择快照</h2><div class="grid"><div><label for="left">左侧基线</label><select id="left"></select></div><div><label for="right">右侧快照</label><select id="right"></select></div><div><label for="candidate">或导入右侧候选快照 JSON</label><input type="file" id="candidate" accept=".json,application/json"></div><div><label for="date">按观察日期选择右侧快照</label><input type="date" id="date"><button id="lookup">查找不晚于该日的快照</button></div></div><p id="err" role="alert"></p><p id="meta" class="muted"></p><button id="export">导出对比报告 JSON</button></section>
+<section><h2>02 / 计算影响</h2><p class="muted">正数为右侧增加；不可达或缺失用 — 表示。资产缺口为自主压力测试。</p><div class="scroll"><table><thead><tr><th>指标</th><th>基线</th><th>候选</th><th>差额</th></tr></thead><tbody id="metrics"></tbody></table></div><p id="fixed" class="muted"></p></section>
+<section><h2>03 / 数据与规则变更</h2><div class="scroll"><table><thead><tr><th>字段</th><th>旧值</th><th>新值</th></tr></thead><tbody id="changes"></tbody></table></div></section><section><h2>04 / 来源状态</h2><p id="status"></p><p class="muted">来源状态仅为快照记录的声明，不等于网页重新联网验证。未核实统计及经验模型不会自动升级为官方门槛。</p></section></main><script>
+const JPPR_CATALOG={"manifest":{"schemaVersion":1,"defaultId":"2026-12-13-baseline","snapshots":[{"id":"2026-12-13-baseline","asOf":"2026-12-13","file":"2026-12-13.json"}]},"snapshots":[{"snapshotId":"2026-12-13-baseline","schemaVersion":2,"asOf":"2026-12-13","unit":"JPY_10000","policy":{"rate":0.005481,"fullYears":40,"refYears":30,"base":84.73,"target":23.7279,"cap":65,"bonusCap":150,"statsYear":"历史快照（年份未核实）"},"statistics":{"h1":318.3,"h2":544.8,"h3":784.5,"h4":910.1,"h5":1006.2,"h6":1029.4},"scenario":{"household":2,"baseCount":2,"singleLine":500,"policyFactor":1.01,"assetYears":30,"buffer":20,"refBonusPercent":13.3333333333333,"refBonusCount":2,"applicationDate":"2028-01-01","age":34,"assets":0},"personal":{"adultCount":2,"salary":780,"bonus":120,"bonusCount":2,"workYears":30,"baseYears":30,"salary2":0,"bonus2":0,"bonusCount2":2,"workYears2":0,"baseYears2":30,"capMode":0,"startMonth":"2028-01","startMonth2":"2028-01"},"rules":{"incomeEffective":"2026-10-01","fullGuidelineEffective":"2027-04-01","capSchedule":[{"from":"2026-01","cap":65},{"from":"2027-09","cap":68},{"from":"2028-09","cap":71},{"from":"2029-09","cap":75}],"assetAgeRule":"age-dependent; exact official amounts not encoded"},"provenance":{"immigration":{"status":"verified","url":"https://www.moj.go.jp/isa/10_00279.html","checked":"2026-12-13"},"effectiveDates":{"status":"verified","url":"https://www.moj.go.jp/hisho/kouhou/hisho08_00905.html","checked":"2026-12-13"},"annualPension":{"status":"verified","url":"https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html","checked":"2026-12-13"},"rate":{"status":"verified","url":"https://www.nenkin.go.jp/service/yougo/hagyo/hoshuhirei.html","checked":"2026-12-13"},"capSchedule":{"status":"verified","url":"https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147284_00024.html","checked":"2026-12-13"},"bonusCap":{"status":"verified","url":"https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20141203.html","checked":"2026-12-13"},"statistics":{"status":"historical_unverified","url":"https://www.mhlw.go.jp/toukei/list/20-21.html","note":"Legacy values retained for reproducibility; year, original table and fit to Japanese-national households not verified."},"singleLine":{"status":"planning_assumption","note":"Legacy 500万円 reference, not an official threshold."},"scenario":{"status":"illustrative","note":"1.01 multiplier, 30-year asset horizon, 20% buffer, salary mix and dates are editable scenario assumptions."}}}]};
+</script>
+<script>
+/* Pure calculation engine. All monetary inputs and outputs are in 万 JPY. */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.JPPR=factory()})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const FIELDS={policy:[['rate','报酬比例系数','number',0,1,.000001],['fullYears','基础年金满额年数','number',1,80,1],['refYears','基准参保年数','number',1,80,1],['base','单人满额基础年金 / 年','number',0,1000,.01],['target','历史规划月年金目标','number',0,1000,.0001],['cap','标准报酬月上限','select',[[65,'65（2026）'],[68,'68（2027-09起）'],[71,'71（2028-09起）'],[75,'75（2029-09起）']]],['bonusCap','标准奖金月上限','number',0,10000,.1],['statsYear','家庭统计版本','text']],statistics:[1,2,3,4,5,6].map(n=>['h'+n,n===6?'6人及以上':n+'人家庭平均所得','number',.01,100000,.1]),scenario:[['household','家庭人数（6以上归入同组）','number',1,20,1],['baseCount','参照基础年金人数','number',1,2,1],['singleLine','单人经验收入线','number',0,100000,.1],['policyFactor','政策参照收入倍率（须 >1）','number',1.000001,100,0.01],['assetYears','资产补足年数','number',0,80,1],['buffer','资产安全余量 %','number',0,1000,1],['refBonusPercent','政策参照奖金占比 %','number',0,100,.1],['refBonusCount','参照奖金月份数','number',0,3,1],['applicationDate','预计申请日期 YYYY-MM-DD','text'],['age','预计申请年龄','number',18,100,1],['assets','可用于补足的金融资产 / 万','number',0,100000000,.1]],personal:[['adultCount','实际年金测算人数','number',1,2,1],['salary','主收入：全年工资','number',0,100000,.1],['bonus','主收入：全年奖金','number',0,100000,.1],['bonusCount','主收入：奖金月份数','number',0,3,1],['workYears','主收入：厚生年金年数','number',0,80,1],['baseYears','主收入：基础年金年数','number',0,80,1],['salary2','副收入：全年工资','number',0,100000,.1],['bonus2','副收入：全年奖金','number',0,100000,.1],['bonusCount2','副收入：奖金月份数','number',0,3,1],['workYears2','副收入：厚生年金年数','number',0,80,1],['baseYears2','副收入：基础年金年数','number',0,80,1],['capMode','个人标准报酬上限模式','select',[[0,'固定上限情景'],[1,'按已公布时间表预测']]],['startMonth','主收入参保起始 YYYY-MM','text'],['startMonth2','副收入参保起始 YYYY-MM','text']]};
+
+const VERSION='0.2.0',clone=x=>JSON.parse(JSON.stringify(x));
+const groups=Object.keys(FIELDS);
+function validDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T00:00:00Z');return !Number.isNaN(+d)&&d.toISOString().slice(0,10)===s}
+function validMonth(s){return /^\d{4}-(0[1-9]|1[0-2])$/.test(s)&&s>='2026-01'}
+function defaults(snapshot){return Object.fromEntries(groups.map(g=>[g,clone(snapshot[g])]))}
+function validate(d){
+ for(const [group,fs] of Object.entries(FIELDS)){
+  if(!d[group]||typeof d[group]!=='object')throw Error('缺少参数组 '+group);
+  for(const [key,label,type,min,max,step] of fs){const v=d[group][key];
+   if(type==='text'){if(typeof v!=='string'||!v.trim()||v.length>100)throw Error(label+' 无效')}
+   else if(type==='select'){if(!min.some(x=>x[0]===v))throw Error(label+' 无效')}
+   else if(typeof v!=='number'||!Number.isFinite(v)||v<min||v>max||(step===1&&!Number.isInteger(v)))throw Error(label+' 超出范围或格式错误');
+  }
+ }
+ const p=d.policy,s=d.scenario,a=d.personal;
+ if(p.rate<=0)throw Error('报酬比例系数必须大于0');
+ if(s.baseCount>s.household||a.adultCount>s.household)throw Error('年金人数不能超过家庭人数');
+ if(!validDate(s.applicationDate))throw Error('申请日期无效');
+ if(!validMonth(a.startMonth)||!validMonth(a.startMonth2))throw Error('参保起始月份必须为 2026-01 或之后的有效月份');
+ if(a.bonus>0&&!a.bonusCount||a.bonus2>0&&!a.bonusCount2||s.refBonusPercent>0&&!s.refBonusCount)throw Error('有奖金时需设置奖金月份数');
+ if(a.adultCount===1&&(a.salary2||a.bonus2||a.workYears2||a.baseYears2))throw Error('单人实际情景需将副收入及其参保年数设为0');
+ return d;
+}
+function loadParameters(payload,snapshot){
+ if(!payload||![1,2].includes(payload.schemaVersion)||!payload.parameters)throw Error('不支持该 JSON 版本');
+ const d=defaults(snapshot);
+ for(const [g,fs] of Object.entries(FIELDS))for(const [k] of fs){if(Object.hasOwn(payload.parameters[g]||{},k))d[g][k]=payload.parameters[g][k];else if(payload.schemaVersion===2)throw Error('缺少参数 '+g+'.'+k)}
+ if(payload.schemaVersion===1){const a=d.personal,s=d.scenario;s.refBonusPercent=a.salary+a.bonus?100*a.bonus/(a.salary+a.bonus):0;s.refBonusCount=a.bonusCount;a.adultCount=s.baseCount;if(a.adultCount===1){a.salary2=a.bonus2=a.workYears2=a.baseYears2=0}}
+ return validate(d);
+}
+const basePart=(B,y,F)=>B*Math.min(y,F)/F;
+function standard(s,b,n,p){return Math.min(s,12*p.cap)+(n?Math.min(Math.floor(b/n*10+1e-8)/10,p.bonusCap)*n:0)}
+function capAt(month,snapshot){let cap=null;for(const row of snapshot.rules.capSchedule)if(row.from<=month)cap=row.cap;else break;if(cap===null)throw Error('时间表未覆盖该月份');return cap}
+function monthAt(start,i){const [y,m]=start.split('-').map(Number),v=y*12+m-1+i;return `${Math.floor(v/12)}-${String(v%12+1).padStart(2,'0')}`}
+function accumulated(s,b,n,years,p,mode,start,snapshot){
+ if(!mode)return standard(s,b,n,p)*years;
+ let total=0;for(let i=0;i<years*12;i++)total+=Math.min(s/12,capAt(monthAt(start,i),snapshot));
+ return total+(standard(0,b,n,p)*years);
+}
+function calc(d,snapshot){
+ validate(d);const p=d.policy,s=d.scenario,a=d.personal,h=d.statistics['h'+Math.min(6,s.household)],k=s.singleLine/d.statistics.h1;
+ const base=basePart(p.base,p.refYears,p.fullYears)*s.baseCount,ratio=a.salary+a.bonus?a.bonus/(a.salary+a.bonus):0;
+ const has2=a.adultCount===2,b2=has2?basePart(p.base,a.baseYears2,p.fullYears):0,actualBase=basePart(p.base,a.baseYears,p.fullYears)+b2;
+ const st1=standard(a.salary,a.bonus,a.bonusCount,p),st2=has2?standard(a.salary2,a.bonus2,a.bonusCount2,p):0;
+ const acc1=accumulated(a.salary,a.bonus,a.bonusCount,a.workYears,p,a.capMode,a.startMonth,snapshot),acc2=has2?accumulated(a.salary2,a.bonus2,a.bonusCount2,a.workYears2,p,a.capMode,a.startMonth2,snapshot):0;
+ const earn2=acc2*p.rate,actual=actualBase+acc1*p.rate+earn2,inc=h*k,req=Math.max(0,(12*p.target-base)/(p.rate*p.refYears));
+ const referenceGross=h*s.policyFactor,rr=s.refBonusPercent/100,policyAnnual=base+standard(referenceGross*(1-rr),referenceGross*rr,s.refBonusCount,p)*p.rate*p.refYears;
+ const gross=a.salary+a.bonus+(has2?a.salary2+a.bonus2:0),pensionAt=x=>actualBase+earn2+accumulated(x*(1-ratio),x*ratio,a.bonusCount,a.workYears,p,a.capMode,a.startMonth,snapshot)*p.rate;
+ let g=null;if(pensionAt(0)>=p.target*12)g=0;else if(pensionAt(1e8)>=p.target*12){let lo=0,hi=1e8;for(let i=0;i<70;i++){let m=(lo+hi)/2;if(pensionAt(m)>=p.target*12)hi=m;else lo=m}g=hi}
+ const short=Math.max(0,policyAnnual-actual),historicShort=Math.max(0,p.target*12-actual),assetEstimate=short*s.assetYears*(1+s.buffer/100),historicAsset=historicShort*s.assetYears*(1+s.buffer/100);
+ return {h,k,base,inc,req,combined:Math.max(inc,req),policyAnnual,actual,st1,st2,acc1,acc2,g,gross,short,historicShort,referenceGross,assetEstimate,historicAsset,assetGap:Math.max(0,assetEstimate-s.assets),historicAssetGap:Math.max(0,historicAsset-s.assets),incomeEffective:s.applicationDate>=snapshot.rules.incomeEffective,pensionEffective:s.applicationDate>=snapshot.rules.fullGuidelineEffective,statStatus:snapshot.provenance.statistics.status,curve:Array.from({length:8},(_,i)=>{const income=500+100*i;return {income,monthly:(base+income*p.rate*p.refYears)/12}})};
+}
+function exportScenario(d,snapshot){return {schemaVersion:2,modelVersion:VERSION,policySnapshot:snapshot.snapshotId,exportedAt:new Date().toISOString(),parameters:validate(clone(d))}}
+function verifySnapshot(s){
+ if(s.schemaVersion!==2||s.unit!=='JPY_10000'||typeof s.snapshotId!=='string'||!validDate(s.asOf))throw Error('Invalid snapshot metadata');validate(defaults(s));
+ const r=s.rules;if(!validDate(r.incomeEffective)||!validDate(r.fullGuidelineEffective)||r.incomeEffective>r.fullGuidelineEffective)throw Error('Invalid policy dates');
+ if(!Array.isArray(r.capSchedule)||!r.capSchedule.length||r.capSchedule[0].from!=='2026-01')throw Error('Invalid cap schedule');
+ for(let i=0;i<r.capSchedule.length;i++){const x=r.capSchedule[i];if(!validMonth(x.from)||!Number.isFinite(x.cap)||x.cap<=0||(i&&x.from<=r.capSchedule[i-1].from))throw Error('Invalid cap schedule entry')}
+ if(!s.provenance?.statistics?.status)throw Error('Missing statistics provenance');return s;
+}
+return {VERSION,FIELDS,defaults,validate,loadParameters,calc,standard,capAt,accumulated,exportScenario,verifySnapshot};
+});
+
+</script>
+<script>
+/* Versioned snapshot comparison. No I/O, no mutation. */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./engine'));else root.JPPRHistory=factory(root.JPPR)})(typeof globalThis!=='undefined'?globalThis:this,function(engine){
+'use strict';
+const VERSION='0.3.0',copy=x=>JSON.parse(JSON.stringify(x));
+function verify(s){
+ engine.verifySnapshot(s);
+ if(!/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(s.snapshotId))throw Error('Invalid snapshot ID');
+ for(const key of ['immigration','effectiveDates','annualPension','rate','capSchedule','bonusCap','statistics','singleLine','scenario']){
+  const p=s.provenance[key];
+  if(!p||typeof p.status!=='string'||!p.status.trim())throw Error('Missing provenance: '+key);
+  if(p.status==='verified'&&(!/^https:\/\//.test(p.url||'')||!p.checked||!validDate(p.checked)||p.checked>s.asOf))throw Error('Invalid verified provenance: '+key);
+ }
+ return s;
+}
+function validDate(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===s}
+function catalog(m,snapshots){
+ if(!m||m.schemaVersion!==1||!Array.isArray(m.snapshots)||!m.snapshots.length||!Array.isArray(snapshots)||m.snapshots.length!==snapshots.length)throw Error('Invalid catalog');
+ const ids=new Set(),files=new Set();
+ for(let i=0;i<m.snapshots.length;i++){
+  const r=m.snapshots[i],s=verify(snapshots[i]);
+  if(!r||r.id!==s.snapshotId||r.asOf!==s.asOf||!validDate(r.asOf)||!/^[A-Za-z0-9][A-Za-z0-9._-]*\.json$/.test(r.file)||r.file==='manifest.json'||ids.has(r.id)||files.has(r.file))throw Error('Invalid or duplicate catalog entry');
+  ids.add(r.id);files.add(r.file);
+ }
+ if(!ids.has(m.defaultId))throw Error('Default snapshot missing');
+ return copy({manifest:m,snapshots});
+}
+function byId(c,id){const s=c.snapshots.find(x=>x.snapshotId===id);if(!s)throw Error('Unknown snapshot: '+id);return copy(s)}
+function asOf(c,date){
+ if(!validDate(date))throw Error('Invalid as-of date');
+ const eligible=c.snapshots.filter(s=>s.asOf<=date).sort((a,b)=>b.asOf.localeCompare(a.asOf));
+ if(!eligible.length)throw Error('No snapshot observed by '+date);
+ if(eligible.length>1&&eligible[0].asOf===eligible[1].asOf)throw Error('Ambiguous observation date; select explicit snapshot ID');
+ return copy(eligible[0]);
+}
+function diff(a,b,path='',out=[]){
+ if(a===b)return out;
+ if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b)){
+  for(const k of [...new Set([...Object.keys(a),...Object.keys(b)])].sort())diff(Object.hasOwn(a,k)?a[k]:undefined,Object.hasOwn(b,k)?b[k]:undefined,path?path+'.'+k:k,out);
+ }else if(JSON.stringify(a)!==JSON.stringify(b))out.push({path,before:a===undefined?null:copy(a),after:b===undefined?null:copy(b),kind:a===undefined?'added':b===undefined?'removed':'changed'});
+ return out;
+}
+const metrics={incomeLine:r=>r.inc,pensionLine:r=>r.req,combined:r=>r.combined,referenceIncome:r=>r.referenceGross,referenceMonthlyPension:r=>r.policyAnnual/12,actualMonthlyPension:r=>r.actual/12,assetGap:r=>r.assetGap,historicAssetGap:r=>r.historicAssetGap,requiredMainGross:r=>r.g};
+function compare(left,right,fixed){
+ verify(left);verify(right);
+ if(left.snapshotId===right.snapshotId&&diff(left,right).length)throw Error('Snapshot ID collision: different contents require a new ID');
+ const common=fixed?copy(fixed):engine.defaults(left),run=s=>{
+  const d=engine.defaults(s);d.scenario=copy(common.scenario);d.personal=copy(common.personal);
+  const r=engine.calc(d,s);
+  return {values:Object.fromEntries(Object.entries(metrics).map(([k,f])=>[k,f(r)])),statStatus:r.statStatus,incomeEffective:r.incomeEffective,pensionEffective:r.pensionEffective};
+ };
+ const a=run(left),b=run(right);
+ return {version:VERSION,unit:left.unit,baseline:left.snapshotId,candidate:right.snapshotId,baselineAsOf:left.asOf,candidateAsOf:right.asOf,mode:'fixed-scenario-and-personal; policy/statistics/rules from each snapshot',fixed:{scenario:copy(common.scenario),personal:copy(common.personal)},changes:diff(left,right),baselineStatus:a.statStatus,candidateStatus:b.statStatus,effective:{baseline:{income:a.incomeEffective,pension:a.pensionEffective},candidate:{income:b.incomeEffective,pension:b.pensionEffective}},metrics:Object.fromEntries(Object.keys(metrics).map(k=>[k,{before:a.values[k],after:b.values[k],delta:a.values[k]===null||b.values[k]===null?null:b.values[k]-a.values[k]}]))};
+}
+return {VERSION,verify,catalog,byId,asOf,diff,compare};
+});
+
+</script>
+<script>
+'use strict';
+const H=JPPRHistory,$=id=>document.getElementById(id),C=H.catalog(JPPR_CATALOG.manifest,JPPR_CATALOG.snapshots);
+let imported=null,report=null;
+const labels={incomeLine:'历史收入参考线 / 年',pensionLine:'历史年金反推标准报酬 / 年',combined:'历史简化综合值 / 年',referenceIncome:'政策参照收入情景 / 年',referenceMonthlyPension:'政策参照月年金',actualMonthlyPension:'个人预计月年金',assetGap:'政策参照资产压力测试缺口',historicAssetGap:'历史规划资产压力测试缺口',requiredMainGross:'按薪酬结构反推主收入 / 年'};
+function option(id,name){const o=document.createElement('option');o.value=id;o.textContent=name;return o}
+for(const s of C.snapshots){for(const id of ['left','right'])$(id).append(option(s.snapshotId,s.snapshotId+' · '+s.asOf))}
+$('left').value=$('right').value=C.manifest.defaultId;
+function row(id,values,numeric=false){const tr=document.createElement('tr');values.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(numeric&&i)td.className='num';tr.append(td)});$(id).append(tr)}
+const fmt=x=>x===null?'—':x.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const repr=x=>typeof x==='string'?x:JSON.stringify(x);
+function render(){
+ try{
+  const a=H.byId(C,$('left').value),b=$('right').value==='@import'?imported:H.byId(C,$('right').value);
+  const r=H.compare(a,b);report=r;$('err').textContent='';$('export').disabled=false;
+  $('meta').textContent=a.snapshotId+' → '+b.snapshotId+' · '+a.asOf+' / '+b.asOf;
+  $('fixed').textContent='固定家庭人数 '+r.fixed.scenario.household+'；申请日 '+r.fixed.scenario.applicationDate+'；主收入 '+(r.fixed.personal.salary+r.fixed.personal.bonus)+' 万。';
+  $('status').textContent='家庭统计：'+r.baselineStatus+' → '+r.candidateStatus;
+  $('metrics').replaceChildren();$('changes').replaceChildren();
+  for(const [k,v] of Object.entries(r.metrics))row('metrics',[labels[k],fmt(v.before),fmt(v.after),fmt(v.delta)],true);
+  if(!r.changes.length)row('changes',['无差异','—','—']);else for(const x of r.changes)row('changes',[x.path,repr(x.before),repr(x.after)]);
+ }catch(e){fail(e)}
+}
+function fail(e){report=null;$('err').textContent=e.message;$('export').disabled=true;for(const id of ['metrics','changes'])$(id).replaceChildren();for(const id of ['meta','fixed','status'])$(id).textContent=''}
+$('left').onchange=$('right').onchange=render;
+$('lookup').onclick=()=>{try{$('right').value=H.asOf(C,$('date').value).snapshotId;render()}catch(e){fail(e)}};
+$('candidate').onchange=async()=>{try{const f=$('candidate').files[0];if(!f)return;if(f.size>1000000)throw Error('文件过大');const s=H.verify(JSON.parse(await f.text()));imported=s;$('right').querySelector('option[value="@import"]')?.remove();$('right').append(option('@import','导入：'+s.snapshotId));$('right').value='@import';render()}catch(e){fail(e)}finally{$('candidate').value=''}};
+$('export').onclick=()=>{if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='jp-pr-planner-comparison.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+render();
+
+</script>
+</body></html>

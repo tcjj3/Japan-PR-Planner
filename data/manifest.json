@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "defaultId": "2026-12-13-baseline",
+  "snapshots": [
+    {
+      "id": "2026-12-13-baseline",
+      "asOf": "2026-12-13",
+      "file": "2026-12-13.json"
+    }
+  ]
+}

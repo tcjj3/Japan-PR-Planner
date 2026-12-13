@@ -1,5 +1,6 @@
 node_modules/
 *.local.json
 jp-pr-planner-scenario*.json
+jp-pr-planner-comparison*.json
 __pycache__/
 .DS_Store
