@@ -110,3 +110,5 @@ node scripts/cli.js --snapshot data/2026-12-13.json
 ### 研究记忆与调度桥
 
 `npm run research:archive -- prepare OUT YYYY-MM-DD`，然后 `store CAS OUT COMMIT`。见 [可迁移归档和接入状态](integrations/RESEARCH_MEMORY.md)。
+
+可选 EF 固定版本任务包：见 [研究记忆与 EF 桥接](integrations/RESEARCH_MEMORY.md)。

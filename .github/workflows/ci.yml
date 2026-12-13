@@ -19,6 +19,22 @@ jobs:
       - run: node scripts/review-cases.js > /tmp/review-ledger.json
       - run: node scripts/design.js plan > /tmp/research-design.json
       - run: node scripts/design.js tasks > /tmp/research-tasks.json
+      - name: Validate pinned EF research workload in clean workdir
+        run: |
+          tmp=$(mktemp -d)
+          python3 integrations/prepare-ef-handoff.py --out "$tmp/payload" --commit "$GITHUB_SHA" --day 2026-12-13 --runtime-id ci --generation 1 --task-id jppr --work-unit-id ci-unit --attempt-id ci-attempt --worker ci-worker
+          cd "$tmp/payload"
+          python3 - <<'PY'
+          import json,subprocess,pathlib,hashlib
+          spec=json.loads(pathlib.Path('handoff.json').read_text())
+          for a in spec['attachments']:
+              assert hashlib.sha256(pathlib.Path(a['path']).read_bytes()).hexdigest()==a['sha256']
+          subprocess.run(spec['command'],check=True)
+          m=json.loads(pathlib.Path('research-memory/manifest.json').read_text())
+          assert m['sourceCommit']==spec['source_commit']
+          assert len(m['files'])==6
+          assert m['publication']=='not_applied'
+          PY
       - name: Validate research memory archive and blank restore
         run: |
           node scripts/research-archive.js prepare research-run "$(date -u +%F)"

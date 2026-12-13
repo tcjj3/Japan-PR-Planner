@@ -16,3 +16,12 @@ CI tests actual archive, idempotent replay and blank restore, uploads output arc
 ## Durable Git staging bridge
 
 After a successful research branch push CI, a separate least-scope contents-write job validates the six derived files, restores them, and retains their CAS objects and immutable manifests in the dedicated research-memory branch. No source or stable-branch mutation, raw public article bodies, candidate personal records, or local private scenario is copied. Non-force push rejects concurrent divergent history; reruns are idempotent for identical source/date bytes. Git branch retention removes the 90-day Actions dependency, but remains GitHub-dependent and is not native EF CAS or independent disaster replication. The Core operator may clone this branch and verify/restore on its persistent volume using the research source code. No runtime credentials in Git.
+
+
+## EF generic bridge workload
+
+Execution Fabric main 57b75c31c2d66e875c3ed7913c2050adc2d45376 adds ef-oer-handoff with native TLS Worker/CAS integration tests. This project can now prepare a pinned, offline workload for that bridge, using git archive of src/scripts/data/package.json and a pinned runner. Requires Python 3 and Node >=20 on Worker. No Git credential on Worker; no network required by this workload. CI executes the same argv in a blank directory, verifies six output objects and source commit. Production operator supplies actual OER claim identity and selected Worker; example IDs below are placeholders, not a claim.
+
+python3 integrations/prepare-ef-handoff.py --out ./payload --commit "$(git rev-parse HEAD)" --day 2026-12-13 --runtime-id RUNTIME --generation 1 --task-id TASK --work-unit-id UNIT --attempt-id ATTEMPT --worker WORKER
+
+Transfer the three payload files to the trusted Core, then the authorized caller can use ef-oer-handoff submit payload/handoff.json --attachments payload and ef-oer-handoff status MESSAGE_ID. The result artifact is research-memory (six derived files plus CAS and manifest). The generic transport receipt and project-level archive must both be verified before OER reconciliation. No live Core submission, no OER claims, no registration yet. The 1800-second timeout is an explicit example workload execution limit within EF native transport, not a runtime scheduling restriction.
