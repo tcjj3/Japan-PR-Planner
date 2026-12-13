@@ -40,8 +40,12 @@ function context(d,m,entry,t){
 function split(g,p){const b=g*p/100;return [g-b,b]}
 function creditedMonth(g,percent,count,m,table){
  if(g===0)return 0;
- const [salary,bonus]=split(g,percent),plan=P.equalPlan(salary,bonus,count,1,m);
- return P.grade(plan.monthlyYen,m,table,'schedule')+P.bonus(plan.bonuses[Number(m.slice(5))-1],table);
+ const [salary,bonus]=split(g,percent);
+ const monthly=Math.round(salary*10000/12),annualBonus=Math.round(bonus*10000);
+ check(Number.isSafeInteger(monthly)&&Number.isSafeInteger(annualBonus),'Salary projection overflow');
+ const monthNo=Number(m.slice(5));let payments=[];
+ for(let j=0;j<count;j++)if(Math.floor((j+1)*12/count)===monthNo)payments.push(Math.floor(annualBonus/count)+(j<annualBonus%count?1:0));
+ return P.grade(monthly,m,table,'schedule')+P.bonus(payments,table);
 }
 function economic(d,c,m,s,t){
  const [salary,bonus]=split(c.gross,d.bonusPercent),[ss,sb]=split(d.spouseGross,d.spouseBonusPercent);
@@ -70,8 +74,8 @@ function simulate(d,entry,s,t,g){
   rows.push(row);
   if(k===idx(d.end))break;
   earned+=creditedMonth(c.gross,d.bonusPercent,d.bonusCount,m,g)+(d.household===2?creditedMonth(d.spouseGross,d.spouseBonusPercent,d.spouseBonusCount,m,g):0);
-  if(d.baseCoverage&&p.age<60)base=Math.min(480,base+1);
-  if(d.household===2&&d.spouseBaseCoverage&&age(d.spouseBirthMonth,m)<60)base2=Math.min(480,base2+1);
+  if(d.baseCoverage&&p.age>=20&&p.age<60)base=Math.min(480,base+1);
+  if(d.household===2&&d.spouseBaseCoverage&&age(d.spouseBirthMonth,m)>=20&&age(d.spouseBirthMonth,m)<60)base2=Math.min(480,base2+1);
  }
  return {entry,entryPoints:rows[0].points,entryRequired80:rows[0].required80,entryHspEligible:rows[0].qualifies.hsp70,entryJskipEligible:rows[0].qualifies.jskip,first,firstPlanning,rows};
 }
