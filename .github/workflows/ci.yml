@@ -10,9 +10,10 @@ jobs:
           node-version: '22'
       - run: npm test
       - run: npm run build
-      - run: git diff --exit-code -- index.html compare.html evidence.html decision.html
+      - run: git diff --exit-code -- index.html compare.html evidence.html decision.html timeline.html
       - run: node scripts/cli.js > /tmp/baseline.json
       - run: node scripts/snapshots.js compare 2026-12-13-baseline 2026-12-13-baseline > /tmp/comparison.json
       - run: node scripts/evidence.js audit > /tmp/evidence.json
       - run: node scripts/evidence.js cohort hsp80 2 income_only 2026-12-13 > /tmp/cohort.json
       - run: node scripts/decision.js > /tmp/decision.json
+      - run: node scripts/timeline.js > /tmp/timeline.json

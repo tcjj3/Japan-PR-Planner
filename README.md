@@ -1,4 +1,4 @@
-# Japan PR Planner v0.7.0
+# Japan PR Planner v0.8.0
 
 日本永住经济资格测算工具。将历史规划模型、政策参照情景、个人年金情景分离。单位统一为万日元（JPY × 10,000）。不是入管审查或获批预测工具。
 
@@ -39,7 +39,7 @@ node scripts/cli.js --snapshot data/2026-12-13.json
 
 2026 年 10 月 1 日收入新标准开始适用，完整指南 2027 年 4 月 1 日运行。资产补足的官方基准随年龄变化，当前仅显示自定义压力测试，不判定官方金额。家庭平均所得表及 500 万经验值沿用历史模型，原始统计年份和适用统计口径未核实。标准报酬仍是封顶近似，未建模完整等阶、再评价率、实际缴费记录及年龄资格。时间表预测在最后已公布上限后保持不变。默认日期、年龄、资产和收入仅为示例，并非个人资料。
 
-个人 JSON 请不要提交到公开仓库。网页不上传输入。已实现来源监控与候选报告；HSP及税后计算尚未实现，案例库尚无真实样本。
+个人 JSON 请不要提交到公开仓库。网页不上传输入。已实现来源监控与候选报告；HSP及税后已实现限定范围计算，案例库尚无真实样本。
 
 ## v0.3 政策快照管理
 
@@ -64,3 +64,7 @@ node scripts/cli.js --snapshot data/2026-12-13.json
 ### 离线提取与部署边界
 
 `npm run extract -- archive RUN_DIRECTORY` 或 `npm run extract -- table36 FILE MAPPING`。见 [docs/EXTRACTION.md](docs/EXTRACTION.md)；[OER / EF 部署状态](integrations/DEPLOYMENT_STATUS.md)。
+
+## v0.8 动态移居路径
+
+打开 [timeline.html](timeline.html) 或 `npm run timeline`，按月模拟年龄、工龄、收入、里程碑及连续资格时长，搜索赴日时间。见 [docs/TIMELINE.md](docs/TIMELINE.md)。
