@@ -16,7 +16,8 @@
     "test:browser": "python tests/workspace_browser.py",
     "audit": "node scripts/release-audit.js",
     "research": "node scripts/research.js",
-    "build:research": "node scripts/build-research.js"
+    "build:research": "node scripts/build-research.js",
+    "calibrate": "node scripts/calibrate.js"
   },
   "engines": {
     "node": ">=20"

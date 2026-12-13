@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-13",
+  "sources": [
+    {
+      "id": "yx-20261025",
+      "url": "https://yx-law.com/column/permanent-residence-income-refusal/",
+      "published": "2026-10-25",
+      "reviewed": "2026-12-13",
+      "publisher": "奕信国際法務行政書士法人",
+      "type": "professional_firsthand",
+      "note": "Two distinct anonymized cases directly handled by the same firm. No primary decision letters or income history published."
+    },
+    {
+      "id": "jvs-20261203",
+      "url": "https://note.com/jvs_takahashi/n/n991cda59b3b5",
+      "published": "2026-12-03",
+      "reviewed": "2026-12-13",
+      "publisher": "JAPAN VISA SUPPORT / individual administrative scrivener",
+      "type": "professional_firsthand",
+      "note": "Anonymized successful case; no income or household disclosed."
+    }
+  ],
+  "cases": [
+    {
+      "id": "yx-a",
+      "sourceId": "yx-20261025",
+      "sourceCase": "A",
+      "applicationMonth": "2026-04",
+      "decisionMonth": "2026-10",
+      "dateNote": "Application late April; exact dates unpublished",
+      "route": "unknown",
+      "household": 1,
+      "structure": "single",
+      "income": {
+        "value": 450,
+        "precision": "approximate",
+        "basis": "reported_annual_income_unspecified",
+        "history": "unknown"
+      },
+      "outcome": "refused",
+      "reason": "income_reported",
+      "reportedNewIncomeApplied": true
+    },
+    {
+      "id": "yx-b",
+      "sourceId": "yx-20261025",
+      "sourceCase": "B",
+      "applicationMonth": "2026-04",
+      "decisionMonth": "2026-10",
+      "dateNote": "Application late April; exact dates unpublished",
+      "route": "unknown",
+      "household": 1,
+      "structure": "single",
+      "income": {
+        "value": 480,
+        "precision": "approximate",
+        "basis": "reported_annual_income_unspecified",
+        "history": "unknown"
+      },
+      "outcome": "refused",
+      "reason": "income_reported",
+      "reportedNewIncomeApplied": true
+    },
+    {
+      "id": "jvs-hsp80",
+      "sourceId": "jvs-20261203",
+      "sourceCase": "1",
+      "applicationMonth": "2025-03",
+      "decisionMonth": "2026-11",
+      "dateNote": "Late March 2025 to mid-November 2026",
+      "route": "hsp80",
+      "household": null,
+      "structure": "unknown",
+      "income": null,
+      "outcome": "approved",
+      "reason": "not_applicable",
+      "reportedNewIncomeApplied": null
+    }
+  ],
+  "policy": {
+    "source": "https://www.moj.go.jp/isa/10_00279.html",
+    "applicationExplanation": "https://www.moj.go.jp/isa/applications/procedures/eizyuu_00001.html",
+    "transitionStart": "2026-04",
+    "incomeEffective": "2026-10",
+    "fullEffective": "2027-04",
+    "note": "April–September applications still pending at October 1 fall under new income provisions. Full guideline determined by application date; month precision retained."
+  }
+}

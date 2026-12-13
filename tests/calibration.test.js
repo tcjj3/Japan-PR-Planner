@@ -1,0 +1,15 @@
+const {test}=require('node:test'),a=require('node:assert/strict'),C=require('../src/calibration'),d=require('../data/research/case-observations-2026.json'),s=require('../data/research/household-income-2025.json');
+test('three observed cases, two distinct from one source',()=>{C.validate(d);a.equal(d.cases.length,3);a.equal(d.sources.length,2)});
+test('retroactive income provisions preserve April applications',()=>{a.equal(C.regime(d.cases[0]),'transition_income');a.equal(C.regime(d.cases[2]),'old')});
+test('decision month October unknown without reported applicability',()=>a.equal(C.regime({...d.cases[0],reportedNewIncomeApplied:null}),'uncertain'));
+test('regime follows application date after full effective date',()=>{a.equal(C.regime({applicationMonth:'2027-03',decisionMonth:'2027-07'}),'new_income');a.equal(C.regime({applicationMonth:'2027-04',decisionMonth:'2027-07'}),'full')});
+test('two approximate refusals retained but not strict evidence',()=>{const r=C.evaluate(d,s);a.equal(r.matched,2);a.equal(r.exploratoryCount,2);a.equal(r.strictCount,0);a.equal(r.publishers,1);a.equal(r.reportedHighestRefusal,480);a.equal(r.reportedLowestApproval,null);a.equal(r.fittedThreshold,null)});
+test('raw mean conditional tension, 500 anchor consistent',()=>{const r=C.evaluate(d,s);a.equal(r.models[0].counts.tension,2);a.equal(r.models[1].counts.consistent,2);a.equal(r.models[2].counts.ambiguous,1)});
+test('exact HSP route cannot inherit unknown-route samples',()=>{const r=C.evaluate(d,s,{route:'hsp80'});a.equal(r.matched,0);a.equal(r.reportedHighestRefusal,null)});
+test('couple model no direct case observations',()=>{const r=C.evaluate(d,s,{household:2});a.equal(r.exploratoryCount,0);a.equal(r.models[2].observations.length,0)});
+test('as-of review date prevents look-ahead',()=>a.equal(C.evaluate(d,s,{asOf:'2026-12-12'}).matched,0));
+test('duplicate case identity rejected',()=>{const x=structuredClone(d);x.cases.push({...x.cases[0],id:'another'});a.throws(()=>C.validate(x))});
+test('source future publication and invalid income rejected',()=>{const x=structuredClone(d);x.sources[0].published='2027-01-01';a.throws(()=>C.validate(x));const y=structuredClone(d);y.cases[0].income.value=-1;a.throws(()=>C.validate(y))});
+test('nonincome refusals excluded from scalar observations',()=>{const x=structuredClone(d);x.cases[0].reason='other';a.equal(C.evaluate(x,s).exploratoryCount,1)});
+test('explicit spouse route excluded from scalar model',()=>{const x=structuredClone(d);x.cases[0].route='spouse';a.equal(C.evaluate(x,s).exploratoryCount,1)});
+test('margin sensitivity is explicit and no official threshold',()=>{const r=C.evaluate(d,s,{approxMargin:30});a.equal(r.models[1].counts.ambiguous,1);a.equal(r.officialThreshold,null)});

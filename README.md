@@ -80,3 +80,7 @@ node scripts/cli.js --snapshot data/2026-12-13.json
 ## v1.1 研究预览（研究分支）
 
 [研究页](research.html) · [研究说明](docs/research/RESEARCH_V1_1.md)。`npm run research` 或 `npm run build:research`，独立家庭统计敏感度及资产情景；不改变稳定版历史计算。
+
+### 实证校准预览
+
+`npm run calibrate` 读取真实匿名案例，区分过渡规则、严格证据与探索性模型张力。见 [校准说明](docs/research/CALIBRATION.md)。
