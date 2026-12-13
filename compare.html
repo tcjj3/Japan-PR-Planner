@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Japan PR Planner · 政策快照对比</title><style>
 :root{color-scheme:light;--bg:#faf5f8;--card:#fff;--ink:#29222b;--muted:#756775;--line:#ecdee6;--accent:#b62d6e;--soft:#fce9f2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:28px 16px}a{color:var(--accent)}section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}h1{font-size:30px;margin:8px 0}h2{font-size:19px;margin:0 0 10px}p{margin:8px 0}.muted{color:var(--muted)}.note{background:var(--soft);padding:12px;border-left:3px solid var(--accent)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;color:var(--muted)}select,input,button{font:inherit;width:100%;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px;min-width:0}button{cursor:pointer}button:hover{border-color:var(--accent)}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}td.num{text-align:right;white-space:nowrap}#err{color:var(--accent)}@media(max-width:650px){.grid{grid-template-columns:1fr}h1{font-size:25px}}@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1b151b;--card:#261e26;--ink:#f4eaf0;--muted:#c3aebc;--line:#47333f;--accent:#ff8fc1;--soft:#40283a}}
-</style></head><body><main><a href="index.html">← 返回收入与年金测算</a><h1>政策快照对比</h1><p class="muted">Japan PR Planner v0.3.0 · 本地运行 · 万日元</p><p class="note">固定左侧快照的示例家庭和个人参数，只改变政策、统计和规则。观察日期不是法律生效日期。当前仅有一个历史基线；不要将自行修改的测试快照当作历史事实。导入不覆盖内置数据。</p>
+</style><style>
+#jppr-workspace{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px;margin-bottom:20px;min-width:0}#jppr-workspace .jppr-brand{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.3px}#jppr-workspace nav,#jppr-workspace .jppr-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:9px}#jppr-workspace nav a{display:inline-block;text-decoration:none;padding:7px 11px;border:1px solid var(--line);border-radius:9px;color:var(--ink)}#jppr-workspace nav a[aria-current=page]{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:650}#jppr-workspace button,#jppr-workspace select{width:auto;max-width:100%;padding:7px 10px;min-height:38px;font-size:13px}#jppr-workspace .jppr-info,#jppr-message{font-size:13px;color:var(--muted);overflow-wrap:anywhere;margin:9px 0 0}#jppr-workspace [hidden]{display:none}#jppr-workspace :focus-visible{outline:2px solid var(--accent);outline-offset:2px}html[data-jppr-theme=light]{color-scheme:light;--bg:#faf5f8;--card:#fff;--ink:#29222b;--muted:#756775;--line:#ecdee6;--accent:#b62d6e;--soft:#fce9f2;--good:#16604e}html[data-jppr-theme=dark]{color-scheme:dark;--bg:#1b151b;--card:#261e26;--ink:#f4eaf0;--muted:#c3aebc;--line:#47333f;--accent:#ff8fc1;--soft:#40283a;--good:#8bd8c1}html[data-jppr-theme=light] button.primary{color:white}html[data-jppr-theme=dark] button.primary{color:#291322}main{min-width:0}main>nav:not(#jppr-workspace nav){display:none}.tools>a[href$=".html"]{display:none}@media(max-width:500px){#jppr-workspace{padding:12px}#jppr-workspace nav a{padding:7px 9px}#jppr-workspace .jppr-controls>*{flex:1 1 135px}#jppr-workspace .jppr-controls select{min-width:0}}@media print{#jppr-workspace{display:none}}
+</style></head><body><main><h1>政策快照对比</h1><p class="muted">Japan PR Planner v0.3.0 · 本地运行 · 万日元</p><p class="note">默认固定左侧快照的示例家庭和个人参数，也可显式载入工作区，只改变政策、统计和规则。观察日期不是法律生效日期。当前仅有一个历史基线；不要将自行修改的测试快照当作历史事实。导入不覆盖内置数据。</p>
 <section><h2>01 / 选择快照</h2><div class="grid"><div><label for="left">左侧基线</label><select id="left"></select></div><div><label for="right">右侧快照</label><select id="right"></select></div><div><label for="candidate">或导入右侧候选快照 JSON</label><input type="file" id="candidate" accept=".json,application/json"></div><div><label for="date">按观察日期选择右侧快照</label><input type="date" id="date"><button id="lookup">查找不晚于该日的快照</button></div></div><p id="err" role="alert"></p><p id="meta" class="muted"></p><button id="export">导出对比报告 JSON</button></section>
 <section><h2>02 / 计算影响</h2><p class="muted">正数为右侧增加；不可达或缺失用 — 表示。资产缺口为自主压力测试。</p><div class="scroll"><table><thead><tr><th>指标</th><th>基线</th><th>候选</th><th>差额</th></tr></thead><tbody id="metrics"></tbody></table></div><p id="fixed" class="muted"></p></section>
 <section><h2>03 / 数据与规则变更</h2><div class="scroll"><table><thead><tr><th>字段</th><th>旧值</th><th>新值</th></tr></thead><tbody id="changes"></tbody></table></div></section><section><h2>04 / 来源状态</h2><p id="status"></p><p class="muted">来源状态仅为快照记录的声明，不等于网页重新联网验证。未核实统计及经验模型不会自动升级为官方门槛。</p></section></main><script>
@@ -138,7 +140,7 @@ return {VERSION,verify,catalog,byId,asOf,diff,compare};
 <script>
 'use strict';
 const H=JPPRHistory,$=id=>document.getElementById(id),C=H.catalog(JPPR_CATALOG.manifest,JPPR_CATALOG.snapshots);
-let imported=null,report=null;
+let imported=null,report=null,workspaceFixed=null;
 const labels={incomeLine:'历史收入参考线 / 年',pensionLine:'历史年金反推标准报酬 / 年',combined:'历史简化综合值 / 年',referenceIncome:'政策参照收入情景 / 年',referenceMonthlyPension:'政策参照月年金',actualMonthlyPension:'个人预计月年金',assetGap:'政策参照资产压力测试缺口',historicAssetGap:'历史规划资产压力测试缺口',requiredMainGross:'按薪酬结构反推主收入 / 年'};
 function option(id,name){const o=document.createElement('option');o.value=id;o.textContent=name;return o}
 for(const s of C.snapshots){for(const id of ['left','right'])$(id).append(option(s.snapshotId,s.snapshotId+' · '+s.asOf))}
@@ -149,7 +151,7 @@ const repr=x=>typeof x==='string'?x:JSON.stringify(x);
 function render(){
  try{
   const a=H.byId(C,$('left').value),b=$('right').value==='@import'?imported:H.byId(C,$('right').value);
-  const r=H.compare(a,b);report=r;$('err').textContent='';$('export').disabled=false;
+  const r=H.compare(a,b,workspaceFixed||undefined);report=r;$('err').textContent='';$('export').disabled=false;
   $('meta').textContent=a.snapshotId+' → '+b.snapshotId+' · '+a.asOf+' / '+b.asOf;
   $('fixed').textContent='固定家庭人数 '+r.fixed.scenario.household+'；申请日 '+r.fixed.scenario.applicationDate+'；主收入 '+(r.fixed.personal.salary+r.fixed.personal.bonus)+' 万。';
   $('status').textContent='家庭统计：'+r.baselineStatus+' → '+r.candidateStatus;
@@ -166,4 +168,88 @@ $('export').onclick=()=>{if(!report)return;const url=URL.createObjectURL(new Blo
 render();
 
 </script>
+
+<!-- JPPR_WORKSPACE_BEGIN -->
+<script>
+globalThis.JPPRPage={"file":"compare.html","snapshot":"2026-12-13-baseline"};
+</script>
+<script>
+/* Local workspace format and explicit cross-module mappings. */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.JPPRWorkspace=factory()})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const TYPES=['pension','decision','timeline'],KEY='jppr-workspace-v1',copy=x=>JSON.parse(JSON.stringify(x)),check=(v,m)=>{if(!v)throw Error(m)};
+const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.getPrototypeOf(x)===Object.prototype;
+function safe(x,depth=0){check(depth<=16,'数据嵌套过深');if(x===null||typeof x==='boolean')return;if(typeof x==='number'){check(Number.isFinite(x),'无效数值');return}if(typeof x==='string'){check(x.length<=10000,'字符串过长');return}if(Array.isArray(x)){check(x.length<=1000,'数组过长');for(const v of x)safe(v,depth+1);return}check(obj(x),'无效对象');for(const [k,v] of Object.entries(x)){check(!['__proto__','prototype','constructor'].includes(k),'非法字段');safe(v,depth+1)}}
+const empty=()=>({schemaVersion:1,slots:{}});
+function validate(w){check(obj(w)&&w.schemaVersion===1&&obj(w.slots)&&Object.keys(w).every(k=>['schemaVersion','slots'].includes(k)),'不支持的工作区格式');safe(w);for(const [k,v] of Object.entries(w.slots)){check(TYPES.includes(k)&&obj(v)&&Object.keys(v).every(x=>['snapshotId','savedAt','payload'].includes(x))&&typeof v.snapshotId==='string'&&v.snapshotId.length>0&&typeof v.savedAt==='string'&&Number.isFinite(Date.parse(v.savedAt))&&obj(v.payload),'无效工作区情景: '+k)}check(JSON.stringify(w).length<=1000000,'工作区过大');return w}
+function put(w,type,payload,snapshotId,now=new Date().toISOString()){validate(w);check(TYPES.includes(type),'未知模块');const n=copy(w);n.slots[type]={snapshotId,savedAt:now,payload:copy(payload)};return validate(n)}
+function get(w,type,snapshotId){validate(w);const v=w.slots[type];check(v,'尚未保存 '+type+' 情景');check(v.snapshotId===snapshotId,'快照版本不同，请先核对数据版本');return copy(v.payload)}
+function transfer(from,to,src,target){
+ const out=copy(target);let notes=[];
+ if(from==='pension'&&to==='decision'){
+  const a=src.personal,s=src.scenario;
+  check([1,2].includes(s.household)&&a.adultCount===s.household,'联合模型仅支持一至两人且参保人数一致');
+  Object.assign(out.income,{salary:a.salary,bonus:a.bonus,bonusCount:a.bonusCount,spouseSalary:a.salary2,spouseBonus:a.bonus2,spouseBonusCount:a.bonusCount2});
+  if(s.household===1||a.salary2+a.bonus2>0)out.income.dependentSpouse=false;
+  Object.assign(out.pension,{household:s.household,workYears:a.workYears,baseYears:a.baseYears,spouseWorkYears:a.workYears2,spouseBaseYears:a.baseYears2,assetYears:s.assetYears,assets:s.assets,applicationDate:s.applicationDate,mainStart:a.startMonth,spouseStart:a.startMonth2});
+  notes=['不复制申请年龄、政策参数、统计值、参照奖金结构及封顶模式；扶养资格仍由用户确认。'];
+ }else if(from==='decision'&&to==='pension'){
+  const i=src.income,r=src.pension;
+  Object.assign(out.scenario,{household:r.household,baseCount:r.household,assetYears:r.assetYears,assets:r.assets,applicationDate:r.applicationDate});
+  Object.assign(out.personal,{adultCount:r.household,salary:i.salary,bonus:i.bonus,bonusCount:i.bonusCount,salary2:i.spouseSalary,bonus2:i.spouseBonus,bonusCount2:i.spouseBonusCount,workYears:r.workYears,baseYears:r.baseYears,workYears2:r.spouseWorkYears,baseYears2:r.spouseBaseYears});
+  if(r.mainStart)out.personal.startMonth=r.mainStart;if(r.spouseStart)out.personal.startMonth2=r.spouseStart;
+  notes=['不复制当前年龄为申请年龄；历史年金模型无法表示等级计算模式，保留目标页政策和计算模式。'];
+ }else if(from==='decision'&&to==='timeline'){
+  const p=src.profile,i=src.income,r=src.pension,g=i.salary+i.bonus,sg=i.spouseSalary+i.spouseBonus;
+  check(g>0,'时间轴需正数起始年薪');
+  for(const k of ['education','experience','qualifications','japanese','research','otherPoints'])out[k]=p[k];
+  Object.assign(out,{entryGross:g,bonusPercent:i.bonus/g*100,bonusCount:i.bonusCount,household:r.household,spouseGross:sg,spouseBonusPercent:sg?i.spouseBonus/sg*100:0,spouseBonusCount:i.spouseBonusCount,dependentSpouse:i.dependentSpouse,assets:r.assets,assetYears:r.assetYears,monthlyNetTarget:i.monthlyNetTarget,policy:copy(src.policy)});
+  if(r.household===1)Object.assign(out,{initialSpouseBaseMonths:0,initialSpouseStandardYen:0,spouseBaseCoverage:false});
+  notes=['保留出生月、赴日日期、里程碑和增长假设；工龄作为时间轴基准月输入。预测参保年数不等于已累计权益，未复制。请核对出生月与工龄基准。'];
+ }else throw Error('未支持的参数传递方向');
+ return {payload:out,notes};
+}
+return {TYPES,KEY,empty,validate,put,get,transfer};
+});
+
+</script>
+<script>
+globalThis.JPPRWorkspaceAdapter={compare(x){const a=H.byId(C,$('left').value);const n=JPPR.loadParameters({schemaVersion:2,parameters:x},a);const b=$('right').value==='@import'?imported:H.byId(C,$('right').value);H.compare(a,b,n);workspaceFixed=n;render()},clearCompare(){workspaceFixed=null;render()}};
+</script>
+<script>
+/* Shared local navigation and workspace controls; loaded after page UI. */
+(function(){
+'use strict';
+const W=JPPRWorkspace,A=globalThis.JPPRWorkspaceAdapter,meta=globalThis.JPPRPage,el=(tag,text)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x};
+const box=el('aside');box.id='jppr-workspace';box.setAttribute('aria-label','本地工作区');const brand=el('div','JAPAN PR PLANNER / v0.9.0');brand.className='jppr-brand';box.append(brand);
+const nav=el('nav');nav.setAttribute('aria-label','主导航');for(const [file,name] of [['index.html','收入与年金'],['decision.html','联合测算'],['timeline.html','移居时间轴'],['compare.html','政策对比'],['evidence.html','证据登记']]){const a=el('a',name);a.href=file;if(file===meta.file)a.setAttribute('aria-current','page');nav.append(a)}box.append(nav);
+const info=el('p','数据版本：'+meta.snapshot+' · 万日元 · 本地情景，不上传');info.className='jppr-info';box.append(info);
+const tools=el('div');tools.className='jppr-controls';const msg=el('p');msg.id='jppr-message';msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');
+let w=W.empty(),storageOK=true;
+function readStore(){try{const raw=localStorage.getItem(W.KEY);return raw?W.validate(JSON.parse(raw)):W.empty()}catch(e){storageOK=false;msg.textContent='无法读取本地工作区：'+e.message+'；可使用文件导入导出。';return w}}
+w=readStore();
+function persist(n){W.validate(n);try{localStorage.setItem(W.KEY,JSON.stringify(n));storageOK=true}catch(e){storageOK=false}w=n;return storageOK?'已保存到本地浏览器。':'仅保存在当前页面，请导出文件避免丢失。'}
+function action(name,fn){const b=el('button',name);b.type='button';b.onclick=async()=>{try{const text=await fn();if(text!==undefined)msg.textContent=text}catch(e){msg.textContent='操作失败：'+e.message}};tools.append(b);return b}
+function loadSlot(type){w=readStore();return W.get(w,type,meta.snapshot)}
+if(A?.type){
+ action('保存当前情景',()=>{w=readStore();return persist(W.put(w,A.type,A.capture(),meta.snapshot))});
+ action('恢复已保存情景',()=>{A.apply(loadSlot(A.type));return '已恢复 '+A.type+' 情景。'});
+ for(const from of A.from||[])action('从'+({pension:'收入与年金',decision:'联合测算',timeline:'时间轴'}[from])+'复制',()=>{const src=loadSlot(from),result=W.transfer(from,A.type,src,A.capture());A.apply(result.payload);return '已复制到当前页面（未自动保存工作区）。'+result.notes.join(' ')});
+}
+if(A?.compare)action('使用已保存年金情景',()=>{A.compare(loadSlot('pension'));return '已使用保存的个人与情景参数；两侧政策、统计仍来自各自快照。'});
+if(A?.clearCompare)action('恢复快照默认情景',()=>{A.clearCompare();return '已恢复左侧快照默认情景。'});
+action('导出工作区',()=>{w=readStore();const url=URL.createObjectURL(new Blob([JSON.stringify(w,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download='jppr-workspace.local.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return '已请求导出本地工作区文件。'});
+const input=el('input');input.type='file';input.accept='.json,application/json';input.hidden=true;input.id='jppr-import';box.append(input);
+action('导入工作区',()=>{input.click()});
+input.onchange=async()=>{try{const f=input.files[0];if(!f)return;if(f.size>1000000)throw Error('文件过大');const n=W.validate(JSON.parse(await f.text()));if(!confirm('替换已保存的工作区情景？当前页面输入不会自动改变。'))return;msg.textContent=persist(n)+' 请使用恢复或复制按钮应用具体情景。'}catch(e){msg.textContent='导入失败：'+e.message}finally{input.value=''}};
+action('清空工作区',()=>{if(!confirm('清除工作区保存的情景？当前页面输入及旧版年金本地存储不受影响。'))return;return persist(W.empty())});
+const theme=el('select');theme.id='jppr-theme';theme.setAttribute('aria-label','界面主题');for(const [v,n] of [['auto','跟随系统'],['light','少女粉 · 浅色'],['dark','少女粉 · 深色']]){const o=el('option',n);o.value=v;theme.append(o)}
+function setTheme(v){if(!['auto','light','dark'].includes(v))v='auto';document.documentElement.dataset.jpprTheme=v;theme.value=v}
+try{setTheme(localStorage.getItem('jppr-theme')||'auto')}catch{setTheme('auto')}
+theme.onchange=()=>{setTheme(theme.value);try{localStorage.setItem('jppr-theme',theme.value)}catch{msg.textContent='主题仅对当前页面生效。'}};tools.append(theme);box.append(tools,msg);
+document.querySelector('main').prepend(box);
+})();
+
+</script>
+<!-- JPPR_WORKSPACE_END -->
 </body></html>

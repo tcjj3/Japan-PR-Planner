@@ -1,0 +1,74 @@
+from playwright.sync_api import sync_playwright
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from threading import Thread
+from pathlib import Path
+import json
+root=Path(__file__).resolve().parents[1]
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(root)))
+Thread(target=server.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{server.server_port}/'
+try:
+ with sync_playwright() as p:
+  browser=p.chromium.launch(headless=True)
+  page=browser.new_page(accept_downloads=True)
+  errors=[]; external=[]
+  page.on('pageerror',lambda e:errors.append(str(e)))
+  page.on('request',lambda r:external.append(r.url) if not r.url.startswith((base,'file:','blob:','data:')) else None)
+  page.on('dialog',lambda d:d.accept())
+  def go(file):
+   page.goto(base+file,wait_until='load')
+   assert page.locator('#jppr-workspace').count()==1
+   assert page.locator('#jppr-workspace nav a[aria-current=page]').count()==1
+  def click(name):
+   page.get_by_role('button',name=name,exact=True).click()
+  def msg(text):
+   assert text in page.locator('#jppr-message').inner_text(),page.locator('#jppr-message').inner_text()
+  go('index.html')
+  assert '958.70' in page.locator('#pensionLine').inner_text()
+  page.locator('#personal-salary').fill('1000')
+  click('保存当前情景');msg('已保存')
+  page.locator('#jppr-theme').select_option('dark')
+  page.locator('#jppr-workspace nav a[href="decision.html"]').click()
+  assert page.locator('#jppr-theme').input_value()=='dark'
+  click('从收入与年金复制');msg('已复制')
+  assert page.locator('#income-salary').input_value()=='1000'
+  assert not page.locator('#err').inner_text()
+  page.locator('#profile-japanese').select_option('N2')
+  click('保存当前情景');msg('已保存')
+  page.reload();click('恢复已保存情景');msg('已恢复')
+  assert page.locator('#profile-japanese').input_value()=='N2'
+  go('timeline.html');click('从联合测算复制');msg('已复制')
+  assert page.locator('#f-entryGross').input_value()=='1120'
+  assert page.locator('#f-japanese').input_value()=='N2'
+  assert page.locator('#candidates tr').count()==4
+  click('保存当前情景')
+  go('compare.html');click('使用已保存年金情景');msg('已使用')
+  assert '1120' in page.locator('#fixed').inner_text()
+  click('恢复快照默认情景');assert '900' in page.locator('#fixed').inner_text()
+  go('evidence.html')
+  with page.expect_download() as dl:click('导出工作区')
+  payload=json.loads(Path(dl.value.path()).read_text());assert set(payload['slots'])=={'pension','decision','timeline'}
+  click('清空工作区');msg('已保存')
+  page.locator('#jppr-import').set_input_files({'name':'workspace.json','mimeType':'application/json','buffer':json.dumps(payload).encode()})
+  page.wait_for_function("document.querySelector('#jppr-message').textContent.includes('请使用恢复')")
+  go('decision.html');click('恢复已保存情景');assert page.locator('#income-salary').input_value()=='1000'
+  for file in ['index.html','decision.html','timeline.html','compare.html','evidence.html']:
+   go(file);page.set_viewport_size({'width':390,'height':844})
+   for theme in ['light','dark']:
+    page.locator('#jppr-theme').select_option(theme)
+    assert page.evaluate('getComputedStyle(document.documentElement).colorScheme')==theme
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),file
+   page.set_viewport_size({'width':1280,'height':900})
+  assert not errors,errors
+  assert not external,external
+  offline=browser.new_page()
+  offline_errors=[];offline.on('pageerror',lambda e:offline_errors.append(str(e)))
+  offline.goto((root/'index.html').as_uri())
+  assert '958.70' in offline.locator('#pensionLine').inner_text()
+  offline.locator('#jppr-workspace nav a[href="decision.html"]').click()
+  assert offline.locator('#result tr').count()>5
+  assert not offline_errors,offline_errors
+  browser.close()
+ print('Workspace browser E2E passed: real HTTP and file navigation, local storage, cross-module transfer, import/export, mobile, light/dark, no external requests or JS errors.')
+finally:server.shutdown()
