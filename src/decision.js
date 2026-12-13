@@ -57,14 +57,20 @@ function joint(d,s,t){
  Object.assign(a.personal,{adultCount:r.household,salary:i.salary,bonus:i.bonus,bonusCount:i.bonusCount,workYears:r.workYears,baseYears:r.baseYears,salary2:i.spouseSalary,bonus2:i.spouseBonus,bonusCount2:i.spouseBonusCount,workYears2:r.spouseWorkYears,baseYears2:r.spouseBaseYears});
  const pr=E.calc(a,s),h=score(p,gross,o,t),h70=required(p,o,t,70),h80=required(p,o,t,80);
  const skEducation=['master','doctor'].includes(p.education)||p.experience>=t.hsp.jskipYears,sk=skEducation?t.hsp.jskipSalary:null;
- const taxAt=g=>{const [salary,bonus]=split(g,ratio),main=employee(salary,bonus,i.bonusCount,p.age,i.dependentSpouse,t.tax),spouse=employee(i.spouseSalary,i.spouseBonus,i.spouseBonusCount,i.spouseAge,false,t.tax);return {main,spouse,net:main.net===null||spouse.net===null?null:main.net+spouse.net}};
+ const taxAt=g=>{const [salary,bonus]=split(g,ratio),main=employee(salary,bonus,i.bonusCount,p.age,i.dependentSpouse,t.tax),spouse=employee(i.spouseSalary,i.spouseBonus,i.spouseBonusCount,i.spouseAge,false,t.tax);return {main,spouse,net:main.net===null||spouse.net===null||r.household===2&&other===0&&!i.dependentSpouse?null:main.net+spouse.net}};
  const tax=taxAt(gross);
  // Search whole 万 increments, not monotonic bisection: deductions and grade thresholds can cause jumps.
  let netRequired=i.monthlyNetTarget===0?0:null;
  if(netRequired===null)for(let g=t.tax.grossMin;g<=t.tax.grossMax;g++){const x=taxAt(g).net;if(x!==null&&x>=12*i.monthlyNetTarget){netRequired=g;break}}
  const householdMain=Math.max(0,pr.inc-other),economic=pr.g===null?null:Math.max(householdMain,pr.g);
- const total=route=>[route,economic,netRequired].some(x=>x===null)?null:Math.max(route,economic,netRequired);
- return {asOf:t.asOf,snapshot:s.snapshotId,hsp:h,required:{hsp70:h70,hsp80:h80,jskip:sk},jskip:{educationOrExperience:skEducation,meets:sk!==null&&gross>=sk},tax,pr:{householdGross:pr.gross,historicalHouseholdIncome:pr.inc,historicalStandardRemuneration:pr.req,historicalMainGross:pr.g,monthlyPension:pr.actual/12,referenceMonthlyPension:pr.policyAnnual/12,assetGap:pr.assetGap,statStatus:pr.statStatus},planning:{householdMain,economic,netRequired,combined70:total(h70),combined80:total(h80),combinedJskip:total(sk)},notes:['HSP technical 1(b) only; user certifies eligible qualifications and additional points.','Reported 400 floor and shifted salary table are scenario assumptions; J-Skip unchanged in scenarios.','PR historical planning targets are not legal approval thresholds. No automatic PR approval or date.','Tax is annualized end-2026 Tokyo employee estimate, not actual tax year payroll; resident tax assumes same income previous year. Zero-income dependent spouse assumes no separate insurance; no low-income tax module.','Joint target uses legacy pension engine cap approximation; tax uses 2026 remuneration grades; values differ by design. No future tax forecast.']};
+ const total=route=>{
+  if(route===null||economic===null||netRequired===null)return null;
+  const lower=Math.max(route,economic,netRequired);
+  if(i.monthlyNetTarget===0)return lower;
+  for(let g=Math.ceil(lower-1e-9);g<=t.tax.grossMax;g++){const x=taxAt(g).net;if(x!==null&&x>=12*i.monthlyNetTarget)return g}
+  return null;
+ };
+ return {asOf:t.asOf,snapshot:s.snapshotId,hsp:h,required:{hsp70:h70,hsp80:h80,jskip:sk},jskip:{educationOrExperience:skEducation,meets:sk!==null&&gross>=sk},tax,pr:{householdGross:pr.gross,historicalHouseholdIncome:pr.inc,historicalStandardRemuneration:pr.req,historicalMainGross:pr.g,monthlyPension:pr.actual/12,referenceMonthlyPension:pr.policyAnnual/12,assetGap:pr.assetGap,statStatus:pr.statStatus},planning:{householdMain,economic,netRequired,combined70:total(h70),combined80:total(h80),combinedJskip:total(sk)},notes:['HSP technical 1(b) only; user certifies eligible qualifications and additional points.','Reported 400 floor and shifted salary table are scenario assumptions; J-Skip unchanged in scenarios.','PR historical planning targets are not legal approval thresholds. No automatic PR approval or date.','Tax is annualized end-2026 Tokyo employee estimate, not actual tax year payroll; resident tax assumes same income previous year. Zero-income dependent spouse assumes no separate insurance; zero-income nondependent spouse makes family net unsupported; no low-income tax module.','Joint target uses legacy pension engine cap approximation; tax uses 2026 remuneration grades; values differ by design. No future tax forecast.']};
 }
 return {defaults,validate,score,required,grade,employee,joint};
 });
