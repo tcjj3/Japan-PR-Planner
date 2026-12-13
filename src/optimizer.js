@@ -52,5 +52,56 @@ function optimizeSalary(d,snapshot,options={},netAt=()=>null){
  for(const row of sorted){if(row.net>maxNet+eps){frontier.push(row);maxNet=row.net}}
  return {actual,bestPension,bestNet,bestCash,bestFeasible,frontier,count:rows.length,taxSupported:sorted.length,target:target/12,incomeFloor:floor,householdGross:r.gross,years,expense,range:{lo,hi,step,counts},sampled:true};
 }
-return {optimizeSalary};
+
+// Fixed household gross: allocate income between adults, holding each salary mix fixed.
+// Secondary pension years may be an explicit prospective assumption; base years stay fixed.
+function optimizeAllocation(d,snapshot,options={},netAt=()=>null){
+ const r=E.calc(d,snapshot),a=d.personal,p=d.policy,s=d.scenario,total=r.gross,has2=a.adultCount===2;
+ const currentMain=a.salary+a.bonus,currentSecond=has2?a.salary2+a.bonus2:0;
+ const minMain=options.minMain??0,minSecond=options.minSecond??0,maxSecond=options.maxSecond??total,step=options.step??10;
+ const secondYears=options.secondYears??(a.workYears2||p.refYears),savingYears=options.savingYears??30,expense=options.monthlyExpense??null,extra=options.dualExpense??0;
+ const mode=options.target??'historical',secondMode=options.secondMode??'free';
+ const mainRatio=currentMain?a.bonus/currentMain:s.refBonusPercent/100,mainCount=currentMain?a.bonusCount:s.refBonusCount;
+ const secondRatio=options.secondPercent===undefined?(currentSecond?a.bonus2/currentSecond:s.refBonusPercent/100):options.secondPercent/100;
+ const secondCount=options.secondCount??(currentSecond?a.bonusCount2:s.refBonusCount);
+ if(!ok(total,0,10000)||!ok(minMain,0,10000)||!ok(minSecond,0,10000)||!ok(maxSecond,minSecond,10000)||!ok(step,1,1000)||!Number.isInteger(secondYears)||!ok(secondYears,0,80)||!Number.isInteger(savingYears)||!ok(savingYears,0,80)||expense!==null&&!ok(expense,0,10000)||!ok(extra,0,10000)||!ok(secondRatio,0,1)||!Number.isInteger(secondCount)||!ok(secondCount,0,3)||secondRatio>0&&!secondCount||!['historical','policy'].includes(mode)||!['free','none','fixed'].includes(secondMode)||typeof netAt!=='function')throw Error('收入分配参数无效（家庭总收入上限10000万）');
+ const target=mode==='historical'?p.target*12:r.policyAnnual,floor=mode==='historical'?r.inc:r.referenceGross,base=r.actual-(r.acc1+r.acc2)*p.rate;
+ const incomeMet=total+eps>=floor;
+ function evaluate(main,second,actual=false){
+  const b1=actual?a.bonus:main*mainRatio,b2=actual?a.bonus2:second*secondRatio;
+  const n1=actual?a.bonusCount:mainCount,n2=actual?a.bonusCount2:secondCount;
+  const y2=actual?a.workYears2:second>0?secondYears:0;
+  const personal={salary:main-b1,bonus:b1,bonusCount:n1,salary2:second-b2,bonus2:b2,bonusCount2:n2,workYears2:y2};
+  const acc1=E.accumulated(personal.salary,b1,n1,a.workYears,p,a.capMode,a.startMonth,snapshot);
+  const acc2=has2?E.accumulated(personal.salary2,b2,n2,y2,p,a.capMode,a.startMonth2,snapshot):0;
+  const annual=base+(acc1+acc2)*p.rate,gap=Math.max(0,target-annual),rawAsset=gap*s.assetYears,asset=rawAsset*(1+s.buffer/100),remaining=Math.max(0,asset-s.assets);
+  const requiredSaving=savingYears?remaining/savingYears:remaining<=eps?0:null;
+  const v=netAt(personal),net=typeof v==='number'&&Number.isFinite(v)&&v>=0?v:null;
+  const dual=main>0&&second>0,cost=dual?extra*12:0,afterSaving=net===null||requiredSaving===null?null:net-requiredSaving-cost;
+  const surplus=afterSaving===null||expense===null?null:afterSaving-expense*12;
+  const meetsAllocation=main+eps>=minMain&&second+eps>=minSecond&&second<=maxSecond+eps&&(secondMode==='free'||secondMode==='none'&&second===0||secondMode==='fixed'&&Math.abs(second-currentSecond)<=eps);
+  return {main,second,household:total,personal,monthlyPension:annual/12,monthlyGap:gap/12,rawAsset,asset,remaining,requiredSaving,net,extraCost:cost,afterSaving,surplus,incomeMet,meetsAllocation,feasible:surplus!==null&&incomeMet&&meetsAllocation&&surplus>=-eps};
+ }
+ const actual=evaluate(currentMain,currentSecond,true),rows=[],values=new Set();
+ let low=minSecond,high=Math.min(maxSecond,total-minMain);
+ if(!has2||secondMode==='none'){low=Math.max(low,0);high=Math.min(high,0)}
+ if(secondMode==='fixed'){low=Math.max(low,currentSecond);high=Math.min(high,currentSecond)}
+ const add=v=>{if(Number.isFinite(v)&&v>=0&&v<=total&&v>=low-eps&&v<=high+eps)values.add(v)};
+ if(low<=high){add(low);add(high);add(currentSecond);add(total/2);add(0);
+  for(let n=Math.ceil(low/step);n*step<=high+eps;n++)add(n*step);
+  for(const cap of (a.capMode?snapshot.rules.capSchedule.map(x=>x.cap):[p.cap])){
+   if(mainRatio<1)add(total-12*cap/(1-mainRatio));if(secondRatio<1)add(12*cap/(1-secondRatio));
+  }
+  if(mainRatio>0)add(total-p.bonusCap*mainCount/mainRatio);if(secondRatio>0)add(p.bonusCap*secondCount/secondRatio);
+ }
+ for(const second of values){const z=evaluate(total-second,second);if(z.meetsAllocation)rows.push(z)}
+ const tie=(a,b)=>Math.abs(a.second-currentSecond)-Math.abs(b.second-currentSecond)||a.second-b.second;
+ function bestBy(field,highest=true,filter=()=>true){let best=null;for(const z of rows){if(z[field]===null||!filter(z))continue;if(!best||(highest?z[field]-best[field]:best[field]-z[field])>eps||Math.abs(z[field]-best[field])<=eps&&tie(z,best)<0)best=z}return best}
+ const sorted=rows.filter(z=>z.net!==null).sort((a,b)=>b.monthlyPension-a.monthlyPension||b.net-a.net||tie(a,b)),frontier=[];let maxNet=-Infinity;
+ for(const z of sorted)if(z.net>maxNet+eps){frontier.push(z);maxNet=z.net}
+ const examples=[actual,...[0,.25,.5,.75,1].map(x=>total*x).filter(v=>v>=low-eps&&v<=high+eps&&v>=0&&v<=total).map(v=>evaluate(total-v,v))];
+ return {actual,bestPension:bestBy('monthlyPension'),bestNet:bestBy('net'),bestCash:bestBy('afterSaving'),bestFeasible:bestBy('afterSaving',true,z=>z.feasible),leastSecond:bestBy('second',false,z=>z.feasible),frontier,examples,count:rows.length,taxSupported:sorted.length,target:target/12,incomeFloor:floor,total,secondYears,secondRatio,secondCount,mainRatio,mainCount,savingYears,expense,extra,has2,range:{low,high,step},sampled:true};
+}
+
+return {optimizeSalary,optimizeAllocation};
 });

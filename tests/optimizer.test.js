@@ -21,3 +21,21 @@ test('future caps and existing spouse contribution match engine; zero saving ter
  const z=x.bestPension,q=JSON.parse(JSON.stringify(d));Object.assign(q.personal,{salary:z.salary,bonus:z.bonus,bonusCount:z.count});
  near(E.calc(q,S).actual/12,z.monthlyPension);assert.ok(x.bestFeasible);assert.ok(x.bestFeasible.feasible);
 });
+
+test('allocation fixed gross, independent years and minimum main constraint',()=>{
+ const d=E.defaults(S);d.personal.salary=1040;d.personal.bonus=160;
+ const before=JSON.stringify(d),x=O.optimizeAllocation(d,S,{minMain:900,secondYears:30,monthlyExpense:30},a=>.75*(a.salary+a.bonus+a.salary2+a.bonus2));
+ near(x.total,1200);assert.ok(x.bestPension.main>=900);assert.ok(x.bestPension.second<=300);assert.ok(x.bestPension.monthlyPension>x.actual.monthlyPension);
+ const z=x.bestPension,q=JSON.parse(before);Object.assign(q.personal,z.personal);near(E.calc(q,S).actual/12,z.monthlyPension);near(z.main+z.second,1200);assert.equal(JSON.stringify(d),before);
+ const locked=O.optimizeAllocation(d,S,{secondMode:'none',monthlyExpense:30},()=>900);near(locked.bestPension.second,0);near(locked.bestPension.monthlyPension,x.actual.monthlyPension);
+ const free=O.optimizeAllocation(d,S,{secondYears:30},()=>null);assert.ok(free.bestPension);assert.equal(free.bestCash,null);assert.equal(free.bestFeasible,null);
+});
+test('allocation respects dual expenses, zero term, infeasible ranges and single adult',()=>{
+ const d=E.defaults(S);d.personal.salary=1040;d.personal.bonus=160;
+ const net=()=>900;
+ const x=O.optimizeAllocation(d,S,{minSecond:100,maxSecond:200,secondYears:30,dualExpense:3,monthlyExpense:30,savingYears:0},net);
+ near(x.bestPension.extraCost,36);assert.ok(x.bestPension.second>=100&&x.bestPension.second<=200);
+ assert.equal(O.optimizeAllocation(d,S,{minMain:1200,minSecond:100},net).count,0);
+ d.scenario.household=1;d.scenario.baseCount=1;d.personal.adultCount=1;d.personal.baseYears2=0;
+ const one=O.optimizeAllocation(d,S,{},net);assert.equal(one.count,1);near(one.bestPension.second,0);
+});

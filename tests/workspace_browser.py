@@ -50,6 +50,20 @@ try:
   assert '6,975' in page.locator('#save-pension-gap').inner_text()
   assert abs(float(page.locator('#personal-salary').input_value())-958.7*13/15)<1e-8
   assert page.locator('#opt-rows tr').count()==5
+  assert page.locator('#alloc-rows tr').count()==6
+  page.locator('#alloc-mode').select_option('none')
+  assert '0.00' in page.locator('#alloc-rows tr').nth(1).locator('td').nth(2).inner_text()
+  page.locator('#alloc-mode').select_option('free')
+  page.locator('#alloc-main-min').fill('900')
+  assert float(page.locator('#alloc-rows tr').nth(1).locator('td').nth(1).inner_text().replace(' 万','').replace(',',''))>=900
+  page.locator('#alloc-main-min').fill('0')
+  page.locator('#income-gross').fill('1200')
+  page.locator('[data-alloc-apply=bestPension]').click()
+  assert abs(float(page.locator('#personal-salary').input_value())+float(page.locator('#personal-bonus').input_value())+float(page.locator('#personal-salary2').input_value())+float(page.locator('#personal-bonus2').input_value())-1200)<1e-6
+  assert float(page.locator('#personal-salary2').input_value())>0
+  assert page.locator('#personal-workYears2').input_value()=='30'
+  page.locator('#reset').click()
+  page.locator('#income-gross').fill('958.7')
   assert not page.locator('#opt-error').inner_text()
   page.locator('[data-opt-apply=bestPension]').click()
   assert float(page.locator('#income-gross').input_value())==958.7

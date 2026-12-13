@@ -136,8 +136,18 @@ function renderSavings(){
  const body=$('save-rows');body.replaceChildren();
  for(const z of x.rows){const tr=document.createElement('tr');for(const w of [money(z.main),money(z.monthlyPension),yen(z.monthlyGap),money(z.remaining),savingsText(rawSaving(z)),savingsText(z.requiredSaving),m(z.net),m(z.surplus),expense===null?'待填生活费':z.net===null?'税后未知':z.feasible?'可行':'未覆盖']){const td=document.createElement('td');td.textContent=w;tr.append(td)}body.append(tr)}
  $('save-error').textContent='';$('save-output').hidden=false;
- renderOptimizer({years,monthlyExpense:expense,target:$('save-target').value},mixNet);
- }catch(e){$('save-error').textContent=e.message;$('save-output').hidden=true;clearOptimizer('第07区参数无效：'+e.message)}
+ const opts={savingYears:years,monthlyExpense:expense,target:$('save-target').value};
+ renderOptimizer(opts,mixNet);
+ renderAllocation(opts,person=>{
+  const main=person.salary+person.bonus,second=person.salary2+person.bonus2;
+  if(mode==='manual')return (main+second)*netRatio;
+  // Working spouse uses independent employee estimates; a nonworking spouse uses the explicit dependent assumption.
+  if(a.adultCount===2&&(second===0&&!dependent||main===0&&second>0))return null;
+  const x=JPPRDecision.employee(person.salary,person.bonus,person.bonusCount,age,a.adultCount===2&&second===0&&dependent,t);
+  const y=second===0?{net:0}:JPPRDecision.employee(person.salary2,person.bonus2,person.bonusCount2,age2,false,t);
+  return x.net===null||y.net===null?null:x.net+y.net;
+ });
+ }catch(e){$('save-error').textContent=e.message;$('save-output').hidden=true;clearOptimizer('第07区参数无效：'+e.message);clearAllocation('第07区参数无效：'+e.message)}
 }
 
 const optimizerIds=['opt-min','opt-max','opt-counts'];
@@ -179,6 +189,47 @@ function applyOptimized(key){
 }
 for(const id of optimizerIds)$(id).addEventListener('input',renderSavings);
 
+
+const allocationIds=['alloc-mode','alloc-main-min','alloc-second-min','alloc-second-max','alloc-years','alloc-ratio','alloc-count','alloc-extra'];
+let allocationResult=null;
+function clearAllocation(message){allocationResult=null;$('alloc-error').textContent=message;$('alloc-output').hidden=true}
+function renderAllocation(baseOptions,netAt){
+ try{
+  const readOpt=(id,optional=false)=>{const v=$(id).value;if(v===''){if(optional)return undefined;throw Error('请填写收入分配约束')}return Number(v)};
+  const opts={...baseOptions,secondMode:$('alloc-mode').value,minMain:readOpt('alloc-main-min'),minSecond:readOpt('alloc-second-min'),maxSecond:readOpt('alloc-second-max',true),secondYears:readOpt('alloc-years',true),secondPercent:readOpt('alloc-ratio',true),secondCount:readOpt('alloc-count',true),dualExpense:readOpt('alloc-extra')};
+  const x=JPPROptimizer.optimizeAllocation(state,SNAP,opts,netAt);allocationResult=x;
+  $('alloc-second-max').placeholder=String(x.total);$('alloc-years').placeholder=String(x.secondYears);$('alloc-ratio').placeholder=fmt(x.secondRatio*100,3);$('alloc-count').placeholder=String(x.secondCount);
+  $('alloc-summary').textContent='固定家庭税前年收入 '+money(x.total)+'；主收入奖金比例 '+fmt(x.mainRatio*100,2)+'%，副收入假设 '+fmt(x.secondRatio*100,2)+'% / '+x.secondCount+' 个奖金月份 / '+x.secondYears+' 年厚生年金；双收入额外生活费 '+money(x.extra)+'/月。搜索 '+x.count+' 个候选，税后可用 '+x.taxSupported+' 个，年金—税后非支配 '+x.frontier.length+' 个。'+(!x.has2?' 当前仅配置一名成人，副收入只能为0。':'')+(x.total+1e-8<x.incomeFloor?' 家庭收入低于目标参考线。':'');
+  const m=v=>v===null?'—':money(v),yen=v=>fmt(v*10000,0)+' 円',saving=v=>v===null?'不可积累':yen(v/12);
+  const body=$('alloc-rows');body.replaceChildren();
+  function row(label,z,key){
+   const tr=document.createElement('tr');
+   const status=z?(!z.meetsAllocation?'不满足分配约束':x.expense===null?'待填写生活费':z.net===null?'税后未知':z.feasible?'可行':'未覆盖'):'—';
+   const vals=z?[label,m(z.main),m(z.second),String(z.personal.workYears2),yen(z.monthlyPension),yen(z.monthlyGap),m(z.remaining),saving(z.requiredSaving),m(z.net),m(z.extraCost),m(z.surplus),status]:[label,...Array(11).fill('—')];
+   for(const v of vals){const td=document.createElement('td');td.textContent=v;tr.append(td)}
+   const td=document.createElement('td');if(z&&key){const b=document.createElement('button');b.type='button';b.textContent='应用';b.dataset.allocApply=key;b.onclick=()=>applyAllocation(key);td.append(b)}tr.append(td);body.append(tr);
+  }
+  row('当前实际结构',x.actual);
+  for(const [label,key] of [['年金最高','bestPension'],['税后最高','bestNet'],['扣额外成本与必要储蓄后余额最高','bestCash'],['现金流可行的最高余额','bestFeasible'],['现金流可行的最低副收入','leastSecond']])row(label,x[key],key);
+  const compare=$('alloc-frontier');compare.replaceChildren();
+  const pts=x.frontier.length<=12?x.frontier:Array.from({length:12},(_,i)=>x.frontier[Math.round(i*(x.frontier.length-1)/11)]);
+  for(const z of pts){const tr=document.createElement('tr');for(const v of [m(z.main),m(z.second),yen(z.monthlyPension),m(z.net),saving(z.requiredSaving),m(z.afterSaving)]){const td=document.createElement('td');td.textContent=v;tr.append(td)}compare.append(tr)}
+  $('alloc-error').textContent=x.count?'':'当前收入及约束范围内没有分配候选';$('alloc-output').hidden=false;
+ }catch(e){clearAllocation(e.message)}
+}
+function applyAllocation(key){
+ try{
+  const z=allocationResult?.[key];if(!z)throw Error('候选已失效，请重新计算');
+  const d=read();Object.assign(d.personal,z.personal);
+  state=validate(setDerived(d));incomeMode='total';
+  // Keep the section 07 dependent assumption meaningful when applying a working-spouse candidate.
+  if(z.second>0)$('save-dependent').value='no';
+  fill();persist();
+  $('alloc-applied').textContent='已应用主收入 '+money(z.main)+' / 副收入 '+money(z.second)+'；副收入厚生年金 '+z.personal.workYears2+' 年。总收入不变，第03–08区已更新。双职工额外支出仅在第09区分析，不覆盖第07区生活费。';
+ }catch(e){$('alloc-applied').textContent='应用失败：'+e.message}
+}
+for(const id of allocationIds)$(id).addEventListener('input',renderSavings);
+
 for(const id of savingsIds)$(id).addEventListener('input',renderSavings);
 
-$('target-mode').onchange=()=>{const old=targetMode;try{targetMode=$('target-mode').value;state=validate(setDerived(clone(state)));fill();persist()}catch(e){targetMode=old;$('target-mode').value=old;$('error').textContent=e.message}};$('reset').onclick=()=>{targetMode='auto';spouseDraft=null;incomeMode='total';for(const id of ['reach-years','reach-ratio','reach-count'])$(id).value='';$('reach-target').value='historical';$('opt-min').value='0';$('opt-max').value='60';$('opt-counts').value='locked';$('opt-applied').textContent='';for(const [id,v] of Object.entries({'save-target':'historical','save-years':'30','save-expense':'','save-taxmode':'tax','save-netratio':'75','save-mainage':'34','save-spouseage':'30','save-dependent':'yes'}))$(id).value=v;state=validate(setDerived(clone(DEFAULT)));fill();persist()};$('save').onclick=()=>{let payload=exportScenario(state,SNAP);let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='jp-pr-planner-scenario.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{try{let f=$('file').files[0];if(!f)return;if(f.size>1e6)throw Error('文件过大');let data=JSON.parse(await f.text());state=loadParameters(data,SNAP);targetMode='manual';spouseDraft=null;fill();persist()}catch(e){$('error').textContent='导入失败：'+e.message}finally{$('file').value=''}};state=validate(setDerived(state));fill();
+$('target-mode').onchange=()=>{const old=targetMode;try{targetMode=$('target-mode').value;state=validate(setDerived(clone(state)));fill();persist()}catch(e){targetMode=old;$('target-mode').value=old;$('error').textContent=e.message}};$('reset').onclick=()=>{targetMode='auto';spouseDraft=null;incomeMode='total';for(const id of ['reach-years','reach-ratio','reach-count'])$(id).value='';$('reach-target').value='historical';$('opt-min').value='0';$('opt-max').value='60';$('opt-counts').value='locked';$('opt-applied').textContent='';$('alloc-applied').textContent='';for(const [id,v] of Object.entries({'alloc-mode':'free','alloc-main-min':'0','alloc-second-min':'0','alloc-second-max':'','alloc-years':'','alloc-ratio':'','alloc-count':'','alloc-extra':'0'}))$(id).value=v;for(const [id,v] of Object.entries({'save-target':'historical','save-years':'30','save-expense':'','save-taxmode':'tax','save-netratio':'75','save-mainage':'34','save-spouseage':'30','save-dependent':'yes'}))$(id).value=v;state=validate(setDerived(clone(DEFAULT)));fill();persist()};$('save').onclick=()=>{let payload=exportScenario(state,SNAP);let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='jp-pr-planner-scenario.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{try{let f=$('file').files[0];if(!f)return;if(f.size>1e6)throw Error('文件过大');let data=JSON.parse(await f.text());state=loadParameters(data,SNAP);targetMode='manual';spouseDraft=null;fill();persist()}catch(e){$('error').textContent='导入失败：'+e.message}finally{$('file').value=''}};state=validate(setDerived(state));fill();
