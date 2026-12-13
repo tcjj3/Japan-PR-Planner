@@ -14,7 +14,9 @@
     "extract": "node scripts/extract.js",
     "timeline": "node scripts/timeline.js",
     "test:browser": "python tests/workspace_browser.py",
-    "audit": "node scripts/release-audit.js"
+    "audit": "node scripts/release-audit.js",
+    "research": "node scripts/research.js",
+    "build:research": "node scripts/build-research.js"
   },
   "engines": {
     "node": ">=20"

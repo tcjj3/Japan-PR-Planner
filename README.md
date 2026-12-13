@@ -76,3 +76,7 @@ node scripts/cli.js --snapshot data/2026-12-13.json
 ## 稳定软件版本
 
 [发布说明与限制](docs/RELEASE.md) · `npm run audit` 校验协调数据包和页面版本；通过浏览器CI后生成离线 ZIP 及 SHA-256。稳定版发布由 CI 验收门控；历史 RC 保留。离线包及校验文件见 [Releases](https://github.com/tcjj3/Japan-PR-Planner/releases)。
+
+## v1.1 研究预览（研究分支）
+
+[研究页](research.html) · [研究说明](docs/research/RESEARCH_V1_1.md)。`npm run research` 或 `npm run build:research`，独立家庭统计敏感度及资产情景；不改变稳定版历史计算。

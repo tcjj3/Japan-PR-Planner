@@ -72,6 +72,42 @@
       "mean": 572.7,
       "standardError": 9.1,
       "relativeStandardErrorPercent": 1.59
+    },
+    {
+      "label": "couple_unmarried_children",
+      "mean": 876,
+      "standardError": 10.9,
+      "relativeStandardErrorPercent": 1.24
+    },
+    {
+      "label": "single_parent_unmarried_children",
+      "mean": 478.1,
+      "standardError": 13.4,
+      "relativeStandardErrorPercent": 2.81
+    },
+    {
+      "label": "three_generations",
+      "mean": 916.5,
+      "standardError": 21.8,
+      "relativeStandardErrorPercent": 2.38
+    },
+    {
+      "label": "other_structure",
+      "mean": 621.6,
+      "standardError": 17.4,
+      "relativeStandardErrorPercent": 2.8
+    },
+    {
+      "label": "nuclear_family",
+      "mean": 686.6,
+      "standardError": 7.8,
+      "relativeStandardErrorPercent": 1.14
+    },
+    {
+      "label": "all_households",
+      "mean": 575.2,
+      "standardError": 6.2,
+      "relativeStandardErrorPercent": 1.07
     }
   ],
   "baseline": {
@@ -88,8 +124,8 @@
     "assumption": "historical planning multiplier, not legal threshold"
   },
   "prScope": {
-    "status": "not_confirmed",
+    "status": "administrative_source_not_disclosed",
     "source": "https://www.moj.go.jp/isa/10_00279.html",
-    "note": "Guideline refers to Japanese households; official numeric matching does not establish that the administration uses this exact table or household structure."
+    "note": "The public comment reply No.34 does not identify the exact statistic, year, definition, inclusion scope or update method. The guideline refers to household size. Structural groups are alternative research scenarios, not administrative categories."
   }
 }

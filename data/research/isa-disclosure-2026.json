@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-13",
+  "source": {
+    "url": "https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000321729",
+    "index": "https://public-comment.e-gov.go.jp/pcm/1040?CLASSNAME=PCM1040&Mode=1&id=315000140",
+    "published": "2026-10-01",
+    "agency": "出入国在留管理庁",
+    "verification": "PDF pages 2 and 4 visually checked",
+    "rawFileSha256": null
+  },
+  "rules": [
+    {
+      "id": "amounts",
+      "item": 17,
+      "page": 2,
+      "status": "not_planned_for_publication",
+      "summary": "具体的な年収水準、受給年金水準、補填資産額について公表を予定していない。",
+      "officialAmount": null
+    },
+    {
+      "id": "statistical_basis",
+      "item": 34,
+      "page": 4,
+      "status": "not_disclosed",
+      "summary": "具体的統計、基準年度、定義、算入範囲、更新方法への質問に対し、具体額を公表しない旨を回答。統計の指定なし。",
+      "officialSourceId": null
+    },
+    {
+      "id": "geographic_scope",
+      "item": 38,
+      "page": 4,
+      "status": "official_confirmed",
+      "summary": "全国一律の水準で判断する方針。"
+    },
+    {
+      "id": "asset_retention",
+      "item": 37,
+      "page": 4,
+      "status": "official_confirmed",
+      "summary": "申請のため一時取得し継続保有予定がない資産は補填資産と認めない。確認資料を求める予定。"
+    },
+    {
+      "id": "overseas_dependents",
+      "item": 32,
+      "page": 4,
+      "status": "official_confirmed",
+      "summary": "海外に居住する扶養親族も世帯人数に加算する。"
+    },
+    {
+      "id": "nonwork_income",
+      "item": 35,
+      "page": 4,
+      "status": "official_confirmed",
+      "summary": "就労目的でない在留資格の資格外活動による収入を世帯年収に合算しない。"
+    }
+  ],
+  "guideline": {
+    "url": "https://www.moj.go.jp/isa/10_00279.html",
+    "ageDirection": "younger_lower",
+    "pensionReferenceYears": 30,
+    "officialAgeFormula": null,
+    "officialPensionAmount": null,
+    "officialIncomeAmount": null
+  },
+  "note": "No numerical eligibility inference from undisclosed administrative criteria. Asset projections below are independent personal planning assumptions."
+}

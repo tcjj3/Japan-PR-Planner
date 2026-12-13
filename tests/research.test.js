@@ -1,0 +1,14 @@
+const {test}=require('node:test'),a=require('node:assert/strict'),R=require('../src/research'),d=require('../data/research/household-income-2025.json'),r=require('../data/research/isa-disclosure-2026.json'),s=require('../data/2026-12-13.json');
+const near=(x,y)=>a.ok(Math.abs(x-y)<1e-7,x+' != '+y);
+test('historical six groups unchanged and verified research source',()=>{R.validate(d,r);for(const v of d.groups)a.equal(v.mean,s.statistics[v.key])});
+test('headcount and couple structure distinct',()=>{const x=R.income(d,r),f=k=>x.rows.find(y=>y.key===k);near(f('h2').planning,855.7964184731385);near(f('couple_only').planning,899.6229971724788);a.equal(x.officialThreshold,null)});
+test('anchor numerator and denominator identical for single household',()=>{const x=R.income(d,r,{anchor:600,k:5}).rows[0];a.deepEqual(x.planningRange,[600,600]);a.equal(x.planning,600)});
+test('zero standard error multiplier reduces range to point at k=0',()=>{for(const x of R.income(d,r,{k:0}).rows)a.deepEqual(x.planningRange,[x.planning,x.planning])});
+test('joint corner interval and fixed multiplier separately identified',()=>{const x=R.income(d,r,{k:1.96}).rows.find(x=>x.key==='couple_only');a.ok(x.planningRange[0]<x.fixedMultiplierRange[0]&&x.planningRange[1]>x.fixedMultiplierRange[1]);near(x.planningRange[0],500*(572.7-1.96*9.1)/(318.3+1.96*6.1))});
+test('all structural groups kept separate from household count',()=>{const x=R.income(d,r);a.equal(x.rows.length,13);a.equal(x.rows.find(v=>v.key==='couple_unmarried_children').kind,'structure_or_aggregate')});
+test('policy nondisclosure never converted into official amount',()=>{const x=structuredClone(r);x.guideline.officialAgeFormula=123;a.throws(()=>R.validate(d,x));a.equal(R.assets().officialRequiredAssets,null)});
+test('zero real rate savings and retirement gap exact',()=>{const x=R.assets({age:35,retirementAge:65,retirementYears:30,annualGap:20,annualSavings:10,currentAssets:100});a.equal(x.retirementCapital,600);a.equal(x.futureSavings,300);a.equal(x.requiredNow,300);a.equal(x.gapNow,200)});
+test('age scenario monotonically increases current need with fixed positive savings at zero return',()=>{const f=age=>R.assets({age,annualGap:20,annualSavings:10}).requiredNow;a.ok(f(30)<f(50)&&f(50)<f(65))});
+test('past retirement age no future accumulation and no negative gap',()=>{const x=R.assets({age:70,retirementAge:65,annualGap:10,annualSavings:100,currentAssets:1000});a.equal(x.years,0);a.equal(x.futureSavings,0);a.equal(x.gapNow,0)});
+test('real rates use end-year cashflows',()=>{const x=R.assets({age:64,retirementAge:65,retirementYears:1,annualGap:121,annualSavings:0,realRate:.1});near(x.requiredNow,100)});
+test('reject invalid financial and statistical scenarios',()=>{a.throws(()=>R.assets({age:NaN}));a.throws(()=>R.assets({realRate:-1}));a.throws(()=>R.income(d,r,{anchor:-1}));a.throws(()=>R.income(d,r,{k:10}))});

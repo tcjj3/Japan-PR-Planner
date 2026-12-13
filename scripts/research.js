@@ -1,0 +1,3 @@
+'use strict';
+const fs=require('node:fs'),R=require('../src/research'),d=require('../data/research/household-income-2025.json'),r=require('../data/research/isa-disclosure-2026.json');
+try{const [cmd='income',file,...rest]=process.argv.slice(2);if(rest.length)throw Error('Too many arguments');const q=file?JSON.parse(fs.readFileSync(file,'utf8')):{};if(cmd==='income')console.log(JSON.stringify(R.income(d,r,q),null,2));else if(cmd==='assets')console.log(JSON.stringify(R.assets(q),null,2));else if(cmd==='policy'&&!file)console.log(JSON.stringify(r,null,2));else throw Error('Usage: node scripts/research.js income|assets [scenario.json] | policy')}catch(e){console.error(e.message);process.exitCode=1}
