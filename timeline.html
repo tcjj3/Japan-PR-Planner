@@ -128,6 +128,26 @@ function reachability(d,snapshot,options={}){
  return {mainSaturation:main.saturation,mainMaxEarned:main.max,mainYears:a.workYears,mainRatio,secondEnabled:has2,secondYears:years,secondRatio:ratio,secondCount:count,secondSaturation:second?.saturation??null,secondMaxEarned:second?.max??0,base,actual:r.actual,householdIncomeTarget:r.inc,currentIncome:r.gross,results:Object.fromEntries(targets.map(([name,target])=>[name,evaluate(name,target)]))};
 }
 
+
+// Comparable curves: same actual base pension, years, spouse contribution and salary mix.
+// Only the main earner's remuneration cap and bonus rounding differ.
+function planningCoverage(d,snapshot){
+ const r=calc(d,snapshot),p=d.policy,a=d.personal,other=a.adultCount===2?a.salary2+a.bonus2:0;
+ const ratio=a.salary+a.bonus?a.bonus/(a.salary+a.bonus):0;
+ const fixed=r.actual-r.acc1*p.rate;
+ const cap=capacity(p,a.workYears,a.startMonth,a.capMode,ratio,a.bonusCount,snapshot);
+ const pensionMain=cap.required(p.target*12-fixed);
+ const incomeMain=Math.max(0,r.inc-other);
+ const requiredMain=pensionMain===null?null:Math.max(incomeMain,pensionMain);
+ const requiredHousehold=requiredMain===null?null:requiredMain+other;
+ const ceiling=Number.isFinite(cap.saturation)?cap.saturation:0;
+ const extent=Math.max(1200,a.salary+a.bonus,requiredMain??0,ceiling);
+ const end=Math.ceil(extent/100)*100;
+ const points=[...Array.from({length:25},(_,i)=>end*i/24),a.salary+a.bonus,requiredMain,ceiling].filter(x=>x!==null&&Number.isFinite(x)&&x>=0).sort((x,y)=>x-y).filter((x,i,all)=>!i||x-all[i-1]>1e-6);
+ const curve=points.map(gross=>({gross,uncapped:(fixed+gross*p.rate*a.workYears)/12,capped:(fixed+cap.at(gross))/12}));
+ return {incomeMain,pensionMain,requiredMain,requiredHousehold,other,actualMain:a.salary+a.bonus,actualHousehold:r.gross,actualMonthly:r.actual/12,target:p.target,maxMonthly:(fixed+cap.max)/12,saturation:ceiling,curve};
+}
+
 function exportScenario(d,snapshot){return {schemaVersion:2,modelVersion:VERSION,policySnapshot:snapshot.snapshotId,exportedAt:new Date().toISOString(),parameters:validate(clone(d))}}
 function verifySnapshot(s){
  if(s.schemaVersion!==2||s.unit!=='JPY_10000'||typeof s.snapshotId!=='string'||!validDate(s.asOf))throw Error('Invalid snapshot metadata');validate(defaults(s));
@@ -136,7 +156,7 @@ function verifySnapshot(s){
  for(let i=0;i<r.capSchedule.length;i++){const x=r.capSchedule[i];if(!validMonth(x.from)||!Number.isFinite(x.cap)||x.cap<=0||(i&&x.from<=r.capSchedule[i-1].from))throw Error('Invalid cap schedule entry')}
  if(!s.provenance?.statistics?.status)throw Error('Missing statistics provenance');return s;
 }
-return {VERSION,FIELDS,defaults,validate,loadParameters,transitionHousehold,automaticTarget,calc,reachability,standard,capAt,accumulated,exportScenario,verifySnapshot};
+return {VERSION,FIELDS,defaults,validate,loadParameters,transitionHousehold,automaticTarget,calc,reachability,planningCoverage,standard,capAt,accumulated,exportScenario,verifySnapshot};
 });
 
 </script>

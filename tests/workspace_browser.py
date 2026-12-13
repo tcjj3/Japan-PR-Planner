@@ -26,6 +26,9 @@ try:
    assert text in page.locator('#jppr-message').inner_text(),page.locator('#jppr-message').inner_text()
   go('index.html')
   assert '958.70' in page.locator('#pensionLine').inner_text()
+  assert '1,341.00' in page.locator('#coverage-main').inner_text()
+  assert page.locator('#bars svg polyline').count()==2
+  assert page.locator('#coverage-rows tr').count()>=4
   page.locator('#scenario-household').fill('1')
   assert not page.locator('#error').inner_text()
   assert page.locator('#scenario-baseCount').input_value()=='1'
