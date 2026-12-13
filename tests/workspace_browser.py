@@ -49,6 +49,10 @@ try:
   assert '958.70' in page.locator('#save-current-main').inner_text()
   assert '6,975' in page.locator('#save-pension-gap').inner_text()
   assert abs(float(page.locator('#personal-salary').input_value())-958.7*13/15)<1e-8
+  assert page.locator('#opt-rows tr').count()==0
+  assert page.locator('#opt-rows').is_hidden()
+  go('optimizer.html')
+  assert float(page.locator('#income-gross').input_value())==958.7
   assert page.locator('#opt-rows tr').count()==5
   assert page.locator('#alloc-rows tr').count()==6
   assert not page.locator('#eff-error').inner_text()
@@ -127,6 +131,10 @@ try:
   page.locator('[data-opt-apply=bestPension]').click()
   assert float(page.locator('#income-gross').input_value())==958.7
   assert '1 日元' in page.locator('#save-pension-gap').inner_text()
+  page.locator('#save-years').fill('15')
+  go('index.html')
+  assert page.locator('#save-years').input_value()=='15'
+  assert float(page.locator('#income-gross').input_value())==958.7
   page.locator('#reset').click()
   page.locator('#income-gross').fill('958.7')
   page.locator('#income-bonus-percent').fill('20')
@@ -232,7 +240,7 @@ try:
   page.locator('#jppr-import').set_input_files({'name':'workspace.json','mimeType':'application/json','buffer':json.dumps(payload).encode()})
   page.wait_for_function("document.querySelector('#jppr-message').textContent.includes('请使用恢复')")
   go('decision.html');click('恢复已保存情景');assert page.locator('#income-salary').input_value()=='1000'
-  for file in ['index.html','decision.html','timeline.html','compare.html','evidence.html']:
+  for file in ['index.html','optimizer.html','decision.html','timeline.html','compare.html','evidence.html']:
    go(file);page.set_viewport_size({'width':390,'height':844})
    for theme in ['light','dark']:
     page.locator('#jppr-theme').select_option(theme)
@@ -253,6 +261,8 @@ try:
   offline_errors=[];offline.on('pageerror',lambda e:offline_errors.append(str(e)))
   offline.goto((root/'index.html').as_uri())
   assert '958.70' in offline.locator('#pensionLine').inner_text()
+  offline.locator('#jppr-workspace nav a[href="optimizer.html"]').click()
+  assert offline.locator('#opt-rows tr').count()==5
   offline.locator('#jppr-workspace nav a[href="decision.html"]').click()
   assert offline.locator('#result tr').count()>5
   assert not offline_errors,offline_errors

@@ -3,7 +3,7 @@ import hashlib,json,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'release-output'
-PAGES=['index.html','decision.html','timeline.html','compare.html','evidence.html']
+PAGES=['index.html','optimizer.html','decision.html','timeline.html','compare.html','evidence.html']
 def sha(data):return hashlib.sha256(data).hexdigest()
 def main():
     pkg=json.loads((ROOT/'package.json').read_text(encoding='utf-8'))
