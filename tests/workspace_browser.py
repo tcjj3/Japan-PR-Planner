@@ -51,7 +51,20 @@ try:
   assert abs(float(page.locator('#personal-salary').input_value())-958.7*13/15)<1e-8
   assert page.locator('#opt-rows tr').count()==5
   assert page.locator('#alloc-rows tr').count()==6
+  assert not page.locator('#eff-error').inner_text()
+  assert page.locator('#eff-rows tr').count()==6
+  assert '可达' in page.locator('#eff-inverse-status').inner_text()
+  assert '2,778' in page.locator('#eff-inverse-saving').inner_text()
+  assert '100.00' in page.locator('[data-eff-key=deposit] td').nth(4).inner_text()
+  assert '0.00' in page.locator('[data-eff-key=deposit] td').nth(3).inner_text()
+  page.locator('#save-years').fill('15')
+  assert '5,556' in page.locator('#eff-inverse-saving').inner_text()
+  page.locator('#save-years').fill('30')
+  page.locator('#eff-target').fill('1000')
+  assert '超过' in page.locator('#eff-inverse-status').inner_text()
+  page.locator('#eff-target').fill('100')
   page.locator('#alloc-mode').select_option('none')
+  assert page.locator('[data-eff-key=second]').count()==0
   assert '0.00' in page.locator('#alloc-rows tr').nth(1).locator('td').nth(2).inner_text()
   page.locator('#alloc-mode').select_option('free')
   page.locator('#alloc-main-min').fill('900')

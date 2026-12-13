@@ -103,5 +103,59 @@ function optimizeAllocation(d,snapshot,options={},netAt=()=>null){
  return {actual,bestPension:bestBy('monthlyPension'),bestNet:bestBy('net'),bestCash:bestBy('afterSaving'),bestFeasible:bestBy('afterSaving',true,z=>z.feasible),leastSecond:bestBy('second',false,z=>z.feasible),frontier,examples,count:rows.length,taxSupported:sorted.length,target:target/12,incomeFloor:floor,total,secondYears,secondRatio,secondCount,mainRatio,mainCount,savingYears,expense,extra,has2,range:{low,high,step},sampled:true};
 }
 
-return {optimizeSalary,optimizeAllocation};
+
+// Finite counterfactual changes, not a ranking of incomparable life costs.
+// Assets are retirement reserves in the existing static model, not income or pension rights.
+function substitutionAnalysis(d,snapshot,options={},netAt=()=>null){
+ const r=E.calc(d,snapshot),a=d.personal,p=d.policy,s=d.scenario,has2=a.adultCount===2;
+ const main=a.salary+a.bonus,second=has2?a.salary2+a.bonus2:0;
+ const raise=options.raise??100,secondRaise=options.secondRaise??100,extension=options.extension??1,deposit=options.deposit??100,wanted=options.assetReduction??100;
+ const years=options.savingYears??30,expense=options.monthlyExpense??null,extra=options.dualExpense??0;
+ const mode=options.target??'historical',maxMain=options.maxMain??10000;
+ const secondMode=options.secondMode??'free',minMain=options.minMain??0,minSecond=options.minSecond??0,maxSecond=options.maxSecond??10000;
+ const secondYears=options.secondYears??(a.workYears2||p.refYears),ratio2=options.secondPercent===undefined?(second?a.bonus2/second:s.refBonusPercent/100):options.secondPercent/100,n2=options.secondCount??(second?a.bonusCount2:s.refBonusCount);
+ if(![raise,secondRaise,deposit,wanted].every(v=>ok(v,0,10000))||!Number.isInteger(extension)||!ok(extension,0,80)||!Number.isInteger(years)||!ok(years,0,80)||expense!==null&&!ok(expense,0,10000)||!ok(extra,0,10000)||!ok(maxMain,main,10000)||!ok(minMain,0,10000)||!ok(minSecond,0,10000)||!ok(maxSecond,minSecond,10000)||!Number.isInteger(secondYears)||!ok(secondYears,0,80)||!ok(ratio2,0,1)||!Number.isInteger(n2)||!ok(n2,0,3)||ratio2>0&&!n2||!['historical','policy'].includes(mode)||!['none','fixed','free'].includes(secondMode)||typeof netAt!=='function')throw Error('替代效率分析参数无效（主年薪上限10000万）');
+ const ratio=main?a.bonus/main:s.refBonusPercent/100,n1=main?a.bonusCount:s.refBonusCount;
+ const target=mode==='historical'?p.target*12:r.policyAnnual,floor=mode==='historical'?r.inc:r.referenceGross;
+ const base=r.actual-(r.acc1+r.acc2)*p.rate,factor=s.assetYears*(1+s.buffer/100);
+ function measure(person,assets=s.assets,withNet=true){
+  const x={...a,...person},g1=x.salary+x.bonus,g2=has2?x.salary2+x.bonus2:0;
+  const annual=base+p.rate*(E.accumulated(x.salary,x.bonus,x.bonusCount,x.workYears,p,x.capMode,x.startMonth,snapshot)+(has2?E.accumulated(x.salary2,x.bonus2,x.bonusCount2,x.workYears2,p,x.capMode,x.startMonth2,snapshot):0));
+  const gap=Math.max(0,target-annual),asset=gap*factor,remaining=Math.max(0,asset-assets),saving=years?remaining/years:remaining<=eps?0:null;
+  const v=withNet?netAt(x):null,net=typeof v==='number'&&Number.isFinite(v)&&v>=0?v:null;
+  const extraCost=g1>0&&g2>0?extra*12:0,afterSaving=net===null||saving===null?null:net-extraCost-saving;
+  const surplus=afterSaving===null||expense===null?null:afterSaving-expense*12;
+  return {main:g1,second:g2,gross:g1+g2,personal:x,assets,monthlyPension:annual/12,monthlyGap:gap/12,asset,remaining,saving,net,extraCost,afterSaving,surplus,feasible:surplus!==null&&g1+g2+eps>=floor&&surplus>=-eps};
+ }
+ const actual=measure({}),rows=[];
+ const delta=(x,y)=>x===null||y===null?null:x-y;
+ function compare(key,label,z){
+  if(!z)return;
+  const grossDelta=z.gross-actual.gross,assetReduction=actual.asset-z.asset,remainingReduction=actual.remaining-z.remaining,monthlyGain=z.monthlyPension-actual.monthlyPension;
+  rows.push({key,label,...z,grossDelta,monthlyGain,assetReduction,remainingReduction,addedAssets:z.assets-actual.assets,annualSavingReduction:delta(actual.saving,z.saving),netDelta:delta(z.net,actual.net),cashDelta:delta(z.afterSaving,actual.afterSaving),assetReductionPerAnnualGross:grossDelta>eps?assetReduction/grossDelta:null,monthlyPensionYenPerAnnualGross:grossDelta>eps?monthlyGain*10000/grossDelta:null});
+ }
+ const mainAt=(g,withNet=true)=>measure({salary:g*(1-ratio),bonus:g*ratio,bonusCount:n1},s.assets,withNet);
+ if(main+raise<=maxMain)compare('raise','主年薪增加',mainAt(main+raise));
+ const mix=options.salaryCandidate;if(mix)compare('mix','第08区年金最高薪酬结构',measure({salary:mix.salary,bonus:mix.bonus,bonusCount:mix.count}));
+ const allocation=options.allocationCandidate;if(allocation)compare('allocation','第09区年金最高收入分配',measure(allocation.personal));
+ if(has2&&secondMode==='free'&&main+eps>=minMain&&second+secondRaise>=minSecond-eps&&second+secondRaise<=maxSecond+eps&&second+secondRaise<=10000&&secondRaise>0){
+  const g=second+secondRaise;compare('second','保持主收入，增加副收入',measure({salary2:g*(1-ratio2),bonus2:g*ratio2,bonusCount2:n2,workYears2:secondYears}));
+ }
+ if(a.workYears+extension<=80)compare('years','延长主收入厚生年金参保',measure({workYears:a.workYears+extension}));
+ compare('deposit','额外投入已有资产（不增加年金）',measure({},s.assets+deposit));
+ // Inverse of monotone remaining reserve at fixed main salary mix. No tax assumption
+ // is needed for the pension inverse; a separate cash-flow status is reported.
+ const goal=Math.max(0,actual.remaining-wanted);
+ let required=null,status='unreachable';
+ if(wanted>actual.remaining+eps)status='exceeds_remaining';
+ else if(wanted<=eps){required=actual;status='already_met'}
+ else if(mainAt(maxMain,false).remaining<=goal+eps){
+  let lo=main,hi=maxMain;for(let i=0;i<65;i++){const mid=(lo+hi)/2;if(mainAt(mid,false).remaining<=goal+eps)hi=mid;else lo=mid}
+  const gross=Math.min(maxMain,Math.ceil(hi*10000-1e-8)/10000);required=mainAt(gross);status=required.remaining<=goal+eps?'reachable':'unreachable';if(status!=='reachable')required=null;
+ }
+ const inverse={status,wanted,goal,required,raise:required?Math.max(0,required.main-main):null,savingAlternative:years?wanted/years:wanted<=eps?0:null,maxReduction:actual.remaining-mainAt(maxMain,false).remaining};
+ return {actual,rows,inverse,target:target/12,incomeFloor:floor,years,expense,extra,raise,secondRaise,extension,deposit,mode};
+}
+
+return {optimizeSalary,optimizeAllocation,substitutionAnalysis};
 });

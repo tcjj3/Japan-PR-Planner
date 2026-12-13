@@ -138,7 +138,7 @@ function renderSavings(){
  $('save-error').textContent='';$('save-output').hidden=false;
  const opts={savingYears:years,monthlyExpense:expense,target:$('save-target').value};
  renderOptimizer(opts,mixNet);
- renderAllocation(opts,person=>{
+ const householdNet=person=>{
   const main=person.salary+person.bonus,second=person.salary2+person.bonus2;
   if(mode==='manual')return (main+second)*netRatio;
   // Working spouse uses independent employee estimates; a nonworking spouse uses the explicit dependent assumption.
@@ -146,8 +146,10 @@ function renderSavings(){
   const x=JPPRDecision.employee(person.salary,person.bonus,person.bonusCount,age,a.adultCount===2&&second===0&&dependent,t);
   const y=second===0?{net:0}:JPPRDecision.employee(person.salary2,person.bonus2,person.bonusCount2,age2,false,t);
   return x.net===null||y.net===null?null:x.net+y.net;
- });
- }catch(e){$('save-error').textContent=e.message;$('save-output').hidden=true;clearOptimizer('第07区参数无效：'+e.message);clearAllocation('第07区参数无效：'+e.message)}
+ };
+ renderAllocation(opts,householdNet);
+ renderEfficiency(opts,householdNet);
+ }catch(e){$('save-error').textContent=e.message;$('save-output').hidden=true;clearOptimizer('第07区参数无效：'+e.message);clearAllocation('第07区参数无效：'+e.message);clearEfficiency('第07区参数无效：'+e.message)}
 }
 
 const optimizerIds=['opt-min','opt-max','opt-counts'];
@@ -230,6 +232,34 @@ function applyAllocation(key){
 }
 for(const id of allocationIds)$(id).addEventListener('input',renderSavings);
 
+
+const efficiencyIds=['eff-raise','eff-second','eff-years','eff-deposit','eff-target'];
+function clearEfficiency(message){$('eff-error').textContent=message;$('eff-output').hidden=true}
+function renderEfficiency(baseOptions,netAt){
+ try{
+ const number=(id,optional=false)=>{const v=$(id).value;if(v===''){if(optional)return undefined;throw Error('请填写替代效率分析参数')}return Number(v)};
+ const opts={...baseOptions,raise:number('eff-raise'),secondRaise:number('eff-second'),extension:number('eff-years'),deposit:number('eff-deposit'),assetReduction:number('eff-target'),dualExpense:number('alloc-extra'),secondMode:$('alloc-mode').value,minMain:number('alloc-main-min'),minSecond:number('alloc-second-min'),maxSecond:number('alloc-second-max',true),secondYears:number('alloc-years',true),secondPercent:number('alloc-ratio',true),secondCount:number('alloc-count',true),salaryCandidate:optimizerResult?.bestPension,allocationCandidate:allocationResult?.bestPension};
+ const x=JPPROptimizer.substitutionAnalysis(state,SNAP,opts,netAt),a=x.actual,q=x.inverse;
+ const m=v=>v===null?'—':money(v),yen=v=>v===null?'—':fmt(v*10000,0)+' 円',signed=(v,f)=>v===null?'—':(v>1e-8?'+':'')+f(v);
+ $('eff-summary').textContent='当前家庭年收入 '+money(a.gross)+'；目标月年金 '+yen(x.target)+'；当前月缺口 '+yen(a.monthlyGap)+'；退休资产总需求 '+money(a.asset)+'，扣已有资产后 '+money(a.remaining)+'。所有方案独立与现状对比，不叠加、不反写输入。双职工额外费用沿用第09区；参保延长仅延长厚生年金，基础年金、储蓄积累期和退休覆盖期不变。';
+ const status={reachable:'在固定薪酬结构下可达',already_met:'无须额外收入',exceeds_remaining:'目标超过当前待积累资产',unreachable:'固定薪酬结构下不可达'}[q.status];
+ $('eff-inverse-status').textContent=status;
+ $('eff-inverse-raise').textContent=q.raise===null?'—':money(q.raise);
+ $('eff-inverse-gross').textContent=q.required?money(q.required.main):'—';
+ $('eff-inverse-max').textContent=money(q.maxReduction);
+ $('eff-inverse-saving').textContent=q.status==='exceeds_remaining'?'—':q.savingAlternative===null?'积累期为0':yen(q.savingAlternative/12);
+ $('eff-inverse-note').textContent='目标是减少待积累退休资产 '+money(q.wanted)+'。右侧额外月储蓄是用现金预先筹足同等金额的替代路径，不减少年金原始缺口或资产总需求，且尚须核对现金流。'+(q.required?' 加薪方案税后扣必要储蓄及额外成本后的年余额 '+m(q.required.afterSaving)+'；'+(x.expense===null?'待填写生活费':q.required.net===null?'税后未知':q.required.feasible?'组合可行':'组合未覆盖')+'。':'');
+ const body=$('eff-rows');body.replaceChildren();
+ for(const z of x.rows){
+  const tr=document.createElement('tr');tr.dataset.effKey=z.key;
+  const values=[z.label,signed(z.grossDelta,m),signed(z.monthlyGain,yen),signed(z.assetReduction,m),signed(z.remainingReduction,m),m(z.addedAssets),signed(z.netDelta,m),signed(z.annualSavingReduction===null?null:z.annualSavingReduction/12,yen),signed(z.cashDelta,m),z.assetReductionPerAnnualGross===null?'—':fmt(z.assetReductionPerAnnualGross,3),z.monthlyPensionYenPerAnnualGross===null?'—':fmt(z.monthlyPensionYenPerAnnualGross,2),x.expense===null?'待填写生活费':z.net===null?'税后未知':z.feasible?'可行':'未覆盖'];
+  for(const v of values){const td=document.createElement('td');td.textContent=v;tr.append(td)}body.append(tr);
+ }
+ $('eff-error').textContent='';$('eff-output').hidden=false;
+ }catch(e){clearEfficiency(e.message)}
+}
+for(const id of efficiencyIds)$(id).addEventListener('input',renderSavings);
+
 for(const id of savingsIds)$(id).addEventListener('input',renderSavings);
 
-$('target-mode').onchange=()=>{const old=targetMode;try{targetMode=$('target-mode').value;state=validate(setDerived(clone(state)));fill();persist()}catch(e){targetMode=old;$('target-mode').value=old;$('error').textContent=e.message}};$('reset').onclick=()=>{targetMode='auto';spouseDraft=null;incomeMode='total';for(const id of ['reach-years','reach-ratio','reach-count'])$(id).value='';$('reach-target').value='historical';$('opt-min').value='0';$('opt-max').value='60';$('opt-counts').value='locked';$('opt-applied').textContent='';$('alloc-applied').textContent='';for(const [id,v] of Object.entries({'alloc-mode':'free','alloc-main-min':'0','alloc-second-min':'0','alloc-second-max':'','alloc-years':'','alloc-ratio':'','alloc-count':'','alloc-extra':'0'}))$(id).value=v;for(const [id,v] of Object.entries({'save-target':'historical','save-years':'30','save-expense':'','save-taxmode':'tax','save-netratio':'75','save-mainage':'34','save-spouseage':'30','save-dependent':'yes'}))$(id).value=v;state=validate(setDerived(clone(DEFAULT)));fill();persist()};$('save').onclick=()=>{let payload=exportScenario(state,SNAP);let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='jp-pr-planner-scenario.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{try{let f=$('file').files[0];if(!f)return;if(f.size>1e6)throw Error('文件过大');let data=JSON.parse(await f.text());state=loadParameters(data,SNAP);targetMode='manual';spouseDraft=null;fill();persist()}catch(e){$('error').textContent='导入失败：'+e.message}finally{$('file').value=''}};state=validate(setDerived(state));fill();
+$('target-mode').onchange=()=>{const old=targetMode;try{targetMode=$('target-mode').value;state=validate(setDerived(clone(state)));fill();persist()}catch(e){targetMode=old;$('target-mode').value=old;$('error').textContent=e.message}};$('reset').onclick=()=>{targetMode='auto';spouseDraft=null;incomeMode='total';for(const id of ['reach-years','reach-ratio','reach-count'])$(id).value='';$('reach-target').value='historical';$('opt-min').value='0';$('opt-max').value='60';$('opt-counts').value='locked';$('opt-applied').textContent='';$('alloc-applied').textContent='';for(const [id,v] of Object.entries({'eff-raise':'100','eff-second':'100','eff-years':'1','eff-deposit':'100','eff-target':'100'}))$(id).value=v;for(const [id,v] of Object.entries({'alloc-mode':'free','alloc-main-min':'0','alloc-second-min':'0','alloc-second-max':'','alloc-years':'','alloc-ratio':'','alloc-count':'','alloc-extra':'0'}))$(id).value=v;for(const [id,v] of Object.entries({'save-target':'historical','save-years':'30','save-expense':'','save-taxmode':'tax','save-netratio':'75','save-mainage':'34','save-spouseage':'30','save-dependent':'yes'}))$(id).value=v;state=validate(setDerived(clone(DEFAULT)));fill();persist()};$('save').onclick=()=>{let payload=exportScenario(state,SNAP);let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='jp-pr-planner-scenario.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{try{let f=$('file').files[0];if(!f)return;if(f.size>1e6)throw Error('文件过大');let data=JSON.parse(await f.text());state=loadParameters(data,SNAP);targetMode='manual';spouseDraft=null;fill();persist()}catch(e){$('error').textContent='导入失败：'+e.message}finally{$('file').value=''}};state=validate(setDerived(state));fill();

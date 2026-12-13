@@ -39,3 +39,31 @@ test('allocation respects dual expenses, zero term, infeasible ranges and single
  d.scenario.household=1;d.scenario.baseCount=1;d.personal.adultCount=1;d.personal.baseYears2=0;
  const one=O.optimizeAllocation(d,S,{},net);assert.equal(one.count,1);near(one.bestPension.second,0);
 });
+
+test('substitution separates pension asset demand and existing asset credit',()=>{
+ const d=E.defaults(S);d.personal.salary=958.7*13/15;d.personal.bonus=958.7-d.personal.salary;
+ const before=JSON.stringify(d),net=p=>.75*(p.salary+p.bonus+p.salary2+p.bonus2);
+ const x=O.substitutionAnalysis(d,S,{raise:100,deposit:100,assetReduction:100,monthlyExpense:40},net);
+ near(x.actual.monthlyGap*10000,6975.205);near(x.actual.asset,x.actual.monthlyGap*432);
+ const raise=x.rows.find(z=>z.key==='raise'),deposit=x.rows.find(z=>z.key==='deposit');
+ near(raise.grossDelta,100);near(raise.netDelta,75);assert.ok(raise.assetReduction>78&&raise.assetReduction<80);
+ near(deposit.assetReduction,0);near(deposit.remainingReduction,100);near(deposit.monthlyGain,0);
+ assert.equal(x.inverse.status,'reachable');assert.ok(x.inverse.raise>125&&x.inverse.raise<128);
+ assert.ok(x.inverse.required.remaining<=x.inverse.goal+1e-7);near(x.inverse.savingAlternative,100/30);
+ const q=JSON.parse(before);Object.assign(q.personal,x.inverse.required.personal);near(E.calc(q,S).actual/12,x.inverse.required.monthlyPension);
+ assert.equal(JSON.stringify(d),before);
+});
+test('substitution zero saving years, cap unreachable, constraints and no tax',()=>{
+ const d=E.defaults(S);d.personal.salary=900;d.personal.bonus=0;d.personal.bonusCount=0;
+ const x=O.substitutionAnalysis(d,S,{savingYears:0,secondMode:'none',assetReduction:100},()=>null);
+ assert.equal(x.inverse.status,'unreachable');near(x.inverse.maxReduction,0);assert.equal(x.inverse.savingAlternative,null);
+ assert.equal(x.rows.find(z=>z.key==='second'),undefined);assert.equal(x.rows.find(z=>z.key==='raise').cashDelta,null);
+ d.scenario.assets=100000;assert.equal(O.substitutionAnalysis(d,S,{assetReduction:100}).inverse.status,'exceeds_remaining');
+});
+test('substitution allocation and salary candidates reproduce engine with fixed target and future caps',()=>{
+ const d=E.defaults(S);d.personal.capMode=1;d.personal.salary=1040;d.personal.bonus=160;
+ const salary=O.optimizeSalary(d,S,{counts:[2]}).bestPension,allocation=O.optimizeAllocation(d,S,{minMain:900}).bestPension;
+ const x=O.substitutionAnalysis(d,S,{salaryCandidate:salary,allocationCandidate:allocation,dualExpense:3,secondRaise:200,savingYears:15},()=>900);
+ for(const key of ['mix','allocation','second','years']){const z=x.rows.find(v=>v.key===key),q=JSON.parse(JSON.stringify(d));Object.assign(q.personal,z.personal);near(E.calc(q,S).actual/12,z.monthlyPension)}
+ near(x.rows.find(z=>z.key==='second').extraCost,36);near(x.inverse.savingAlternative,100/15);
+});
