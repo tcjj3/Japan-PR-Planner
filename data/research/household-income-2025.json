@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "mhlw-2025-income-provenance",
+  "checkedAt": "2026-12-13",
+  "status": "official_numeric_values_verified",
+  "source": {
+    "agency": "厚生労働省",
+    "title": "国民生活基礎調査(大規模調査年)の集計・推計方法及び標準誤差",
+    "url": "https://www.mhlw.go.jp/toukei/list/dl/20-21-gosa_r7.pdf",
+    "pdfPage": 13,
+    "table": "（所得）1世帯当たり平均所得金額",
+    "verification": "visually checked official PDF page and table columns",
+    "rawFileSha256": null
+  },
+  "catalog": {
+    "url": "https://www.e-stat.go.jp/stat-search/files?cycle=7&layout=datalist&page=1&tclass1=000001244380&tclass2val=0&toukei=00450061&tstat=000001244376",
+    "table": 36,
+    "published": "2026-07-15",
+    "rawCsvVerified": false
+  },
+  "surveyYear": 2025,
+  "incomeYear": 2024,
+  "unit": "JPY_10000/year",
+  "scope": "survey_households; exact PR administrative reference population not confirmed",
+  "groups": [
+    {
+      "key": "h1",
+      "label": "1",
+      "mean": 318.3,
+      "standardError": 6.1,
+      "relativeStandardErrorPercent": 1.91
+    },
+    {
+      "key": "h2",
+      "label": "2",
+      "mean": 544.8,
+      "standardError": 7.7,
+      "relativeStandardErrorPercent": 1.41
+    },
+    {
+      "key": "h3",
+      "label": "3",
+      "mean": 784.5,
+      "standardError": 12,
+      "relativeStandardErrorPercent": 1.53
+    },
+    {
+      "key": "h4",
+      "label": "4",
+      "mean": 910.1,
+      "standardError": 14.8,
+      "relativeStandardErrorPercent": 1.63
+    },
+    {
+      "key": "h5",
+      "label": "5",
+      "mean": 1006.2,
+      "standardError": 28.2,
+      "relativeStandardErrorPercent": 2.8
+    },
+    {
+      "key": "h6",
+      "label": "6+",
+      "mean": 1029.4,
+      "standardError": 41.1,
+      "relativeStandardErrorPercent": 3.99
+    }
+  ],
+  "additionalGroups": [
+    {
+      "label": "couple_only",
+      "mean": 572.7,
+      "standardError": 9.1,
+      "relativeStandardErrorPercent": 1.59
+    }
+  ],
+  "baseline": {
+    "snapshotId": "2026-12-13-baseline",
+    "blobSha": "ddfd13cd62e9f15a6eefb323fc1b32ec3fd7fa2d",
+    "allSixValuesMatch": true,
+    "originalPreserved": true
+  },
+  "planning": {
+    "singleLine": 500,
+    "multiplier": 1.5708451146716933,
+    "twoPersons": 855.7964184731385,
+    "coupleOnly": 899.6229971724788,
+    "assumption": "historical planning multiplier, not legal threshold"
+  },
+  "prScope": {
+    "status": "not_confirmed",
+    "source": "https://www.moj.go.jp/isa/10_00279.html",
+    "note": "Guideline refers to Japanese households; official numeric matching does not establish that the administration uses this exact table or household structure."
+  }
+}
