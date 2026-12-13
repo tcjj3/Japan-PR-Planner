@@ -157,5 +157,92 @@ function substitutionAnalysis(d,snapshot,options={},netAt=()=>null){
  return {actual,rows,inverse,target:target/12,incomeFloor:floor,years,expense,extra,raise,secondRaise,extension,deposit,mode};
 }
 
-return {optimizeSalary,optimizeAllocation,substitutionAnalysis};
+
+// Joint search across a bounded Cartesian grid. All objectives have explicit directions.
+// No extra asset is assumed unless the caller allocates an available asset budget.
+function optimizeJoint(d,snapshot,options={},netAt=()=>null){
+ const r=E.calc(d,snapshot),a=d.personal,p=d.policy,s=d.scenario,has2=a.adultCount===2;
+ const currentMain=a.salary+a.bonus,currentSecond=has2?a.salary2+a.bonus2:0;
+ const mode=options.target??'historical',floor=mode==='historical'?r.inc:r.referenceGross,target=mode==='historical'?p.target*12:r.policyAnnual;
+ const minGross=options.minGross??floor,maxGross=options.maxGross??Math.max(r.gross,floor+300),grossStep=options.grossStep??50,splitStep=options.splitStep??100;
+ const mainMin=options.minMain??0,secondMin=options.minSecond??0,secondMax=options.maxSecond??10000,secondMode=options.secondMode??'free';
+ const lo=options.minPercent??0,hi=options.maxPercent??60,lo2=options.minSecondPercent??0,hi2=options.maxSecondPercent??60,ratioStep=options.ratioStep??20;
+ const ratio1=currentMain?a.bonus/currentMain*100:s.refBonusPercent,ratio2=currentSecond?a.bonus2/currentSecond*100:s.refBonusPercent;
+ const counts=[...new Set(options.counts??[a.bonusCount])],count2=options.secondCount??(currentSecond?a.bonusCount2:s.refBonusCount);
+ const mainExtension=options.mainExtension??0,secondYears=options.secondYears??(a.workYears2||p.refYears),secondExtension=options.secondExtension??0;
+ const assetBudget=options.assetBudget??0,assetStep=options.assetStep??100,savingYears=options.savingYears??30,expense=options.monthlyExpense??null,extra=options.dualExpense??0;
+ const limit=options.candidateLimit??12000;
+ if(!['historical','policy'].includes(mode)||!['free','none','fixed'].includes(secondMode)||!ok(minGross,0,10000)||!ok(maxGross,minGross,10000)||!ok(grossStep,1,1000)||!ok(splitStep,1,1000)||!ok(mainMin,0,10000)||!ok(secondMin,0,10000)||!ok(secondMax,secondMin,10000)||!ok(lo,0,100)||!ok(hi,lo,100)||!ok(lo2,0,100)||!ok(hi2,lo2,100)||!ok(ratioStep,1,100)||!counts.length||!counts.every(n=>Number.isInteger(n)&&ok(n,0,3))||!Number.isInteger(count2)||!ok(count2,0,3)||![mainExtension,secondYears,secondExtension,savingYears].every(n=>Number.isInteger(n)&&ok(n,0,80))||a.workYears+mainExtension>80||secondYears+secondExtension>80||!ok(assetBudget,0,10000)||!ok(assetStep,1,10000)||expense!==null&&!ok(expense,0,10000)||!ok(extra,0,10000)||!Number.isInteger(limit)||!ok(limit,1,12000)||typeof netAt!=='function')throw Error('联合优化参数无效，请检查范围、参保年数与搜索步长');
+ function grid(low,high,step,anchors=[]){
+  if(low>high)return [];
+  const set=new Set([low,high]);for(let i=0;i<=Math.floor((high-low)/step+eps);i++)set.add(Math.min(high,low+i*step));
+  for(const v of anchors)if(v>=low&&v<=high)set.add(v);
+  return [...set].sort((a,b)=>a-b).filter((v,i,arr)=>!i||v-arr[i-1]>eps);
+ }
+ const incomes=grid(minGross,maxGross,grossStep,[r.gross,floor,r.combined]),assets=grid(0,assetBudget,assetStep),ys1=grid(a.workYears,a.workYears+mainExtension,1),ys2=grid(secondYears,secondYears+secondExtension,1,[a.workYears2]);
+ const ratios1=grid(lo,hi,ratioStep,[ratio1]),ratios2=grid(lo2,hi2,ratioStep,[ratio2,options.secondPercent??ratio2]);
+ const base=r.actual-(r.acc1+r.acc2)*p.rate,factor=s.assetYears*(1+s.buffer/100);
+ // Construct candidate blocks and count their exact Cartesian size before evaluation.
+ const blocks=[];let count=0;
+ for(const gross of incomes){
+  let low=secondMin,high=Math.min(secondMax,gross-mainMin);
+  if(!has2||secondMode==='none'){low=Math.max(low,0);high=Math.min(high,0)}
+  if(secondMode==='fixed'){low=Math.max(low,currentSecond);high=Math.min(high,currentSecond)}
+  for(const second of grid(low,high,splitStep,[currentSecond,gross/2,0])){
+   const main=gross-second;
+   const mixes1=main>eps?counts.flatMap(n=>ratios1.filter(r=>n>0||r===0).map(r=>[r,n])):[[0,a.bonusCount]];
+   const mixes2=second>eps?ratios2.filter(r=>count2>0||r===0).map(r=>[r,count2]):[[0,a.bonusCount2]];
+   const y1=main>eps?ys1:[0],y2=second>eps?ys2:[0];
+   const size=mixes1.length*mixes2.length*y1.length*y2.length*assets.length;
+   count+=size;if(count>limit)throw Error('联合候选超过 '+limit+' 个；缩小范围或增大步长后重试（未截断搜索）');
+   if(size)blocks.push({gross,main,second,mixes1,mixes2,y1,y2});
+  }
+ }
+ const cache=new Map(),netCache=new Map();
+ function acc(salary,bonus,n,y,start){
+  const key=JSON.stringify([salary,bonus,n,y,start]);if(!cache.has(key))cache.set(key,E.accumulated(salary,bonus,n,y,p,a.capMode,start,snapshot));return cache.get(key);
+ }
+ function measure(gross,main,second,r1,n1,r2,n2,y1,y2,addedAssets,actual=false){
+  const bonus=actual?a.bonus:main*r1/100,bonus2=actual?a.bonus2:second*r2/100;
+  const personal={...a,salary:main-bonus,bonus,bonusCount:n1,workYears:y1,salary2:second-bonus2,bonus2,bonusCount2:n2,workYears2:y2};
+  const annual=base+p.rate*(acc(personal.salary,bonus,n1,y1,a.startMonth)+(has2?acc(personal.salary2,bonus2,n2,y2,a.startMonth2):0));
+  const gap=Math.max(0,target-annual),asset=gap*factor,remaining=Math.max(0,asset-s.assets-addedAssets),saving=savingYears?remaining/savingYears:remaining<=eps?0:null;
+  const key=JSON.stringify([personal.salary,bonus,n1,personal.salary2,bonus2,n2]);if(!netCache.has(key)){const v=netAt(personal);netCache.set(key,typeof v==='number'&&Number.isFinite(v)&&v>=0?v:null)}
+  const net=netCache.get(key),extraCost=main>0&&second>0?extra*12:0,afterSaving=net===null||saving===null?null:net-extraCost-saving;
+  const surplus=afterSaving===null||expense===null?null:afterSaving-expense*12;
+  const incomeMet=gross+eps>=floor;
+  const status=!incomeMet?'below_income_floor':saving===null?'zero_saving_term':net===null?'tax_unknown':afterSaving<-eps?'cash_short':expense===null?'conditional':surplus>=-eps?'feasible':'cash_short';
+  return {gross,main,second,personal,ratio1:r1,ratio2:r2,addedAssets,assets:s.assets+addedAssets,monthlyPension:annual/12,monthlyGap:gap/12,asset,remaining,saving,net,extraCost,afterSaving,surplus,status};
+ }
+ const actual=measure(r.gross,currentMain,currentSecond,currentMain?a.bonus/currentMain*100:0,a.bonusCount,currentSecond?a.bonus2/currentSecond*100:0,a.bonusCount2,a.workYears,a.workYears2,0,true);
+ const frontier=[],countsByStatus={},best={lowestIncome:null,leastSecond:null,leastAssets:null,leastSaving:null,highestCash:null,highestPension:null,leastMainYears:null,leastSecondYears:null};
+ // Minimize gross, secondary income, extra capital, both contribution durations,
+ // and required annual saving; maximize annual disposable cash after saving.
+ // Pension excess is intentionally not a separate objective after coverage.
+ const vector=z=>[z.gross,z.second,z.addedAssets,z.personal.workYears,z.personal.workYears2,z.saving,-z.afterSaving];
+ function relation(x,y){let better=false;for(let i=0;i<x.length;i++){if(x[i]>y[i]+eps)return false;if(x[i]<y[i]-eps)better=true}return better?'dominates':'equal'}
+ function insert(z){
+  const v=vector(z);
+  for(const e of frontier)if(relation(e.v,v))return;
+  for(let i=frontier.length-1;i>=0;i--)if(relation(v,frontier[i].v)==='dominates')frontier.splice(i,1);
+  frontier.push({v,z});
+ }
+ let bestUnknown=null,bestPensionAny=null;
+ for(const b of blocks)for(const [r1,n1] of b.mixes1)for(const [r2,n2] of b.mixes2)for(const y1 of b.y1)for(const y2 of b.y2)for(const added of assets){
+  const z=measure(b.gross,b.main,b.second,r1,n1,r2,n2,y1,y2,added);
+  countsByStatus[z.status]=(countsByStatus[z.status]||0)+1;
+  if(!bestPensionAny||z.monthlyPension>bestPensionAny.monthlyPension+eps)bestPensionAny=z;
+  if(z.status==='tax_unknown'&&(!bestUnknown||z.remaining<bestUnknown.remaining-eps))bestUnknown=z;
+  if(z.status!=='feasible'&&z.status!=='conditional')continue;
+  insert(z);
+ }
+ const result=frontier.map(x=>x.z).sort((a,b)=>a.gross-b.gross||a.second-b.second||a.addedAssets-b.addedAssets||a.personal.workYears-b.personal.workYears||a.personal.workYears2-b.personal.workYears2||a.saving-b.saving||b.afterSaving-a.afterSaving);
+ const fields={lowestIncome:z=>z.gross,leastSecond:z=>z.second,leastAssets:z=>z.addedAssets,leastSaving:z=>z.saving,highestCash:z=>-z.afterSaving,highestPension:z=>-z.monthlyPension,leastMainYears:z=>z.personal.workYears,leastSecondYears:z=>z.personal.workYears2};
+ for(const z of result)for(const [key,fn] of Object.entries(fields))if(!best[key]||fn(z)<fn(best[key])-eps)best[key]=z;
+ // Highest pension over admitted candidates, including those dominated on cost/coverage,
+ // is intentionally not claimed: best.highestPension is only a frontier representative.
+ return {actual,frontier:result,best,bestUnknown,bestPensionAny,count,countsByStatus,target:target/12,incomeFloor:floor,savingYears,expense,extra,assetBudget,limit,conditional:expense===null,objectives:['gross','second','addedAssets','workYears','workYears2','saving','negativeAfterSaving'],sampled:true};
+}
+
+return {optimizeSalary,optimizeAllocation,substitutionAnalysis,optimizeJoint};
 });

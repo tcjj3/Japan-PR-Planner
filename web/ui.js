@@ -99,6 +99,7 @@ for(const id of ['reach-target','reach-years','reach-ratio','reach-count'])$(id)
 
 const savingsIds=['save-target','save-years','save-expense','save-taxmode','save-netratio','save-mainage','save-spouseage','save-dependent'];
 function renderSavings(){
+ invalidateJoint();
  setIncomeQuick('savings','年金＋储蓄覆盖线',null,'待计算');
  try{
  const a=state.personal,s=state.scenario,mode=$('save-taxmode').value,t=JPPR_TAX_DATA.tax;
@@ -149,7 +150,8 @@ function renderSavings(){
  };
  renderAllocation(opts,householdNet);
  renderEfficiency(opts,householdNet);
- }catch(e){$('save-error').textContent=e.message;$('save-output').hidden=true;clearOptimizer('第07区参数无效：'+e.message);clearAllocation('第07区参数无效：'+e.message);clearEfficiency('第07区参数无效：'+e.message)}
+ jointContext={opts,netAt:householdNet};syncJointDefaults();
+ }catch(e){$('save-error').textContent=e.message;$('save-output').hidden=true;clearOptimizer('第07区参数无效：'+e.message);clearAllocation('第07区参数无效：'+e.message);clearEfficiency('第07区参数无效：'+e.message);jointContext=null;invalidateJoint('第07区参数无效：'+e.message)}
 }
 
 const optimizerIds=['opt-min','opt-max','opt-counts'];
@@ -260,6 +262,58 @@ function renderEfficiency(baseOptions,netAt){
 }
 for(const id of efficiencyIds)$(id).addEventListener('input',renderSavings);
 
+
+const jointIds=['joint-min','joint-max','joint-step','joint-split-step','joint-ratio-step','joint-ratio2-min','joint-ratio2-max','joint-main-years','joint-second-years','joint-assets','joint-asset-step'];
+let jointContext=null,jointResult=null,jointShown=[];
+function invalidateJoint(message='参数已更新，请运行联合求解'){
+ jointContext=null;jointResult=null;jointShown=[];$('joint-output').hidden=true;$('joint-error').textContent='';$('joint-status').textContent=message;$('joint-export').disabled=true;
+}
+function syncJointDefaults(){
+ if(!jointContext)return;
+ const r=calc(state,SNAP),floor=jointContext.opts.target==='historical'?r.inc:r.referenceGross;
+ $('joint-min').placeholder=fmt(floor,4);$('joint-max').placeholder=fmt(Math.max(r.gross,floor+300),4);
+}
+function runJoint(){
+ try{
+  if(!jointContext)throw Error('请先修正上方参数');
+  const d=validate(read());
+  // Do not run on stale invalid form input or silently apply uncommitted changes.
+  if(JSON.stringify(d)!==JSON.stringify(state))throw Error('上方输入尚未有效提交，请先修正');
+  const number=(id,optional=false)=>{const v=$(id).value;if(v===''){if(optional)return undefined;throw Error('请填写联合优化参数')}return Number(v)};
+  const opts={...jointContext.opts,minGross:number('joint-min',true),maxGross:number('joint-max',true),grossStep:number('joint-step'),splitStep:number('joint-split-step'),ratioStep:number('joint-ratio-step'),minSecondPercent:number('joint-ratio2-min'),maxSecondPercent:number('joint-ratio2-max'),mainExtension:number('joint-main-years'),secondExtension:number('joint-second-years'),assetBudget:number('joint-assets'),assetStep:number('joint-asset-step'),minMain:number('alloc-main-min'),minSecond:number('alloc-second-min'),maxSecond:number('alloc-second-max',true),secondMode:$('alloc-mode').value,secondYears:number('alloc-years',true),secondPercent:number('alloc-ratio',true),secondCount:number('alloc-count',true),dualExpense:number('alloc-extra'),minPercent:number('opt-min'),maxPercent:number('opt-max'),counts:$('opt-counts').value==='locked'?[state.personal.bonusCount]:[0,1,2,3]};
+  const x=JPPROptimizer.optimizeJoint(state,SNAP,opts,jointContext.netAt);jointResult=x;jointShown=[];
+  const m=v=>v===null?'—':money(v),yen=v=>v===null?'—':fmt(v*10000,0)+' 円';
+  const status={feasible:'现金流可行',conditional:'待填写生活费',tax_unknown:'税后未知',below_income_floor:'低于收入参考线',zero_saving_term:'零积累期且有缺口',cash_short:'现金流不足'};
+  $('joint-status').textContent='搜索 '+x.count+' 个候选；前沿 '+x.frontier.length+' 个。'+(x.conditional?'未填写生活费：仅为有条件候选，不判定现金流可行。':'仅纳入已满足生活费与储蓄的候选。');
+  $('joint-counts').textContent=Object.entries(x.countsByStatus).map(([k,v])=>(status[k]||k)+' '+v).join('；')||'无候选';
+  const body=$('joint-rows');body.replaceChildren();
+  function row(label,z,apply=false){
+   const tr=document.createElement('tr');const values=z?[label,m(z.gross),m(z.main),m(z.second),fmt(z.ratio1,2)+'% / '+z.personal.bonusCount,fmt(z.ratio2,2)+'% / '+z.personal.bonusCount2,z.personal.workYears+' / '+z.personal.workYears2,m(z.addedAssets),yen(z.monthlyPension),yen(z.monthlyGap),m(z.remaining),z.saving===null?'—':yen(z.saving/12),m(z.net),m(z.afterSaving),m(z.surplus),status[z.status]]:[label,...Array(15).fill('—')];
+   for(const v of values){const td=document.createElement('td');td.textContent=v;tr.append(td)}
+   const td=document.createElement('td');if(z&&apply){const i=jointShown.push(z)-1,b=document.createElement('button');b.type='button';b.textContent='应用模拟';b.dataset.jointApply=String(i);b.onclick=()=>applyJoint(i);td.append(b)}tr.append(td);body.append(tr);
+  }
+  row('当前实际结构（对照）',x.actual);
+  for(const [label,key] of [['最低家庭年收入','lowestIncome'],['最低副收入','leastSecond'],['最少额外资产','leastAssets'],['最低必要储蓄','leastSaving'],['最高扣储蓄后现金','highestCash'],['前沿内最高年金','highestPension'],['最短主参保','leastMainYears'],['最短副参保','leastSecondYears']])row(label,x.best[key],true);
+  if(x.bestUnknown)row('税后未知示例（不纳入前沿）',x.bestUnknown);
+  if(x.bestPensionAny)row('全候选最高年金（不保证可行）',x.bestPensionAny);
+  const sampled=x.frontier.length<=20?x.frontier:Array.from({length:20},(_,i)=>x.frontier[Math.round(i*(x.frontier.length-1)/19)]);
+  for(const [i,z] of sampled.entries())row('前沿候选 '+(i+1),z,true);
+  $('joint-error').textContent='';$('joint-output').hidden=false;$('joint-export').disabled=false;
+ }catch(e){jointResult=null;jointShown=[];$('joint-output').hidden=true;$('joint-export').disabled=true;$('joint-error').textContent=e.message}
+}
+function applyJoint(i){
+ try{
+  const z=jointShown[i];if(!jointResult||!z)throw Error('候选已失效，请重新求解');
+  if(z.addedAssets>0&&!confirm('将额外 '+money(z.addedAssets)+' 作为模拟中已可用资产，确认应用？这不是未来储蓄。'))return;
+  const d=read();Object.assign(d.personal,z.personal);d.scenario.assets=z.assets;
+  state=validate(setDerived(d));incomeMode='total';if(z.second>0)$('save-dependent').value='no';
+  fill();persist();$('joint-status').textContent='已应用联合候选：家庭收入 '+money(z.gross)+'，已有可用资产 '+money(z.assets)+'。双职工额外费用仍为分析参数，重新求解可查看新前沿。';
+ }catch(e){$('joint-error').textContent=e.message}
+}
+for(const id of jointIds)$(id).addEventListener('input',()=>{const c=jointContext;invalidateJoint('联合约束已修改，请运行求解');jointContext=c;syncJointDefaults()});
+$('joint-run').onclick=runJoint;
+$('joint-export').onclick=()=>{if(!jointResult)return;const blob=new Blob([JSON.stringify({schemaVersion:1,snapshot:SNAP.snapshotId,parameters:state,result:jointResult},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jppr-joint-frontier.local.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+
 for(const id of savingsIds)$(id).addEventListener('input',renderSavings);
 
-$('target-mode').onchange=()=>{const old=targetMode;try{targetMode=$('target-mode').value;state=validate(setDerived(clone(state)));fill();persist()}catch(e){targetMode=old;$('target-mode').value=old;$('error').textContent=e.message}};$('reset').onclick=()=>{targetMode='auto';spouseDraft=null;incomeMode='total';for(const id of ['reach-years','reach-ratio','reach-count'])$(id).value='';$('reach-target').value='historical';$('opt-min').value='0';$('opt-max').value='60';$('opt-counts').value='locked';$('opt-applied').textContent='';$('alloc-applied').textContent='';for(const [id,v] of Object.entries({'eff-raise':'100','eff-second':'100','eff-years':'1','eff-deposit':'100','eff-target':'100'}))$(id).value=v;for(const [id,v] of Object.entries({'alloc-mode':'free','alloc-main-min':'0','alloc-second-min':'0','alloc-second-max':'','alloc-years':'','alloc-ratio':'','alloc-count':'','alloc-extra':'0'}))$(id).value=v;for(const [id,v] of Object.entries({'save-target':'historical','save-years':'30','save-expense':'','save-taxmode':'tax','save-netratio':'75','save-mainage':'34','save-spouseage':'30','save-dependent':'yes'}))$(id).value=v;state=validate(setDerived(clone(DEFAULT)));fill();persist()};$('save').onclick=()=>{let payload=exportScenario(state,SNAP);let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='jp-pr-planner-scenario.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{try{let f=$('file').files[0];if(!f)return;if(f.size>1e6)throw Error('文件过大');let data=JSON.parse(await f.text());state=loadParameters(data,SNAP);targetMode='manual';spouseDraft=null;fill();persist()}catch(e){$('error').textContent='导入失败：'+e.message}finally{$('file').value=''}};state=validate(setDerived(state));fill();
+$('target-mode').onchange=()=>{const old=targetMode;try{targetMode=$('target-mode').value;state=validate(setDerived(clone(state)));fill();persist()}catch(e){targetMode=old;$('target-mode').value=old;$('error').textContent=e.message}};$('reset').onclick=()=>{targetMode='auto';spouseDraft=null;incomeMode='total';for(const id of ['reach-years','reach-ratio','reach-count'])$(id).value='';$('reach-target').value='historical';$('opt-min').value='0';$('opt-max').value='60';$('opt-counts').value='locked';$('opt-applied').textContent='';$('alloc-applied').textContent='';for(const [id,v] of Object.entries({'joint-min':'','joint-max':'','joint-step':'50','joint-split-step':'100','joint-ratio-step':'20','joint-ratio2-min':'0','joint-ratio2-max':'60','joint-main-years':'0','joint-second-years':'0','joint-assets':'0','joint-asset-step':'100'}))$(id).value=v;for(const [id,v] of Object.entries({'eff-raise':'100','eff-second':'100','eff-years':'1','eff-deposit':'100','eff-target':'100'}))$(id).value=v;for(const [id,v] of Object.entries({'alloc-mode':'free','alloc-main-min':'0','alloc-second-min':'0','alloc-second-max':'','alloc-years':'','alloc-ratio':'','alloc-count':'','alloc-extra':'0'}))$(id).value=v;for(const [id,v] of Object.entries({'save-target':'historical','save-years':'30','save-expense':'','save-taxmode':'tax','save-netratio':'75','save-mainage':'34','save-spouseage':'30','save-dependent':'yes'}))$(id).value=v;state=validate(setDerived(clone(DEFAULT)));fill();persist()};$('save').onclick=()=>{let payload=exportScenario(state,SNAP);let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='jp-pr-planner-scenario.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{try{let f=$('file').files[0];if(!f)return;if(f.size>1e6)throw Error('文件过大');let data=JSON.parse(await f.text());state=loadParameters(data,SNAP);targetMode='manual';spouseDraft=null;fill();persist()}catch(e){$('error').textContent='导入失败：'+e.message}finally{$('file').value=''}};state=validate(setDerived(state));fill();

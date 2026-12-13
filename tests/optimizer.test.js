@@ -67,3 +67,20 @@ test('substitution allocation and salary candidates reproduce engine with fixed 
  for(const key of ['mix','allocation','second','years']){const z=x.rows.find(v=>v.key===key),q=JSON.parse(JSON.stringify(d));Object.assign(q.personal,z.personal);near(E.calc(q,S).actual/12,z.monthlyPension)}
  near(x.rows.find(z=>z.key==='second').extraCost,36);near(x.inverse.savingAlternative,100/15);
 });
+
+test('joint search varies income mix assets and years together, keeps exact sampled frontier',()=>{
+ const d=E.defaults(S),before=JSON.stringify(d);
+ const opts={minGross:900,maxGross:1000,grossStep:100,splitStep:100,minMain:700,maxSecond:200,minPercent:0,maxPercent:40,minSecondPercent:0,maxSecondPercent:40,ratioStep:20,mainExtension:1,secondYears:20,assetBudget:100,assetStep:100,monthlyExpense:40};
+ const net=x=>.75*(x.salary+x.bonus+x.salary2+x.bonus2);
+ const x=O.optimizeJoint(d,S,opts,net);assert.ok(x.count>100);assert.ok(x.frontier.length>0);assert.equal(x.count,Object.values(x.countsByStatus).reduce((a,b)=>a+b,0));
+ const vec=z=>[z.gross,z.second,z.addedAssets,z.personal.workYears,z.personal.workYears2,z.saving,-z.afterSaving];
+ for(const z of x.frontier){assert.equal(z.status,'feasible');assert.ok(z.main>=700-1e-8&&z.second<=200+1e-8);near(z.gross,z.main+z.second);assert.ok(z.addedAssets<=100);const q=JSON.parse(before);Object.assign(q.personal,z.personal);q.scenario.assets=z.assets;near(E.calc(q,S).actual/12,z.monthlyPension);for(const w of x.frontier){if(w===z)continue;const a=vec(w),b=vec(z);assert.ok(!a.every((v,i)=>v<=b[i]+1e-8)||!a.some((v,i)=>v<b[i]-1e-8))}}
+ assert.equal(JSON.stringify(d),before);
+});
+test('joint conditional, tax unknown, locked second and search budget',()=>{
+ const d=E.defaults(S),opts={minGross:958.7,maxGross:958.7,secondMode:'none',minPercent:0,maxPercent:40,ratioStep:10};
+ const x=O.optimizeJoint(d,S,opts,()=>750);assert.ok(x.frontier.length);assert.ok(x.frontier.every(z=>z.status==='conditional'&&z.second===0));assert.ok(x.bestPensionAny.monthlyGap*10000<1);
+ const u=O.optimizeJoint(d,S,opts,()=>null);assert.equal(u.frontier.length,0);assert.ok(u.bestUnknown);assert.equal(u.countsByStatus.tax_unknown,u.count);
+ assert.throws(()=>O.optimizeJoint(d,S,{...opts,candidateLimit:1}),/超过/);
+ const y=O.optimizeJoint(d,S,{...opts,monthlyExpense:1000},()=>750);assert.equal(y.frontier.length,0);assert.equal(y.countsByStatus.cash_short,y.count);
+});
