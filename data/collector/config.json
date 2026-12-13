@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "maxBytes": 8388608,
+  "timeoutMs": 20000,
+  "maxRedirects": 3,
+  "sources": [
+    {
+      "id": "isa-guideline",
+      "url": "https://www.moj.go.jp/isa/10_00279.html",
+      "allowedHosts": [
+        "www.moj.go.jp"
+      ],
+      "factIds": [
+        "reference-years",
+        "policy-factor",
+        "asset-age"
+      ]
+    },
+    {
+      "id": "moj-effective",
+      "url": "https://www.moj.go.jp/hisho/kouhou/hisho08_00905.html",
+      "allowedHosts": [
+        "www.moj.go.jp"
+      ],
+      "factIds": [
+        "income-date",
+        "full-date"
+      ]
+    },
+    {
+      "id": "jps-basic",
+      "url": "https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20150401-02.html",
+      "allowedHosts": [
+        "www.nenkin.go.jp"
+      ],
+      "factIds": [
+        "basic-full",
+        "full-years"
+      ]
+    },
+    {
+      "id": "jps-standard",
+      "url": "https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html",
+      "allowedHosts": [
+        "www.nenkin.go.jp"
+      ],
+      "factIds": [
+        "target"
+      ]
+    },
+    {
+      "id": "jps-rate",
+      "url": "https://www.nenkin.go.jp/service/yougo/hagyo/hoshuhirei.html",
+      "allowedHosts": [
+        "www.nenkin.go.jp"
+      ],
+      "factIds": [
+        "rate"
+      ]
+    },
+    {
+      "id": "mhlw-cap",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147284_00024.html",
+      "allowedHosts": [
+        "www.mhlw.go.jp"
+      ],
+      "factIds": [
+        "current-cap",
+        "cap-schedule"
+      ]
+    },
+    {
+      "id": "jps-bonus",
+      "url": "https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20141203.html",
+      "allowedHosts": [
+        "www.nenkin.go.jp"
+      ],
+      "factIds": [
+        "bonus-cap"
+      ]
+    },
+    {
+      "id": "estat-2025-36",
+      "url": "https://www.e-stat.go.jp/stat-search/files?cycle=7&layout=datalist&page=1&tclass1=000001244380&tclass2val=0&toukei=00450061&tstat=000001244376",
+      "allowedHosts": [
+        "www.e-stat.go.jp"
+      ],
+      "factIds": [
+        "household-statistics"
+      ]
+    },
+    {
+      "id": "jps-grade",
+      "url": "https://www.nenkin.go.jp/section/faq/kounen/hyoujunhoushu/20140602-02.html",
+      "allowedHosts": [
+        "www.nenkin.go.jp"
+      ],
+      "factIds": [
+        "grade-table"
+      ]
+    },
+    {
+      "id": "jps-revaluation",
+      "url": "https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/nenkingaku/20150401-01.html",
+      "allowedHosts": [
+        "www.nenkin.go.jp"
+      ],
+      "factIds": [
+        "revaluation"
+      ]
+    }
+  ]
+}

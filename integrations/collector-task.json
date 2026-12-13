@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "japan-pr-policy-collect",
+  "repository": "tcjj3/Japan-PR-Planner",
+  "entrypoint": [
+    "node",
+    "scripts/collect.js",
+    "--out",
+    "collector-output"
+  ],
+  "runtime": "Node.js >=20",
+  "network": {
+    "required": true,
+    "protocol": "HTTPS",
+    "hosts": [
+      "www.moj.go.jp",
+      "www.nenkin.go.jp",
+      "www.mhlw.go.jp",
+      "www.e-stat.go.jp"
+    ]
+  },
+  "persistentState": "collector-output/state.json",
+  "artifacts": [
+    "collector-output/latest-report.json",
+    "collector-output/runs/"
+  ],
+  "exitCodes": {
+    "0": "all sources collected",
+    "1": "runtime or state failure",
+    "2": "partial or zero coverage; report saved"
+  },
+  "writesToGit": false,
+  "publication": "manual review only",
+  "note": "Portable invocation contract, not a native OER or Execution Fabric task registration."
+}

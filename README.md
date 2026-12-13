@@ -1,4 +1,4 @@
-# Japan PR Planner v0.4.0
+# Japan PR Planner v0.5.0
 
 日本永住经济资格测算工具。将历史规划模型、政策参照情景、个人年金情景分离。单位统一为万日元（JPY × 10,000）。不是入管审查或获批预测工具。
 
@@ -39,7 +39,7 @@ node scripts/cli.js --snapshot data/2026-12-13.json
 
 2026 年 10 月 1 日收入新标准开始适用，完整指南 2027 年 4 月 1 日运行。资产补足的官方基准随年龄变化，当前仅显示自定义压力测试，不判定官方金额。家庭平均所得表及 500 万经验值沿用历史模型，原始统计年份和适用统计口径未核实。标准报酬仍是封顶近似，未建模完整等阶、再评价率、实际缴费记录及年龄资格。时间表预测在最后已公布上限后保持不变。默认日期、年龄、资产和收入仅为示例，并非个人资料。
 
-个人 JSON 请不要提交到公开仓库。网页不上传输入。自动采集、HSP 与税后计算尚未实现；案例数据库已建，尚无真实样本。
+个人 JSON 请不要提交到公开仓库。网页不上传输入。已实现来源监控与候选报告；HSP及税后计算尚未实现，案例库尚无真实样本。
 
 ## v0.3 政策快照管理
 
@@ -48,3 +48,7 @@ node scripts/cli.js --snapshot data/2026-12-13.json
 ## v0.4 证据与案例
 
 打开 [evidence.html](evidence.html) 查看参数证据及官方来源。运行 `npm run evidence -- audit` 或 `npm run evidence -- cohort hsp80 2 income_only 2026-12-13`。详细口径见 [docs/EVIDENCE.md](docs/EVIDENCE.md)。原始统计值和计算引擎保持不变。
+
+## v0.5 自动监控
+
+`npm run collect` 获取官方来源、生成原文哈希及待审核候选；GitHub Actions每日运行，不自动发布正式政策快照。参见 [docs/COLLECTOR.md](docs/COLLECTOR.md) 和 [执行合同](integrations/collector-task.json)。
