@@ -1,0 +1,42 @@
+{
+  "id": "ec23eea71021b1ce8bd1725424960e12fad4d4951c2a2bb98511a1dd1c64579c",
+  "schemaVersion": 1,
+  "project": "Japan-PR-Planner",
+  "sourceCommit": "eb2bd6dab99213b144743162871c71ae92b0d362",
+  "asOf": "2026-12-13",
+  "designDigest": "42f2e71003ebb30734cf0f49f83f6dd23ca25dd05c949672a83c72d5e0cf971d",
+  "retention": "validation",
+  "publication": "not_applied",
+  "files": [
+    {
+      "name": "design-receipt.json",
+      "sha256": "66a9e19d6953eefe17b7c4068f090b694d34ed20c37465cdd4427c4286aca8f4",
+      "bytes": 159871
+    },
+    {
+      "name": "income-series.json",
+      "sha256": "2f4934e6cf320192c84acf323e8f16a8f66d0ab5fa97b9152fa1598940abb07b",
+      "bytes": 14347
+    },
+    {
+      "name": "batch-design.json",
+      "sha256": "65ef58bff4712535225c205b0acde7f252d8ecc2d18ab626c3d7a0ad7e084af2",
+      "bytes": 1743
+    },
+    {
+      "name": "review-ledger.json",
+      "sha256": "43355a76a4226ef606c9d5c9c30f3096f32b023178bb4014dd21d07313a63423",
+      "bytes": 160
+    },
+    {
+      "name": "research-tasks.json",
+      "sha256": "06cc7444a4c80d8456a3b454f15e5b916acc2e07100fd62a4af93c97a1a6d41d",
+      "bytes": 1044
+    },
+    {
+      "name": "dispatch-plan.json",
+      "sha256": "a76affdd28a61b82ebb0ec7774f51384849029eabfce33631fd033143881d802",
+      "bytes": 2908
+    }
+  ]
+}
