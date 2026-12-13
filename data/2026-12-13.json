@@ -1,0 +1,121 @@
+{
+  "snapshotId": "2026-12-13-baseline",
+  "schemaVersion": 2,
+  "asOf": "2026-12-13",
+  "unit": "JPY_10000",
+  "policy": {
+    "rate": 0.005481,
+    "fullYears": 40,
+    "refYears": 30,
+    "base": 84.73,
+    "target": 23.7279,
+    "cap": 65,
+    "bonusCap": 150,
+    "statsYear": "历史快照（年份未核实）"
+  },
+  "statistics": {
+    "h1": 318.3,
+    "h2": 544.8,
+    "h3": 784.5,
+    "h4": 910.1,
+    "h5": 1006.2,
+    "h6": 1029.4
+  },
+  "scenario": {
+    "household": 2,
+    "baseCount": 2,
+    "singleLine": 500,
+    "policyFactor": 1.01,
+    "assetYears": 30,
+    "buffer": 20,
+    "refBonusPercent": 13.3333333333333,
+    "refBonusCount": 2,
+    "applicationDate": "2028-01-01",
+    "age": 34,
+    "assets": 0
+  },
+  "personal": {
+    "adultCount": 2,
+    "salary": 780,
+    "bonus": 120,
+    "bonusCount": 2,
+    "workYears": 30,
+    "baseYears": 30,
+    "salary2": 0,
+    "bonus2": 0,
+    "bonusCount2": 2,
+    "workYears2": 0,
+    "baseYears2": 30,
+    "capMode": 0,
+    "startMonth": "2028-01",
+    "startMonth2": "2028-01"
+  },
+  "rules": {
+    "incomeEffective": "2026-10-01",
+    "fullGuidelineEffective": "2027-04-01",
+    "capSchedule": [
+      {
+        "from": "2026-01",
+        "cap": 65
+      },
+      {
+        "from": "2027-09",
+        "cap": 68
+      },
+      {
+        "from": "2028-09",
+        "cap": 71
+      },
+      {
+        "from": "2029-09",
+        "cap": 75
+      }
+    ],
+    "assetAgeRule": "age-dependent; exact official amounts not encoded"
+  },
+  "provenance": {
+    "immigration": {
+      "status": "verified",
+      "url": "https://www.moj.go.jp/isa/10_00279.html",
+      "checked": "2026-12-13"
+    },
+    "effectiveDates": {
+      "status": "verified",
+      "url": "https://www.moj.go.jp/hisho/kouhou/hisho08_00905.html",
+      "checked": "2026-12-13"
+    },
+    "annualPension": {
+      "status": "verified",
+      "url": "https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html",
+      "checked": "2026-12-13"
+    },
+    "rate": {
+      "status": "verified",
+      "url": "https://www.nenkin.go.jp/service/yougo/hagyo/hoshuhirei.html",
+      "checked": "2026-12-13"
+    },
+    "capSchedule": {
+      "status": "verified",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147284_00024.html",
+      "checked": "2026-12-13"
+    },
+    "bonusCap": {
+      "status": "verified",
+      "url": "https://www.nenkin.go.jp/service/kounen/hokenryo/hoshu/20141203.html",
+      "checked": "2026-12-13"
+    },
+    "statistics": {
+      "status": "historical_unverified",
+      "url": "https://www.mhlw.go.jp/toukei/list/20-21.html",
+      "note": "Legacy values retained for reproducibility; year, original table and fit to Japanese-national households not verified."
+    },
+    "singleLine": {
+      "status": "planning_assumption",
+      "note": "Legacy 500万円 reference, not an official threshold."
+    },
+    "scenario": {
+      "status": "illustrative",
+      "note": "1.01 multiplier, 30-year asset horizon, 20% buffer, salary mix and dates are editable scenario assumptions."
+    }
+  }
+}

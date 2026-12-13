@@ -1,0 +1,1 @@
+{"name":"japan-pr-planner","version":"0.2.0","private":true,"description":"Versioned Japanese permanent residency income and pension planning model","scripts":{"build":"node scripts/build.js","test":"node --test tests/*.test.js","calc":"node scripts/cli.js"},"engines":{"node":">=20"}}
