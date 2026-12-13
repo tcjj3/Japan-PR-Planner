@@ -278,7 +278,7 @@ function runJoint(){
   if(!jointContext)throw Error('请先修正上方参数');
   const d=validate(read());
   // Do not run on stale invalid form input or silently apply uncommitted changes.
-  if(JSON.stringify(d)!==JSON.stringify(state))throw Error('上方输入尚未有效提交，请先修正');
+  if(Object.keys(FIELDS).some(g=>FIELDS[g].some(([k])=>d[g][k]!==state[g][k])))throw Error('上方输入尚未有效提交，请先修正');
   const number=(id,optional=false)=>{const v=$(id).value;if(v===''){if(optional)return undefined;throw Error('请填写联合优化参数')}return Number(v)};
   const opts={...jointContext.opts,minGross:number('joint-min',true),maxGross:number('joint-max',true),grossStep:number('joint-step'),splitStep:number('joint-split-step'),ratioStep:number('joint-ratio-step'),minSecondPercent:number('joint-ratio2-min'),maxSecondPercent:number('joint-ratio2-max'),mainExtension:number('joint-main-years'),secondExtension:number('joint-second-years'),assetBudget:number('joint-assets'),assetStep:number('joint-asset-step'),minMain:number('alloc-main-min'),minSecond:number('alloc-second-min'),maxSecond:number('alloc-second-max',true),secondMode:$('alloc-mode').value,secondYears:number('alloc-years',true),secondPercent:number('alloc-ratio',true),secondCount:number('alloc-count',true),dualExpense:number('alloc-extra'),minPercent:number('opt-min'),maxPercent:number('opt-max'),counts:$('opt-counts').value==='locked'?[state.personal.bonusCount]:[0,1,2,3]};
   const x=JPPROptimizer.optimizeJoint(state,SNAP,opts,jointContext.netAt);jointResult=x;jointShown=[];
@@ -305,7 +305,7 @@ function applyJoint(i){
  try{
   const z=jointShown[i];if(!jointResult||!z)throw Error('候选已失效，请重新求解');
   if(z.addedAssets>0&&!confirm('将额外 '+money(z.addedAssets)+' 作为模拟中已可用资产，确认应用？这不是未来储蓄。'))return;
-  const d=read();Object.assign(d.personal,z.personal);d.scenario.assets=z.assets;
+  const d=validate(read());if(Object.keys(FIELDS).some(g=>FIELDS[g].some(([k])=>d[g][k]!==state[g][k])))throw Error('上方输入尚未有效提交，请先修正');Object.assign(d.personal,z.personal);d.scenario.assets=z.assets;
   state=validate(setDerived(d));incomeMode='total';if(z.second>0)$('save-dependent').value='no';
   fill();persist();$('joint-status').textContent='已应用联合候选：家庭收入 '+money(z.gross)+'，已有可用资产 '+money(z.assets)+'。双职工额外费用仍为分析参数，重新求解可查看新前沿。';
  }catch(e){$('joint-error').textContent=e.message}

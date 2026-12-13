@@ -182,6 +182,19 @@ function optimizeJoint(d,snapshot,options={},netAt=()=>null){
  const incomes=grid(minGross,maxGross,grossStep,[r.gross,floor,r.combined]),assets=grid(0,assetBudget,assetStep),ys1=grid(a.workYears,a.workYears+mainExtension,1),ys2=grid(secondYears,secondYears+secondExtension,1,[a.workYears2]);
  const ratios1=grid(lo,hi,ratioStep,[ratio1]),ratios2=grid(lo2,hi2,ratioStep,[ratio2,options.secondPercent??ratio2]);
  const base=r.actual-(r.acc1+r.acc2)*p.rate,factor=s.assetYears*(1+s.buffer/100);
+ // Add exact rounded bonus at salary-cap transitions; a coarse ratio grid alone
+ // can miss an otherwise attainable pension because bonuses round per month.
+ function mixes(g,ratios,months,low,high){
+  if(g<=eps)return [[0,months[0]]];
+  return months.flatMap(n=>{
+   if(!n)return low===0?[[0,0]]:[];
+   const values=[...ratios],unit=n/10;
+   const caps=a.capMode?snapshot.rules.capSchedule.map(x=>x.cap):[p.cap];
+   for(const cap of caps){const bonus=Math.ceil(Math.max(0,g-cap*12)/unit-1e-8)*unit;values.push(bonus/g*100)}
+   values.push(n*p.bonusCap/g*100);
+   return values.filter(v=>v>=low-eps&&v<=high+eps&&v>=0&&v<=100).sort((a,b)=>a-b).filter((v,i,all)=>!i||v-all[i-1]>eps).map(v=>[v,n]);
+  });
+ }
  // Construct candidate blocks and count their exact Cartesian size before evaluation.
  const blocks=[];let count=0;
  for(const gross of incomes){
@@ -190,8 +203,8 @@ function optimizeJoint(d,snapshot,options={},netAt=()=>null){
   if(secondMode==='fixed'){low=Math.max(low,currentSecond);high=Math.min(high,currentSecond)}
   for(const second of grid(low,high,splitStep,[currentSecond,gross/2,0])){
    const main=gross-second;
-   const mixes1=main>eps?counts.flatMap(n=>ratios1.filter(r=>n>0||r===0).map(r=>[r,n])):[[0,a.bonusCount]];
-   const mixes2=second>eps?ratios2.filter(r=>count2>0||r===0).map(r=>[r,count2]):[[0,a.bonusCount2]];
+   const mixes1=main>eps?mixes(main,ratios1,counts,lo,hi):[[0,a.bonusCount]];
+   const mixes2=second>eps?mixes(second,ratios2,[count2],lo2,hi2):[[0,a.bonusCount2]];
    const y1=main>eps?ys1:[0],y2=second>eps?ys2:[0];
    const size=mixes1.length*mixes2.length*y1.length*y2.length*assets.length;
    count+=size;if(count>limit)throw Error('联合候选超过 '+limit+' 个；缩小范围或增大步长后重试（未截断搜索）');
