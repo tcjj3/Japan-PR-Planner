@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-13",
+  "batches": [
+    {
+      "id": "daily-49094389978",
+      "runId": 49094389978,
+      "artifactId": 16667946996,
+      "observedAt": "2026-12-13T09:45:22.056Z",
+      "archiveSha256": "53bbbd65369bd202be102d3ceb60604ba84621f068e4abf0bbac1d2e0291433a",
+      "reportSha256": "30c239c765bc6033fecbdffd57a7d1213295810c3f3dfc6c57f4ebde5308bc63",
+      "stateSha256": "1c7ec644504841f51045f2d815e5456522898036abf7ba05d57b85d7cdbf368b"
+    }
+  ],
+  "reviews": [
+    {
+      "sequence": 1,
+      "batchId": "daily-49094389978",
+      "candidateId": "269b61e1b944e72767f3c3cef90b59f39332ef9701d7952724168240060d87c4",
+      "publishedAt": "2025-12-18T08:00:00.000Z",
+      "reviewedOn": "2026-12-13",
+      "stage": "metadata_triage",
+      "decision": "exclude_current_regime",
+      "reason": "pre_income_effective_publication",
+      "note": "日本语能力要求政策报道",
+      "caseIds": [],
+      "supersedes": null
+    },
+    {
+      "sequence": 2,
+      "batchId": "daily-49094389978",
+      "candidateId": "d2028387885f3fd70a9545a65740d1f7b307f4108824ce9fd30b9bf1b2eb59ba",
+      "publishedAt": "2025-12-04T08:00:00.000Z",
+      "reviewedOn": "2026-12-13",
+      "stage": "metadata_triage",
+      "decision": "exclude_current_regime",
+      "reason": "pre_income_effective_publication",
+      "note": "永住要件严格化政策报道",
+      "caseIds": [],
+      "supersedes": null
+    },
+    {
+      "sequence": 3,
+      "batchId": "daily-49094389978",
+      "candidateId": "fd657cc024cb935d77032e174d1dd0c750356f6b0c53fcb5d5f67cf535a29a17",
+      "publishedAt": "2024-11-03T13:37:12.000Z",
+      "reviewedOn": "2026-12-13",
+      "stage": "metadata_triage",
+      "decision": "exclude_current_regime",
+      "reason": "pre_income_effective_publication",
+      "note": "永住取消与纳税政策报道",
+      "caseIds": [],
+      "supersedes": null
+    },
+    {
+      "sequence": 4,
+      "batchId": "daily-49094389978",
+      "candidateId": "0193b776dd42b4adc594d6985f874c7ab149f7942e751d1c00adffa9fe1c5b96",
+      "publishedAt": "2026-08-17T07:00:00.000Z",
+      "reviewedOn": "2026-12-13",
+      "stage": "metadata_triage",
+      "decision": "exclude_current_regime",
+      "reason": "pre_income_effective_publication",
+      "note": "实务家提交公众意见",
+      "caseIds": [],
+      "supersedes": null
+    },
+    {
+      "sequence": 5,
+      "batchId": "daily-49094389978",
+      "candidateId": "7fca304da330d97049f1551b1da61758c320c8fb09afbc8b8b193ee5a6b53673",
+      "publishedAt": "2026-07-25T07:00:00.000Z",
+      "reviewedOn": "2026-12-13",
+      "stage": "metadata_triage",
+      "decision": "exclude_current_regime",
+      "reason": "pre_income_effective_publication",
+      "note": "新收入规则政策报道",
+      "caseIds": [],
+      "supersedes": null
+    }
+  ],
+  "note": "RSS metadata triage only; no source text review or official case admission. Earlier publications remain available for historical research."
+}

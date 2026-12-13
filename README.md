@@ -92,3 +92,7 @@ node scripts/cli.js --snapshot data/2026-12-13.json
 ### 多维经济可行域
 
 `npm run feasible -- scenario` 或 `npm run feasible -- grid`；[模型说明](docs/research/FEASIBLE.md)。
+
+### 审核历史
+
+`npm run review:cases` 检查真实发现批次与审核事件；[审核说明](docs/research/REVIEW_LEDGER.md)。
