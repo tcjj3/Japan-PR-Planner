@@ -14,3 +14,6 @@ GitHub Actions 每日01:17 UTC（日本10:17）计划执行，支持手动触发
 待审核候选不自动改写快照。人工核对原文、年份、单位及适用范围后，按 SNAPSHOTS.md 建立新快照，运行CI。完整家庭所得原表、PDF、标准报酬等级、年龄资产公式及案例提取尚未实现。
 
 integrations/collector-task.json 是可移植执行合同，不是已注册的OER任务。Worker克隆仓库、具备Node.js 20+及HTTPS访问，执行入口并持久挂载输出目录；退出2仍保留报告并安排重试。无需Git写权限。多个采集者分别维护观察链，按sourceId、时间和哈希合并。未改动OER或Execution Fabric仓库，未注册真实Worker。
+
+
+v0.7：可对已归档原文运行独立提取器及导入 CSV；参见 EXTRACTION.md。原文监控仍保持独立。

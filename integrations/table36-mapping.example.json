@@ -1,0 +1,33 @@
+{
+  "table": 36,
+  "surveyYear": 2025,
+  "incomeYear": 2024,
+  "unit": "JPY_10000/year",
+  "scope": "all_survey_households_scope_not_pr_verified",
+  "encoding": "utf-8",
+  "url": "https://www.e-stat.go.jp/stat-search/files?cycle=7&layout=datalist&page=1&tclass1=000001244380&tclass2val=0&toukei=00450061&tstat=000001244376",
+  "observedAt": "REPLACE_WITH_REAL_OBSERVATION_TIME",
+  "sha256": "REPLACE_WITH_RAW_SHA256",
+  "mapping": {
+    "headerRow": 3,
+    "labelColumn": 0,
+    "valueColumn": 1,
+    "headerChecks": [
+      {
+        "row": 1,
+        "column": 1,
+        "text": "1世帯当たり"
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "text": "平均所得"
+      },
+      {
+        "row": 3,
+        "column": 1,
+        "text": "万円"
+      }
+    ]
+  }
+}

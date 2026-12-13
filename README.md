@@ -60,3 +60,7 @@ node scripts/cli.js --snapshot data/2026-12-13.json
 ## v0.7 年金等级投影
 
 联合测算支持历史模型、固定2026等级、逐月未来上限情景。见 [docs/PENSION.md](docs/PENSION.md)。
+
+### 离线提取与部署边界
+
+`npm run extract -- archive RUN_DIRECTORY` 或 `npm run extract -- table36 FILE MAPPING`。见 [docs/EXTRACTION.md](docs/EXTRACTION.md)；[OER / EF 部署状态](integrations/DEPLOYMENT_STATUS.md)。

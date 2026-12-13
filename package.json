@@ -10,7 +10,8 @@
     "snapshots": "node scripts/snapshots.js",
     "evidence": "node scripts/evidence.js",
     "collect": "node scripts/collect.js",
-    "decision": "node scripts/decision.js"
+    "decision": "node scripts/decision.js",
+    "extract": "node scripts/extract.js"
   },
   "engines": {
     "node": ">=20"
