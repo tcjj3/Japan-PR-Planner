@@ -83,6 +83,42 @@ function calc(d,snapshot){
  const short=Math.max(0,policyAnnual-actual),historicShort=Math.max(0,p.target*12-actual),assetEstimate=short*s.assetYears*(1+s.buffer/100),historicAsset=historicShort*s.assetYears*(1+s.buffer/100);
  return {h,k,base,inc,req,combined:Math.max(inc,req),policyAnnual,actual,st1,st2,acc1,acc2,g,gross,short,historicShort,referenceGross,assetEstimate,historicAsset,assetGap:Math.max(0,assetEstimate-s.assets),historicAssetGap:Math.max(0,historicAsset-s.assets),incomeEffective:s.applicationDate>=snapshot.rules.incomeEffective,pensionEffective:s.applicationDate>=snapshot.rules.fullGuidelineEffective,statStatus:snapshot.provenance.statistics.status,curve:Array.from({length:8},(_,i)=>{const income=500+100*i;return {income,monthly:(base+income*p.rate*p.refYears)/12}})};
 }
+
+// Fixed salary mix capacity, honoring the selected monthly cap schedule and bonus rounding.
+// Monetary values are in 万 JPY; earned values below are annual pension entitlements.
+function capacity(p,years,start,mode,ratio,count,snapshot){
+ const at=g=>accumulated(g*(1-ratio),g*ratio,count,years,p,mode,start,snapshot)*p.rate;
+ let wageCap=0;for(let i=0;i<years*12;i++)wageCap=Math.max(wageCap,mode?capAt(monthAt(start,i),snapshot):p.cap);
+ const saturation=years?Math.max(ratio<1?12*wageCap/(1-ratio):0,ratio>0&&count?Math.ceil(p.bonusCap*10-1e-8)/10*count/ratio:0):0;
+ const max=years?accumulated(ratio<1?12*wageCap:0,ratio>0&&count?Math.ceil(p.bonusCap*10-1e-8)/10*count:0,count,years,p,mode,start,snapshot)*p.rate:0;
+ const required=need=>{if(need<=1e-9)return 0;if(need>max+1e-8||!Number.isFinite(saturation))return null;let lo=0,hi=saturation;for(let i=0;i<70;i++){const mid=(lo+hi)/2;if(at(mid)+1e-9>=need)hi=mid;else lo=mid}return hi};
+ return {at,max,saturation,required};
+}
+function reachability(d,snapshot,options={}){
+ const r=calc(d,snapshot),p=d.policy,s=d.scenario,a=d.personal,has2=a.adultCount===2,base=r.actual-(r.acc1+r.acc2)*p.rate;
+ const mainRatio=a.salary+a.bonus?a.bonus/(a.salary+a.bonus):0;
+ const spouseGross=a.salary2+a.bonus2;
+ const years=options.years??(a.workYears2||p.refYears);
+ const ratio=options.bonusPercent===undefined?(spouseGross?a.bonus2/spouseGross:s.refBonusPercent/100):options.bonusPercent/100;
+ const count=options.bonusCount??(spouseGross?a.bonusCount2:s.refBonusCount);
+ if(!Number.isInteger(years)||years<0||years>80||!Number.isFinite(ratio)||ratio<0||ratio>1||!Number.isInteger(count)||count<0||count>3||ratio>0&&!count)throw Error('第二收入者假设无效：年数 0–80、奖金占比 0–100%、奖金月份 0–3，有奖金时月份须大于0');
+ const main=capacity(p,a.workYears,a.startMonth,a.capMode,mainRatio,a.bonusCount,snapshot),second=has2?capacity(p,years,a.startMonth2,a.capMode,ratio,count,snapshot):null;
+ const factor=s.assetYears*(1+s.buffer/100),assets=gap=>Math.max(0,gap)*factor,remaining=gap=>Math.max(0,assets(gap)-s.assets);
+ const targets=[['historical',p.target*12],['policy',r.policyAnnual]];
+ function evaluate(name,target){
+  const aloneMax=base+main.max,withCurrent=aloneMax+r.acc2*p.rate,dualMax=aloneMax+(second?.max??0);
+  const gap=Math.max(0,target-aloneMax),afterCurrent=Math.max(0,target-withCurrent),afterDual=Math.max(0,target-dualMax);
+  const currentNeed=Math.max(0,target-base-r.acc1*p.rate);
+  const rows=[0,a.salary+a.bonus,...[.25,.5,.75,1].map(x=>main.saturation*x)].filter(Number.isFinite).sort((x,y)=>x-y).filter((x,i,all)=>!i||x-all[i-1]>1e-6).map(gross=>{
+   const earned=main.at(gross),need=Math.max(0,target-base-earned),secondRequired=second?second.required(need):need<=1e-9?0:null;
+   const actualSecond=secondRequired===null?(second?.max??0):second?second.at(secondRequired):0;
+   return {gross,mainMonthly:(base+earned)/12,secondRequired,secondStandard:second&&years?need/(p.rate*years):null,assetSingle:assets(need),assetWithSecond:assets(need-actualSecond),remainingSingle:remaining(need),remainingWithSecond:remaining(need-actualSecond),incomeGap:secondRequired===null?null:Math.max(0,r.inc-gross-secondRequired)};
+  });
+  return {name,target,aloneMax,withCurrent,dualMax,gap,afterCurrent,afterDual,currentGap:Math.max(0,target-r.actual),assetAtActual:assets(target-r.actual),assetAtMainMax:assets(gap),assetAtCurrentSpouseMax:assets(afterCurrent),assetAtDualMax:assets(afterDual),remainingAtActual:remaining(target-r.actual),remainingAtMainMax:remaining(gap),remainingAtCurrentSpouseMax:remaining(afterCurrent),remainingAtDualMax:remaining(afterDual),secondGrossAtMainMax:second?second.required(gap):gap<=1e-9?0:null,secondGrossAtMainActual:second?second.required(currentNeed):currentNeed<=1e-9?0:null,secondStandardAtMainMax:second&&years?gap/(p.rate*years):null,rows};
+ }
+ return {mainSaturation:main.saturation,mainMaxEarned:main.max,mainYears:a.workYears,mainRatio,secondEnabled:has2,secondYears:years,secondRatio:ratio,secondCount:count,secondSaturation:second?.saturation??null,secondMaxEarned:second?.max??0,base,actual:r.actual,householdIncomeTarget:r.inc,currentIncome:r.gross,results:Object.fromEntries(targets.map(([name,target])=>[name,evaluate(name,target)]))};
+}
+
 function exportScenario(d,snapshot){return {schemaVersion:2,modelVersion:VERSION,policySnapshot:snapshot.snapshotId,exportedAt:new Date().toISOString(),parameters:validate(clone(d))}}
 function verifySnapshot(s){
  if(s.schemaVersion!==2||s.unit!=='JPY_10000'||typeof s.snapshotId!=='string'||!validDate(s.asOf))throw Error('Invalid snapshot metadata');validate(defaults(s));
@@ -91,5 +127,5 @@ function verifySnapshot(s){
  for(let i=0;i<r.capSchedule.length;i++){const x=r.capSchedule[i];if(!validMonth(x.from)||!Number.isFinite(x.cap)||x.cap<=0||(i&&x.from<=r.capSchedule[i-1].from))throw Error('Invalid cap schedule entry')}
  if(!s.provenance?.statistics?.status)throw Error('Missing statistics provenance');return s;
 }
-return {VERSION,FIELDS,defaults,validate,loadParameters,transitionHousehold,automaticTarget,calc,standard,capAt,accumulated,exportScenario,verifySnapshot};
+return {VERSION,FIELDS,defaults,validate,loadParameters,transitionHousehold,automaticTarget,calc,reachability,standard,capAt,accumulated,exportScenario,verifySnapshot};
 });

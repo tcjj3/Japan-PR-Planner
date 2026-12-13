@@ -38,6 +38,16 @@ try:
   assert not page.locator('#error').inner_text()
   assert page.locator('#personal-baseYears2').input_value()=='30'
   assert '958.70' in page.locator('#pensionLine').inner_text()
+  page.locator('#scenario-household').fill('3')
+  assert '25.39' in page.locator('#reach-max').inner_text()
+  assert '300.51' in page.locator('#reach-second-standard').inner_text()
+  assert page.locator('#reach-rows tr').count()>=4
+  page.locator('#reach-target').select_option('policy')
+  assert '0.00' in page.locator('#reach-gap').inner_text()
+  page.locator('#reach-target').select_option('historical')
+  page.locator('#reach-years').fill('0')
+  assert '不可达' in page.locator('#reach-second-gross').inner_text()
+  page.locator('#reach-years').fill('')
   for n in [3,4,5,6,2]:
    page.locator('#scenario-household').fill(str(n))
    assert not page.locator('#error').inner_text()
