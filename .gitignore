@@ -9,3 +9,10 @@ collector-output/
 release-output/
 
 case-discovery-output/
+
+research-run/
+research-cas/
+research-restored/
+research-manifest.json
+research-replay.json
+research-output/

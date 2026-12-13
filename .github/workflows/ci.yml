@@ -19,6 +19,24 @@ jobs:
       - run: node scripts/review-cases.js > /tmp/review-ledger.json
       - run: node scripts/design.js plan > /tmp/research-design.json
       - run: node scripts/design.js tasks > /tmp/research-tasks.json
+      - name: Validate research memory archive and blank restore
+        run: |
+          node scripts/research-archive.js prepare research-run "$(date -u +%F)"
+          node scripts/research-archive.js store research-cas research-run "$GITHUB_SHA" > research-manifest.json
+          node scripts/research-archive.js store research-cas research-run "$GITHUB_SHA" > research-replay.json
+          cmp research-manifest.json research-replay.json
+          id=$(node -p 'require("./research-manifest.json").id')
+          node scripts/research-archive.js verify research-cas "$id"
+          node scripts/research-archive.js restore research-cas "$id" research-restored
+          diff -r research-run research-restored
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-memory-cas
+          path: |
+            research-cas/
+            research-manifest.json
+          if-no-files-found: error
+          retention-days: 90
       - name: Capture evolution research
         run: |
           mkdir -p research-output

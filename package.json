@@ -23,7 +23,8 @@
     "review:cases": "node scripts/review-cases.js",
     "design": "node scripts/design.js",
     "design:receipt": "node scripts/design-receipt.js",
-    "evolution": "node scripts/evolution.js"
+    "evolution": "node scripts/evolution.js",
+    "research:archive": "node scripts/research-archive.js"
   },
   "engines": {
     "node": ">=20"

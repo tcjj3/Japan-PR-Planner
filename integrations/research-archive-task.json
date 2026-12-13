@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "japan-pr-research-archive",
+  "repository": "tcjj3/Japan-PR-Planner",
+  "ref": "research/household-income-provenance",
+  "runtime": "Node.js >=20",
+  "entrypoints": {
+    "prepare": [
+      "node",
+      "scripts/research-archive.js",
+      "prepare",
+      "RUN_OUTPUT",
+      "UTC_DATE"
+    ],
+    "archive": [
+      "node",
+      "scripts/research-archive.js",
+      "store",
+      "PERSISTENT_CAS",
+      "RUN_OUTPUT",
+      "EXACT_SOURCE_COMMIT"
+    ],
+    "verify": [
+      "node",
+      "scripts/research-archive.js",
+      "verify",
+      "PERSISTENT_CAS",
+      "RUN_ID"
+    ],
+    "restore": [
+      "node",
+      "scripts/research-archive.js",
+      "restore",
+      "PERSISTENT_CAS",
+      "RUN_ID",
+      "RESTORE_OUTPUT"
+    ]
+  },
+  "network": {
+    "required": false
+  },
+  "retention": "validation",
+  "state": "content-addressed immutable local manifests and objects",
+  "writesToGit": false,
+  "publication": "manual review only",
+  "nativeRegistration": false,
+  "note": "Portable task contract; not an OER Work Unit or EF mailbox schema. Core operator must supply persistent volume and supported submission."
+}

@@ -106,3 +106,7 @@ node scripts/cli.js --snapshot data/2026-12-13.json
 ### 跨年度与联合任务
 
 `npm run evolution -- series` / `npm run evolution -- batch`；[研究说明](docs/research/EVOLUTION.md)。
+
+### 研究记忆与调度桥
+
+`npm run research:archive -- prepare OUT YYYY-MM-DD`，然后 `store CAS OUT COMMIT`。见 [可迁移归档和接入状态](integrations/RESEARCH_MEMORY.md)。
