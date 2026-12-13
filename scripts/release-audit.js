@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8'),json=f=>JSON.parse(read(f)),hash=f=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f))).digest('hex'),check=(v,m)=>{if(!v)throw Error(m)};
 function audit(){
  const m=json('data/bundle.json'),pkg=json('package.json');
- check(m.schemaVersion===1&&m.version===pkg.version&&m.status==='release_candidate','Bundle/version mismatch');
+ check(m.schemaVersion===1&&m.version===pkg.version&&m.status==='stable_software','Bundle/version mismatch');
  const f=m.files;
  check(Object.keys(f).sort().join(',')==='catalog,decision,evidence,pension,policy','Incomplete data bundle');
  for(const p of Object.values(f))check(/^data\/(?:[a-z]+\/)?(?:\d{4}-\d{2}-\d{2}|manifest)\.json$/.test(p),'Unexpected bundle path');
@@ -18,7 +18,7 @@ function audit(){
  const pages=require('../src/decorate').pages;
  for(const p of pages){const html=read(p);check(html.includes('JAPAN PR PLANNER / v'+pkg.version)&&html.includes(JSON.stringify({file:p,snapshot:s.snapshotId}))&&html.split('<!-- JPPR_WORKSPACE_BEGIN -->').length===2,'Page metadata mismatch: '+p);check(!/<script\b[^>]*\bsrc\s*=|<link\b[^>]*\bhref\s*=/i.test(html),'External runtime dependency: '+p)}
  const tracked=[...pages,...Object.values(f),'data/bundle.json','data/cases/manifest.json','README.md','docs/RELEASE.md'];
- return {schemaVersion:1,version:m.version,baselineId:m.baselineId,observationDate:m.observationDate,checks:{historicalIncome:historical.inc,historicalPension:historical.req,hsp80:joint.required.hsp80,first80:timeline.best.hsp80.applicationMonth,pages:pages.length},sha256:Object.fromEntries(tracked.map(p=>[p,hash(p)])),limitations:m.limitations};
+ return {schemaVersion:1,version:m.version,status:m.status,baselineId:m.baselineId,observationDate:m.observationDate,checks:{historicalIncome:historical.inc,historicalPension:historical.req,hsp80:joint.required.hsp80,first80:timeline.best.hsp80.applicationMonth,pages:pages.length},sha256:Object.fromEntries(tracked.map(p=>[p,hash(p)])),limitations:m.limitations};
 }
 if(require.main===module)try{console.log(JSON.stringify(audit(),null,2))}catch(err){console.error(err.message);process.exitCode=1}
 module.exports={audit};

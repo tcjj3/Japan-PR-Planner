@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0",
   "baselineId": "2026-12-13-baseline",
   "observationDate": "2026-12-13",
   "files": {
@@ -10,7 +10,7 @@
     "evidence": "data/evidence/2026-12-13.json",
     "catalog": "data/manifest.json"
   },
-  "status": "release_candidate",
+  "status": "stable_software",
   "limitations": [
     "Historical household statistics and 500万 planning assumption are not official PR thresholds.",
     "Age-related asset formula, pension revaluation and full low-income tax/family coverage not implemented.",

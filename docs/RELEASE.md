@@ -1,6 +1,6 @@
-# Japan PR Planner 1.0.0-rc.1
+# Japan PR Planner 1.0.0
 
-首个公开发布候选，数据观察日 2026-12-13。离线 HTML 五页、统一工作区、CLI、政策观察和数据证据分离。打开 index.html（其他页面同目录），或启动本地静态服务：python -m http.server 8000 。无需后端，用户输入不会主动上传。
+首个稳定软件版本（不是官方资格判定工具），数据观察日 2026-12-13。离线 HTML 五页、统一工作区、CLI、政策观察和数据证据分离。打开 index.html（其他页面同目录），或启动本地静态服务：python -m http.server 8000 。无需后端，用户输入不会主动上传。
 
 ## 数据与计算审计
 
@@ -10,6 +10,6 @@
 
 ## 发布验收
 
-CI 必须通过所有 Node 回归测试、五页重新构建一致性、CLI、Chromium 实际 HTTP/file 导航及工作区交互、窄屏主题测试，再产出离线 ZIP 与 SHA256SUMS。发布候选由显式发布提交触发并在 CI 成功后创建 GitHub prerelease。正式 v1.0.0 需要对发布候选复核，不自动升级。
+CI 必须通过所有 Node 回归测试、五页重新构建一致性、CLI、Chromium 实际 HTTP/file 导航及工作区交互、窄屏主题测试，再产出离线 ZIP 与 SHA256SUMS。RC.1 的 155 项回归测试、真实浏览器 E2E 与发布任务已通过（Actions 49090665954，提交 836c8f5）。稳定版再次执行完整验收后才由显式发布提交创建 GitHub Release。离线 ZIP 内置独立 SHA256SUMS，校验五页、说明和 audit.json；外层 SHA256SUMS 校验 ZIP 和独立 audit.json。audit.json 中的路径对应源仓库（离线 README.md 来源为 docs/RELEASE.md）。稳定软件版本不代表所有政策或统计已核实。
 
 GitHub Pages：项目可直接从 main/root 发布（Settings → Pages → Deploy from a branch → main / root）。本次未通过 API 改动 Pages 设置；尚未确认在线站点。文件离线打开与同源静态服务均为支持方式，跨 file:// 的本地存储由浏览器决定。

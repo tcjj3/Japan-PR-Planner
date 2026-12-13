@@ -29,25 +29,19 @@ jobs:
         run: |
           mkdir -p release-output
           npm run audit --silent > release-output/audit.json
-      - name: Build offline distribution
-        run: |
-          mkdir -p release-output/staging
-          cp index.html decision.html timeline.html compare.html evidence.html release-output/staging/
-          cp docs/RELEASE.md release-output/staging/README.md
-          cp release-output/audit.json release-output/staging/audit.json
-          (cd release-output/staging && zip -q ../Japan-PR-Planner-1.0.0-rc.1-offline.zip *.html README.md audit.json)
-          (cd release-output && sha256sum Japan-PR-Planner-1.0.0-rc.1-offline.zip audit.json > SHA256SUMS)
+      - name: Build and verify offline distribution
+        run: python scripts/package-release.py
       - uses: actions/upload-artifact@v4
         with:
-          name: Japan-PR-Planner-1.0.0-rc.1-offline
+          name: Japan-PR-Planner-1.0.0-offline
           path: |
-            release-output/Japan-PR-Planner-1.0.0-rc.1-offline.zip
+            release-output/Japan-PR-Planner-1.0.0-offline.zip
             release-output/SHA256SUMS
             release-output/audit.json
           if-no-files-found: error
-  release_candidate:
+  release_stable:
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[publish-rc1]')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[publish-v1]')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -57,17 +51,19 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: Japan-PR-Planner-1.0.0-rc.1-offline
+          name: Japan-PR-Planner-1.0.0-offline
           path: release-output
-      - name: Publish validated prerelease
+      - name: Publish validated stable release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(node -p "require('./package.json').version")" = "1.0.0-rc.1"
+          test "$(node -p "require('./package.json').version")" = "1.0.0"
           (cd release-output && sha256sum -c SHA256SUMS)
-          if gh release view "v1.0.0-rc.1" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.0.0-rc.1" --jq .object.sha)" = "$GITHUB_SHA"
+          gh release view "v1.0.0-rc.1" --repo "$GITHUB_REPOSITORY" >/dev/null
+          test "$(gh api "repos/$GITHUB_REPOSITORY/compare/v1.0.0-rc.1...$GITHUB_SHA" --jq .status)" = "ahead"
+          if gh release view "v1.0.0" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.0.0" --jq .object.sha)" = "$GITHUB_SHA"
             echo 'Existing release at same commit; not overwritten.'
           else
-            gh release create "v1.0.0-rc.1" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Japan PR Planner v1.0.0-rc.1" --prerelease --notes-file docs/RELEASE.md release-output/Japan-PR-Planner-1.0.0-rc.1-offline.zip release-output/SHA256SUMS release-output/audit.json
+            gh release create "v1.0.0" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Japan PR Planner v1.0.0" --latest --notes-file docs/RELEASE.md release-output/Japan-PR-Planner-1.0.0-offline.zip release-output/SHA256SUMS release-output/audit.json
           fi
