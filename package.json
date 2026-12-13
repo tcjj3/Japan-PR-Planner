@@ -20,7 +20,8 @@
     "calibrate": "node scripts/calibrate.js",
     "discover:cases": "node scripts/discover-cases.js",
     "feasible": "node scripts/feasible.js",
-    "review:cases": "node scripts/review-cases.js"
+    "review:cases": "node scripts/review-cases.js",
+    "design": "node scripts/design.js"
   },
   "engines": {
     "node": ">=20"

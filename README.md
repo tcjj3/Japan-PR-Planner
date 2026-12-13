@@ -96,3 +96,7 @@ node scripts/cli.js --snapshot data/2026-12-13.json
 ### 审核历史
 
 `npm run review:cases` 检查真实发现批次与审核事件；[审核说明](docs/research/REVIEW_LEDGER.md)。
+
+### 主动研究设计
+
+`npm run design -- plan` 排序假设画像；`npm run design -- tasks` 输出研究任务；`npm run design -- grid` / `diff BEFORE AFTER` 追踪网格变化。[设计说明](docs/research/DESIGN.md)。

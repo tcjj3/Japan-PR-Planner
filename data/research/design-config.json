@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "status": "research_design_not_observations",
+  "ages": [
+    25,
+    34,
+    45,
+    55,
+    65
+  ],
+  "pensions": [
+    15,
+    18,
+    20,
+    22,
+    24
+  ],
+  "assets": [
+    0,
+    100,
+    300,
+    500,
+    800,
+    1000,
+    1500,
+    2000
+  ],
+  "incomeOffsets": [
+    -50,
+    0,
+    50,
+    200
+  ],
+  "households": [
+    1,
+    2
+  ],
+  "structures": [
+    "headcount",
+    "couple_only"
+  ],
+  "limit": 12,
+  "uncertainty": {
+    "age": 1,
+    "income": 10,
+    "pension": 0.5,
+    "assets": 25
+  }
+}

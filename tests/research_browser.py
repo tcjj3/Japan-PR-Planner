@@ -33,6 +33,10 @@ with sync_playwright() as p:
     assert page.locator('#feasibleRows').inner_text().count('满足假设')==3
     page.locator('#fIncome').fill('800')
     assert page.locator('#feasibleRows').inner_text().count('不满足假设')==3
+    assert page.locator('#designRows tr').count()==12
+    assert '2400' in page.locator('#designSummary').inner_text()
+    page.locator('#designWeight').select_option('grid_equal')
+    assert page.locator('#designRows tr').count()==12
     for scheme in ['light','dark']:
         page.emulate_media(color_scheme=scheme)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
