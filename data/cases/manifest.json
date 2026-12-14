@@ -1,5 +1,28 @@
 {
-  "schemaVersion": 1,
-  "asOf": "2026-12-13",
-  "cases": []
+  "schemaVersion": 2,
+  "asOf": "2026-12-14",
+  "cases": [],
+  "assessments": [
+    {
+      "id": "asahi-2026-12-14-nepal-household3",
+      "sourceUrl": "https://smart.asahi.com/v/article/ASVDB0DXJVDBOXIE018M.php",
+      "sourceTitle": "年収470万円でも遠のいた永住　厳格化でゆらぐ「日本で働く」",
+      "sourceType": "journalistic_professional_assessment",
+      "evidenceStatus": "reviewed",
+      "observedAt": "2026-12-14",
+      "assessmentDate": "2026-12-14",
+      "route": "ordinary",
+      "household": 3,
+      "currentIncome": 470,
+      "currentIncomeBasis": "applicant_gross_annual",
+      "previousAdvisedIncome": 380,
+      "assessedRequiredIncome": 580,
+      "requiredIncomeBasis": "applicant_gross_annual",
+      "spouseIncomeIncluded": false,
+      "spouseStatus": "dependent",
+      "childCount": 1,
+      "assessmentBasis": "administrative_scrivener_estimate",
+      "note": "35岁尼泊尔籍男性，在日13年，现持技人国；2025年升任课长后年收470万日元。妻子持家族滞在，在日兼职收入在该永住收入判断中不计入；2026年7月生子。报道所述580万为行政书士水口尚亮对该个案在新指南下的估算，不是入管公布的固定门槛，也不是审批结果。"
+    }
+  ]
 }
